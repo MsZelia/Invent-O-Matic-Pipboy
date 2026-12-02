@@ -17,21 +17,21 @@ package
          super();
       }
       
-      override public function SetEntryText(aEntryObject:Object, astrTextOption:String) : *
+      override public function SetEntryText(param1:Object, param2:String) : *
       {
-         var textMetrics:TextLineMetrics = null;
-         var rightTextX:Number = NaN;
-         super.SetEntryText(aEntryObject,astrTextOption);
-         if(aEntryObject.count != 1 && aEntryObject.count != undefined)
+         var _loc3_:TextLineMetrics = null;
+         var _loc4_:Number = NaN;
+         super.SetEntryText(param1,param2);
+         if(param1.count != 1 && param1.count != undefined)
          {
-            textField.appendText(" (" + aEntryObject.count + ")");
+            textField.appendText(" (" + param1.count + ")");
          }
          if(this.FavIcon_mc != null)
          {
-            textMetrics = textField.getLineMetrics(0);
-            rightTextX = textField.x + textMetrics.x + textMetrics.width + this.FavIcon_mc.width / 2 + ICON_SPACING;
-            this.FavIcon_mc.x = rightTextX;
-            this.FavIcon_mc.visible = aEntryObject.favorite > 0 || Boolean(aEntryObject.taggedForSearch);
+            _loc3_ = textField.getLineMetrics(0);
+            _loc4_ = textField.x + _loc3_.x + _loc3_.width + this.FavIcon_mc.width / 2 + ICON_SPACING;
+            this.FavIcon_mc.x = _loc4_;
+            this.FavIcon_mc.visible = param1.favorite > 0 || Boolean(param1.taggedForSearch);
          }
       }
    }

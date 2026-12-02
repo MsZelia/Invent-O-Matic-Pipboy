@@ -5,7 +5,7 @@ package
    import flash.display.MovieClip;
    import flash.events.MouseEvent;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol276")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol314")]
    public class StatsPage_EffectsTab extends IPipBoyTab
    {
       
@@ -40,65 +40,73 @@ package
          addEventListener(MouseEvent.MOUSE_WHEEL,this.onMouseWheel);
       }
       
-      override public function processProvider(aData:Object, aType:uint) : void
+      override public function processProvider(param1:Object, param2:uint) : void
       {
-         var info:Object = null;
-         var newWidget:* = undefined;
+         var _loc3_:String;
+         var _loc4_:Number;
+         var _loc5_:Object = null;
+         var _loc6_:* = undefined;
          stage.focus = this;
          this.m_EffectClips.forEach(this.removeActiveEffectsWidget);
          this.m_EffectClips.splice(0,this.m_EffectClips.length);
-         aData.EffectsA.sortOn(["IconType","Name"]);
-         var currType:String = "";
-         var accumY:Number = 0;
-         for each(info in aData.EffectsA)
+         param1.EffectsA.sortOn(["IconType","Name"]);
+         _loc3_ = "";
+         _loc4_ = 0;
+         for each(_loc5_ in param1.EffectsA)
          {
-            if(info.IconType != currType)
+            if(_loc5_.IconType != _loc3_)
             {
-               newWidget = new NewActiveEffectsWidget();
-               newWidget.showingEffects = true;
-               newWidget.EffectType = info.IconType;
-               newWidget.SetWidgetInfo(aData.EffectsA);
-               this.m_EffectClips.push(newWidget);
-               this.ActiveEffects_mc.addChild(newWidget);
-               newWidget.y = accumY;
-               accumY += newWidget.height + EFFECT_SPACING;
-               currType = info.IconType;
+               _loc6_ = new NewActiveEffectsWidget();
+               _loc6_.showingEffects = true;
+               _loc6_.EffectType = _loc5_.IconType;
+               _loc6_.SetWidgetInfo(param1.EffectsA);
+               this.m_EffectClips.push(_loc6_);
+               this.ActiveEffects_mc.addChild(_loc6_);
+               _loc6_.y = _loc4_;
+               _loc4_ += _loc6_.height + EFFECT_SPACING;
+               _loc3_ = _loc5_.IconType;
             }
          }
          this.ScrollActiveEffects(0);
-         stage.dispatchEvent(new CustomEvent("IOMPipboyEFFECTSChange",{"EffectsA":aData.EffectsA}));
+         try
+         {
+            stage.dispatchEvent(new CustomEvent("IOMPipboyEFFECTSChange",{"EffectsA":param1.EffectsA}));
+         }
+         catch(e:*)
+         {
+         }
       }
       
-      private function removeActiveEffectsWidget(aItem:NewActiveEffectsWidget) : void
+      private function removeActiveEffectsWidget(param1:NewActiveEffectsWidget) : void
       {
-         this.ActiveEffects_mc.removeChild(aItem);
+         this.ActiveEffects_mc.removeChild(param1);
       }
       
-      private function onMouseWheel(aEvent:MouseEvent) : void
+      private function onMouseWheel(param1:MouseEvent) : void
       {
-         if(aEvent.delta > 0)
+         if(param1.delta > 0)
          {
             this.ScrollActiveEffects(HEIGHT_OFFSET);
          }
-         else if(aEvent.delta < 0)
+         else if(param1.delta < 0)
          {
             this.ScrollActiveEffects(-HEIGHT_OFFSET);
          }
-         aEvent.stopPropagation();
+         param1.stopPropagation();
       }
       
-      private function ScrollActiveEffects(aDelta:Number) : void
+      private function ScrollActiveEffects(param1:Number) : void
       {
-         var oldY:Number = this.ActiveEffects_mc.y;
-         var maxScroll:Number = this.ActiveEffects_mc.height - this.HideRect_mc.height;
-         maxScroll += HEIGHT_OFFSET;
-         maxScroll = Math.max(0,maxScroll);
-         var newPosition:Number = this.ActiveEffects_mc.y + aDelta;
-         newPosition = Math.min(newPosition,this.m_EffectOrigY);
-         newPosition = Math.max(newPosition,this.m_EffectOrigY - maxScroll);
-         this.ActiveEffects_mc.y = newPosition;
+         var _loc2_:Number = this.ActiveEffects_mc.y;
+         var _loc3_:Number = this.ActiveEffects_mc.height - this.HideRect_mc.height;
+         _loc3_ += HEIGHT_OFFSET;
+         _loc3_ = Math.max(0,_loc3_);
+         var _loc4_:Number = this.ActiveEffects_mc.y + param1;
+         _loc4_ = Math.min(_loc4_,this.m_EffectOrigY);
+         _loc4_ = Math.max(_loc4_,this.m_EffectOrigY - _loc3_);
+         this.ActiveEffects_mc.y = _loc4_;
          this.CheckScroll();
-         if(oldY != this.ActiveEffects_mc.y)
+         if(_loc2_ != this.ActiveEffects_mc.y)
          {
             GlobalFunc.PlayMenuSound(GlobalFunc.MENU_SOUND_FOCUS_CHANGE);
          }
@@ -106,33 +114,33 @@ package
       
       private function CheckScroll() : *
       {
-         var scrollUpVis:* = false;
-         var scrollDownVis:* = false;
+         var _loc1_:* = false;
+         var _loc2_:* = false;
          if(this.ActiveEffects_mc.height + HEIGHT_OFFSET > this.HideRect_mc.height)
          {
-            scrollUpVis = this.ActiveEffects_mc.y < this.m_EffectOrigY;
-            scrollDownVis = this.m_EffectOrigY + this.HideRect_mc.height < this.ActiveEffects_mc.y + this.ActiveEffects_mc.height + HEIGHT_OFFSET;
+            _loc1_ = this.ActiveEffects_mc.y < this.m_EffectOrigY;
+            _loc2_ = this.m_EffectOrigY + this.HideRect_mc.height < this.ActiveEffects_mc.y + this.ActiveEffects_mc.height + HEIGHT_OFFSET;
          }
-         this.ScrollUp_mc.visible = scrollUpVis;
-         this.ScrollDown_mc.visible = scrollDownVis;
+         this.ScrollUp_mc.visible = _loc1_;
+         this.ScrollDown_mc.visible = _loc2_;
       }
       
-      override public function ProcessUserEvent(eventName:String) : Boolean
+      override public function ProcessUserEvent(param1:String) : Boolean
       {
-         var handled:Boolean = false;
-         var isUp:* = eventName == "Up";
-         var isDown:* = eventName == "Down";
-         if(isUp || isDown)
+         var _loc2_:Boolean = false;
+         var _loc3_:* = param1 == "Up";
+         var _loc4_:* = param1 == "Down";
+         if(_loc3_ || _loc4_)
          {
-            this.ScrollActiveEffects(isUp ? SCROLL_AMOUNT : -SCROLL_AMOUNT);
-            handled = true;
+            this.ScrollActiveEffects(_loc3_ ? SCROLL_AMOUNT : -SCROLL_AMOUNT);
+            _loc2_ = true;
          }
-         return handled;
+         return _loc2_;
       }
       
-      override public function ProcessRightThumbstickInput(auiDirection:uint) : Boolean
+      override public function ProcessRightThumbstickInput(param1:uint) : Boolean
       {
-         switch(auiDirection)
+         switch(param1)
          {
             case NewPipBoyShared.DIRECTION_UP:
                this.ScrollActiveEffects(SCROLL_AMOUNT);

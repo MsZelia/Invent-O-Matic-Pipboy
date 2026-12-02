@@ -7,10 +7,10 @@ package Shared.AS3.Data
       
       private var m_FromClient:UIDataFromClient;
       
-      public function FromClientDataEvent(aFromClient:UIDataFromClient)
+      public function FromClientDataEvent(param1:UIDataFromClient)
       {
          super(Event.CHANGE);
-         this.m_FromClient = aFromClient;
+         this.m_FromClient = param1;
       }
       
       public function get fromClient() : Object

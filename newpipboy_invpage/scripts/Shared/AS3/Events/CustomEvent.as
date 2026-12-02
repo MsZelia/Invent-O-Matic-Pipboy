@@ -9,10 +9,10 @@ package Shared.AS3.Events
       
       public var params:Object;
       
-      public function CustomEvent(astrType:String, aParams:Object, abBubbles:Boolean = false, abCancelable:Boolean = false)
+      public function CustomEvent(param1:String, param2:Object, param3:Boolean = false, param4:Boolean = false)
       {
-         super(astrType,abBubbles,abCancelable);
-         this.params = aParams;
+         super(param1,param3,param4);
+         this.params = param2;
       }
       
       override public function clone() : Event

@@ -10,18 +10,18 @@ package Shared
          super();
       }
       
-      public static function GetEnum(aValue:int = -2147483648) : int
+      public static function GetEnum(param1:int = -2147483648) : int
       {
-         if(aValue == int.MIN_VALUE)
+         if(param1 == int.MIN_VALUE)
          {
-            aValue = Counter;
+            param1 = Counter;
          }
          else
          {
-            Counter = aValue;
+            Counter = param1;
          }
          ++Counter;
-         return aValue;
+         return param1;
       }
    }
 }

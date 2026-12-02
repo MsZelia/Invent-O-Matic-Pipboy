@@ -18,10 +18,10 @@ package
          TextFieldEx.setTextAutoSize(this.Value_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
       }
       
-      public function setData(aType:uint, aVal:Number) : void
+      public function setData(param1:uint, param2:Number) : void
       {
-         this.Icon_mc.gotoAndStop(aType);
-         this.Value_tf.text = Math.round(aVal).toString();
+         this.Icon_mc.gotoAndStop(param1);
+         this.Value_tf.text = Math.round(param2).toString();
       }
    }
 }

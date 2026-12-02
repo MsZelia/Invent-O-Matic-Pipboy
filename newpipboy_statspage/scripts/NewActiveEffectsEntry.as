@@ -5,7 +5,7 @@ package
    import flash.text.TextFormat;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol218")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol219")]
    public class NewActiveEffectsEntry extends MovieClip
    {
       
@@ -31,57 +31,60 @@ package
          TextFieldEx.setTextAutoSize(this.Source_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
       }
       
-      public function SetEffects(aEffects:Array, aSource:String, aTimeRemaining:String) : *
+      public function SetEffects(param1:Array, param2:String, param3:String) : *
       {
-         var effectInfo:Object = null;
-         var newText:TextField = null;
-         for(var i:* = 0; i < this.m_ExtraTextfields.length; i++)
+         var _loc7_:Object = null;
+         var _loc8_:TextField = null;
+         var _loc4_:* = 0;
+         while(_loc4_ < this.m_ExtraTextfields.length)
          {
-            this.removeChild(this.m_ExtraTextfields[i]);
+            this.removeChild(this.m_ExtraTextfields[_loc4_]);
+            _loc4_++;
          }
          this.m_ExtraTextfields = new Array();
-         var firstIter:Boolean = true;
-         var newY:* = 0;
-         for each(effectInfo in aEffects)
+         var _loc5_:Boolean = true;
+         var _loc6_:* = 0;
+         for each(_loc7_ in param1)
          {
-            if(effectInfo.Label != "")
+            if(_loc7_.Label != "")
             {
-               if(firstIter)
+               if(_loc5_)
                {
-                  firstIter = false;
-                  this.Effects_tf.text = this.setLabel(effectInfo);
-                  newY = this.Effects_tf.y + this.Effects_tf.height;
-                  this.Source_tf.text = aTimeRemaining != "" ? aSource + " (" + aTimeRemaining + "):" : aSource + ":";
+                  _loc5_ = false;
+                  this.Effects_tf.text = this.setLabel(_loc7_);
+                  _loc6_ = this.Effects_tf.y + this.Effects_tf.height;
+                  this.Source_tf.text = param3 != "" ? param2 + " (" + param3 + "):" : param2 + ":";
                }
                else
                {
-                  newText = new TextField();
-                  newText.setTextFormat(this.m_DefaultTextFormat);
-                  newText.text = this.setLabel(effectInfo);
-                  this.addChild(newText);
-                  newText.x = this.Effects_tf.x;
-                  newText.y = newY;
-                  newText.width = this.Effects_tf.width;
-                  newText.height = this.Effects_tf.height;
-                  newY = newText.y + newText.height;
-                  this.m_ExtraTextfields.push(newText);
+                  _loc8_ = new TextField();
+                  _loc8_.setTextFormat(this.m_DefaultTextFormat);
+                  TextFieldEx.setTextAutoSize(_loc8_,TextFieldEx.TEXTAUTOSZ_SHRINK);
+                  _loc8_.text = this.setLabel(_loc7_);
+                  this.addChild(_loc8_);
+                  _loc8_.x = this.Effects_tf.x;
+                  _loc8_.y = _loc6_;
+                  _loc8_.width = this.Effects_tf.width;
+                  _loc8_.height = this.Effects_tf.height;
+                  _loc6_ = _loc8_.y + _loc8_.height;
+                  this.m_ExtraTextfields.push(_loc8_);
                }
             }
          }
       }
       
-      private function setLabel(effectInfo:Object) : String
+      private function setLabel(param1:Object) : String
       {
-         var effectText:String = null;
-         if(effectInfo.MagnitudeText != "" && (effectInfo.Label as String).search(/\d/) == -1)
+         var _loc2_:String = null;
+         if(param1.MagnitudeText != "" && (param1.Label as String).search(/\d/) == -1)
          {
-            effectText = effectInfo.MagnitudeText + " " + effectInfo.Label;
+            _loc2_ = param1.MagnitudeText + " " + param1.Label;
          }
          else
          {
-            effectText = effectInfo.Label;
+            _loc2_ = param1.Label;
          }
-         return effectText;
+         return _loc2_;
       }
    }
 }

@@ -19,29 +19,29 @@ package
          Label_tf.wordWrap = true;
       }
       
-      override public function PopulateEntry(aInfoObj:Object) : *
+      override public function PopulateEntry(param1:Object) : *
       {
-         super.PopulateEntry(aInfoObj);
+         super.PopulateEntry(param1);
          this.Background_mc.height = Label_tf.textHeight + 5;
       }
       
-      public function PopulateEntries(aInfoObjects:Array) : *
+      public function PopulateEntries(param1:Array) : *
       {
-         var infoObject:Object = null;
-         super.PopulateEntry(aInfoObjects[0]);
-         var combinedDescriptionString:String = "";
-         for each(infoObject in aInfoObjects)
+         var _loc3_:Object = null;
+         super.PopulateEntry(param1[0]);
+         var _loc2_:String = "";
+         for each(_loc3_ in param1)
          {
-            if(combinedDescriptionString == "")
+            if(_loc2_ == "")
             {
-               combinedDescriptionString = infoObject.text == "Description" ? infoObject.value : infoObject.text;
+               _loc2_ = _loc3_.text == "Description" ? _loc3_.value : _loc3_.text;
             }
             else
             {
-               combinedDescriptionString += infoObject.text == "Description" ? "$$ItemCard_DescriptionEntryConcatenator " + infoObject.value : "$$ItemCard_DescriptionEntryConcatenator " + infoObject.value;
+               _loc2_ += _loc3_.text == "Description" ? "$$ItemCard_DescriptionEntryConcatenator " + _loc3_.value : "$$ItemCard_DescriptionEntryConcatenator " + _loc3_.value;
             }
          }
-         PopulateText(combinedDescriptionString);
+         PopulateText(_loc2_);
          this.Background_mc.height = Label_tf.textHeight + 5;
       }
    }

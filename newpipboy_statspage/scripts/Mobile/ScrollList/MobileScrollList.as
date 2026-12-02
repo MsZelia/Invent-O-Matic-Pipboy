@@ -98,12 +98,12 @@ package Mobile.ScrollList
       
       private var _elasticity:Boolean = true;
       
-      public function MobileScrollList(scrollDimension:Number, deltaBetweenButtons:Number = 0, direction:uint = 1)
+      public function MobileScrollList(param1:Number, param2:Number = 0, param3:uint = 1)
       {
          super();
-         this._scrollDim = scrollDimension;
-         this._deltaBetweenButtons = deltaBetweenButtons;
-         this._direction = direction;
+         this._scrollDim = param1;
+         this._deltaBetweenButtons = param2;
+         this._direction = param3;
          this._selectedIndex = -1;
          this._tempSelectedIndex = -1;
          this._position = NaN;
@@ -129,18 +129,18 @@ package Mobile.ScrollList
          return this._selectedIndex;
       }
       
-      public function set selectedIndex(value:int) : void
+      public function set selectedIndex(param1:int) : void
       {
-         var currentSelection:MobileListItemRenderer = this.getRendererAt(this._selectedIndex);
-         if(currentSelection != null)
+         var _loc2_:MobileListItemRenderer = this.getRendererAt(this._selectedIndex);
+         if(_loc2_ != null)
          {
-            currentSelection.unselectItem();
+            _loc2_.unselectItem();
          }
-         this._selectedIndex = value;
-         var renderer:MobileListItemRenderer = this.getRendererAt(this._selectedIndex);
-         if(renderer != null)
+         this._selectedIndex = param1;
+         var _loc3_:MobileListItemRenderer = this.getRendererAt(this._selectedIndex);
+         if(_loc3_ != null)
          {
-            renderer.selectItem();
+            _loc3_.selectItem();
          }
          this.setPosition();
       }
@@ -155,14 +155,14 @@ package Mobile.ScrollList
          return this._position;
       }
       
-      public function set position(value:Number) : void
+      public function set position(param1:Number) : void
       {
-         this._position = value;
+         this._position = param1;
       }
       
-      public function set needFullRefresh(value:Boolean) : void
+      public function set needFullRefresh(param1:Boolean) : void
       {
-         if(value)
+         if(param1)
          {
             this._selectedIndex = -1;
             this._position = NaN;
@@ -172,8 +172,8 @@ package Mobile.ScrollList
       
       private function get canScroll() : Boolean
       {
-         var hasShortList:Boolean = this._direction == HORIZONTAL ? this._scrollList.width < this._bounds.width : this._scrollList.height < this._bounds.height;
-         if(!(this.noScrollShortList && hasShortList))
+         var _loc1_:Boolean = this._direction == HORIZONTAL ? this._scrollList.width < this._bounds.width : this._scrollList.height < this._bounds.height;
+         if(!(this.noScrollShortList && _loc1_))
          {
             return true;
          }
@@ -185,9 +185,9 @@ package Mobile.ScrollList
          return this._itemRendererLinkageId;
       }
       
-      public function set itemRendererLinkageId(value:String) : void
+      public function set itemRendererLinkageId(param1:String) : void
       {
-         this._itemRendererLinkageId = value;
+         this._itemRendererLinkageId = param1;
       }
       
       public function get hasBackground() : Boolean
@@ -195,9 +195,9 @@ package Mobile.ScrollList
          return this._hasBackground;
       }
       
-      public function set hasBackground(value:Boolean) : void
+      public function set hasBackground(param1:Boolean) : void
       {
-         this._hasBackground = value;
+         this._hasBackground = param1;
       }
       
       public function get backgroundColor() : int
@@ -205,9 +205,9 @@ package Mobile.ScrollList
          return this._backgroundColor;
       }
       
-      public function set backgroundColor(value:int) : void
+      public function set backgroundColor(param1:int) : void
       {
-         this._backgroundColor = value;
+         this._backgroundColor = param1;
       }
       
       public function get noScrollShortList() : Boolean
@@ -215,9 +215,9 @@ package Mobile.ScrollList
          return this._noScrollShortList;
       }
       
-      public function set noScrollShortList(value:Boolean) : void
+      public function set noScrollShortList(param1:Boolean) : void
       {
-         this._noScrollShortList = value;
+         this._noScrollShortList = param1;
       }
       
       public function get clickable() : Boolean
@@ -225,9 +225,9 @@ package Mobile.ScrollList
          return this._clickable;
       }
       
-      public function set clickable(value:Boolean) : void
+      public function set clickable(param1:Boolean) : void
       {
-         this._clickable = value;
+         this._clickable = param1;
       }
       
       public function get endListAlign() : Boolean
@@ -235,9 +235,9 @@ package Mobile.ScrollList
          return this._endListAlign;
       }
       
-      public function set endListAlign(value:Boolean) : void
+      public function set endListAlign(param1:Boolean) : void
       {
-         this._endListAlign = value;
+         this._endListAlign = param1;
       }
       
       public function get textOption() : String
@@ -245,9 +245,9 @@ package Mobile.ScrollList
          return this._textOption;
       }
       
-      public function set textOption(value:String) : void
+      public function set textOption(param1:String) : void
       {
-         this._textOption = value;
+         this._textOption = param1;
       }
       
       public function get elasticity() : Boolean
@@ -255,19 +255,21 @@ package Mobile.ScrollList
          return this._elasticity;
       }
       
-      public function set elasticity(value:Boolean) : void
+      public function set elasticity(param1:Boolean) : void
       {
-         this._elasticity = value;
+         this._elasticity = param1;
       }
       
       public function invalidateData() : void
       {
-         var i:int = 0;
+         var _loc1_:int = 0;
          if(this._data != null)
          {
-            for(i = 0; i < this._data.length; i++)
+            _loc1_ = 0;
+            while(_loc1_ < this._data.length)
             {
-               this.removeRenderer(i);
+               this.removeRenderer(_loc1_);
+               _loc1_++;
             }
          }
          if(this._scrollMask != null)
@@ -301,11 +303,11 @@ package Mobile.ScrollList
          this._mouseDown = false;
       }
       
-      public function setData(data:Vector.<Object>) : void
+      public function setData(param1:Vector.<Object>) : void
       {
-         var i:int = 0;
+         var _loc2_:int = 0;
          this.invalidateData();
-         this._data = data;
+         this._data = param1;
          if(this.endListAlign)
          {
             this._data.reverse();
@@ -318,9 +320,11 @@ package Mobile.ScrollList
             this._scrollList.addEventListener(MouseEvent.MOUSE_DOWN,this.mouseDownHandler,false,0,true);
             this._scrollList.addEventListener(Event.ENTER_FRAME,this.enterFrameHandler,false,0,true);
          }
-         for(i = 0; i < this._data.length; i++)
+         _loc2_ = 0;
+         while(_loc2_ < this._data.length)
          {
-            this._renderers.push(this.addRenderer(i,this._data[i]));
+            this._renderers.push(this.addRenderer(_loc2_,this._data[_loc2_]));
+            _loc2_++;
          }
          if(this._deltaBetweenButtons > 0)
          {
@@ -348,10 +352,10 @@ package Mobile.ScrollList
          this.setDataOnVisibleRenderers();
       }
       
-      public function setScrollIndicators(prevIndicator:MovieClip, nextIndicator:MovieClip) : void
+      public function setScrollIndicators(param1:MovieClip, param2:MovieClip) : void
       {
-         this._prevIndicator = prevIndicator;
-         this._nextIndicator = nextIndicator;
+         this._prevIndicator = param1;
+         this._nextIndicator = param2;
          if(this._prevIndicator)
          {
             this._prevIndicator.visible = false;
@@ -364,51 +368,51 @@ package Mobile.ScrollList
       
       protected function setPosition() : void
       {
-         var selectedRendererPos:Number = NaN;
+         var _loc4_:Number = NaN;
          if(this._data == null)
          {
             return;
          }
-         var scrollDim:Number = this._direction == HORIZONTAL ? this._scrollList.width : this._scrollList.height;
-         var boundsDim:Number = this._direction == HORIZONTAL ? this._bounds.width : this._bounds.height;
-         var scrollPos:Number = this._direction == HORIZONTAL ? this._scrollList.x : this._scrollList.y;
+         var _loc1_:Number = this._direction == HORIZONTAL ? this._scrollList.width : this._scrollList.height;
+         var _loc2_:Number = this._direction == HORIZONTAL ? this._bounds.width : this._bounds.height;
+         var _loc3_:Number = this._direction == HORIZONTAL ? this._scrollList.x : this._scrollList.y;
          if(isNaN(this.position))
          {
             if(this.selectedIndex == -1)
             {
                if(this._direction == HORIZONTAL)
                {
-                  this._scrollList.x = this.endListAlign ? boundsDim - scrollDim : 0;
+                  this._scrollList.x = this.endListAlign ? _loc2_ - _loc1_ : 0;
                }
                else
                {
-                  this._scrollList.y = this.endListAlign ? boundsDim - scrollDim : 0;
+                  this._scrollList.y = this.endListAlign ? _loc2_ - _loc1_ : 0;
                }
                this.setDataOnVisibleRenderers();
                return;
             }
-            selectedRendererPos = this._direction == HORIZONTAL ? this.selectedRenderer.x : this.selectedRenderer.y;
+            _loc4_ = this._direction == HORIZONTAL ? this.selectedRenderer.x : this.selectedRenderer.y;
             if(this.canScroll)
             {
-               if(scrollDim - selectedRendererPos < boundsDim)
+               if(_loc1_ - _loc4_ < _loc2_)
                {
-                  this._position = boundsDim - scrollDim;
+                  this._position = _loc2_ - _loc1_;
                }
                else
                {
-                  this._position = -selectedRendererPos;
+                  this._position = -_loc4_;
                }
             }
             else
             {
-               this._position = this.endListAlign ? boundsDim - scrollDim : 0;
+               this._position = this.endListAlign ? _loc2_ - _loc1_ : 0;
             }
          }
          else if(this.canScroll)
          {
-            if(this._position + scrollDim < boundsDim)
+            if(this._position + _loc1_ < _loc2_)
             {
-               this._position = boundsDim - scrollDim;
+               this._position = _loc2_ - _loc1_;
             }
             else if(this._position > 0)
             {
@@ -417,7 +421,7 @@ package Mobile.ScrollList
          }
          else
          {
-            this._position = this.endListAlign ? boundsDim - scrollDim : 0;
+            this._position = this.endListAlign ? _loc2_ - _loc1_ : 0;
          }
          if(this._direction == HORIZONTAL)
          {
@@ -430,138 +434,138 @@ package Mobile.ScrollList
          this.setDataOnVisibleRenderers();
       }
       
-      protected function addRenderer(position:int, data:Object) : MobileListItemRenderer
+      protected function addRenderer(param1:int, param2:Object) : MobileListItemRenderer
       {
-         var previousRenderer:MobileListItemRenderer = null;
-         var renderer:MobileListItemRenderer = this.acquireRenderer();
-         renderer.reset();
-         var posY:Number = 0;
-         if(position > 0)
+         var _loc5_:MobileListItemRenderer = null;
+         var _loc3_:MobileListItemRenderer = this.acquireRenderer();
+         _loc3_.reset();
+         var _loc4_:Number = 0;
+         if(param1 > 0)
          {
-            previousRenderer = this.getRendererAt(position - 1);
-            posY = previousRenderer.y + previousRenderer.height + this._deltaBetweenButtons;
+            _loc5_ = this.getRendererAt(param1 - 1);
+            _loc4_ = _loc5_.y + _loc5_.height + this._deltaBetweenButtons;
          }
-         renderer.y = posY;
+         _loc3_.y = _loc4_;
          if(this._textOption === BSScrollingList.TEXT_OPTION_MULTILINE)
          {
-            this.setRendererData(renderer,data,position);
+            this.setRendererData(_loc3_,param2,param1);
          }
-         renderer.visible = true;
-         return renderer;
+         _loc3_.visible = true;
+         return _loc3_;
       }
       
-      protected function addRendererListeners(renderer:MobileListItemRenderer) : void
+      protected function addRendererListeners(param1:MobileListItemRenderer) : void
       {
-         renderer.addEventListener(ITEM_SELECT,this.itemSelectHandler,false,0,true);
-         renderer.addEventListener(ITEM_RELEASE,this.itemReleaseHandler,false,0,true);
-         renderer.addEventListener(ITEM_RELEASE_OUTSIDE,this.itemReleaseOutsideHandler,false,0,true);
+         param1.addEventListener(ITEM_SELECT,this.itemSelectHandler,false,0,true);
+         param1.addEventListener(ITEM_RELEASE,this.itemReleaseHandler,false,0,true);
+         param1.addEventListener(ITEM_RELEASE_OUTSIDE,this.itemReleaseOutsideHandler,false,0,true);
       }
       
-      protected function removeRenderer(position:int) : void
+      protected function removeRenderer(param1:int) : void
       {
-         var renderer:MobileListItemRenderer = this._renderers[position];
-         if(renderer != null)
+         var _loc2_:MobileListItemRenderer = this._renderers[param1];
+         if(_loc2_ != null)
          {
-            renderer.visible = false;
-            renderer.y = 0;
-            this.releaseRenderer(renderer);
+            _loc2_.visible = false;
+            _loc2_.y = 0;
+            this.releaseRenderer(_loc2_);
          }
       }
       
-      protected function removeRendererListeners(renderer:MobileListItemRenderer) : void
+      protected function removeRendererListeners(param1:MobileListItemRenderer) : void
       {
-         renderer.removeEventListener(ITEM_SELECT,this.itemSelectHandler);
-         renderer.removeEventListener(ITEM_RELEASE,this.itemReleaseHandler);
-         renderer.removeEventListener(ITEM_RELEASE_OUTSIDE,this.itemReleaseOutsideHandler);
+         param1.removeEventListener(ITEM_SELECT,this.itemSelectHandler);
+         param1.removeEventListener(ITEM_RELEASE,this.itemReleaseHandler);
+         param1.removeEventListener(ITEM_RELEASE_OUTSIDE,this.itemReleaseOutsideHandler);
       }
       
-      protected function getRendererAt(position:int) : MobileListItemRenderer
+      protected function getRendererAt(param1:int) : MobileListItemRenderer
       {
-         if(this._data == null || this._renderers == null || position > this._data.length - 1 || position < 0)
+         if(this._data == null || this._renderers == null || param1 > this._data.length - 1 || param1 < 0)
          {
             return null;
          }
          if(this.endListAlign)
          {
-            return this._renderers[this._data.length - 1 - position];
+            return this._renderers[this._data.length - 1 - param1];
          }
-         return this._renderers[position];
+         return this._renderers[param1];
       }
       
       private function acquireRenderer() : MobileListItemRenderer
       {
-         var renderer:MobileListItemRenderer = null;
+         var _loc1_:MobileListItemRenderer = null;
          if(this._availableRenderers.length > 0)
          {
             return this._availableRenderers.pop();
          }
-         renderer = FlashUtil.getLibraryItem(this,this._itemRendererLinkageId) as MobileListItemRenderer;
-         this._scrollList.addChild(renderer);
+         _loc1_ = FlashUtil.getLibraryItem(this,this._itemRendererLinkageId) as MobileListItemRenderer;
+         this._scrollList.addChild(_loc1_);
          if(this._rendererRect === null)
          {
-            this._rendererRect = new Rectangle(renderer.x,renderer.y,renderer.width,renderer.height);
+            this._rendererRect = new Rectangle(_loc1_.x,_loc1_.y,_loc1_.width,_loc1_.height);
          }
-         this.addRendererListeners(renderer);
-         return renderer;
+         this.addRendererListeners(_loc1_);
+         return _loc1_;
       }
       
-      private function releaseRenderer(renderer:MobileListItemRenderer) : void
+      private function releaseRenderer(param1:MobileListItemRenderer) : void
       {
-         this._availableRenderers.push(renderer);
+         this._availableRenderers.push(param1);
       }
       
-      protected function resetPressState(renderer:MobileListItemRenderer) : void
+      protected function resetPressState(param1:MobileListItemRenderer) : void
       {
-         if(renderer != null && renderer.data != null)
+         if(param1 != null && param1.data != null)
          {
-            if(this.selectedIndex == renderer.data.id)
+            if(this.selectedIndex == param1.data.id)
             {
-               renderer.selectItem();
+               param1.selectItem();
             }
             else
             {
-               renderer.unselectItem();
+               param1.unselectItem();
             }
          }
       }
       
-      protected function itemSelectHandler(e:EventWithParams) : void
+      protected function itemSelectHandler(param1:EventWithParams) : void
       {
-         var renderer:MobileListItemRenderer = null;
-         var rendererId:int = 0;
+         var _loc2_:MobileListItemRenderer = null;
+         var _loc3_:int = 0;
          if(this.clickable)
          {
-            renderer = e.params.renderer as MobileListItemRenderer;
-            rendererId = int(renderer.data.id);
+            _loc2_ = param1.params.renderer as MobileListItemRenderer;
+            _loc3_ = int(_loc2_.data.id);
             this._mousePressPos = this._direction == MobileScrollList.HORIZONTAL ? stage.mouseX : stage.mouseY;
-            this._tempSelectedIndex = rendererId;
-            renderer.pressItem();
+            this._tempSelectedIndex = _loc3_;
+            _loc2_.pressItem();
          }
       }
       
-      protected function itemReleaseHandler(e:EventWithParams) : void
+      protected function itemReleaseHandler(param1:EventWithParams) : void
       {
-         var renderer:MobileListItemRenderer = null;
-         var rendererId:int = 0;
+         var _loc2_:MobileListItemRenderer = null;
+         var _loc3_:int = 0;
          if(this.clickable)
          {
-            renderer = e.params.renderer as MobileListItemRenderer;
-            rendererId = int(renderer.data.id);
-            if(this._tempSelectedIndex == rendererId)
+            _loc2_ = param1.params.renderer as MobileListItemRenderer;
+            _loc3_ = int(_loc2_.data.id);
+            if(this._tempSelectedIndex == _loc3_)
             {
-               this.selectedIndex = rendererId;
-               this.dispatchEvent(new EventWithParams(MobileScrollList.ITEM_SELECT,{"renderer":renderer}));
+               this.selectedIndex = _loc3_;
+               this.dispatchEvent(new EventWithParams(MobileScrollList.ITEM_SELECT,{"renderer":_loc2_}));
             }
          }
       }
       
-      protected function itemReleaseOutsideHandler(e:EventWithParams) : void
+      protected function itemReleaseOutsideHandler(param1:EventWithParams) : void
       {
-         var renderer:MobileListItemRenderer = null;
+         var _loc2_:MobileListItemRenderer = null;
          if(this.clickable)
          {
-            renderer = e.params.renderer as MobileListItemRenderer;
-            this.resetPressState(renderer);
+            _loc2_ = param1.params.renderer as MobileListItemRenderer;
+            this.resetPressState(_loc2_);
             this._tempSelectedIndex = -1;
          }
       }
@@ -582,61 +586,61 @@ package Mobile.ScrollList
          addChildAt(this._background,0);
       }
       
-      protected function createSprite(color:int, rect:Rectangle, alpha:Number = 1) : Sprite
+      protected function createSprite(param1:int, param2:Rectangle, param3:Number = 1) : Sprite
       {
-         var sprite:* = new Sprite();
-         sprite.graphics.beginFill(color,alpha);
-         sprite.graphics.drawRect(rect.x,rect.y,rect.width,rect.height);
-         sprite.graphics.endFill();
-         return sprite;
+         var _loc4_:* = new Sprite();
+         _loc4_.graphics.beginFill(param1,param3);
+         _loc4_.graphics.drawRect(param2.x,param2.y,param2.width,param2.height);
+         _loc4_.graphics.endFill();
+         return _loc4_;
       }
       
-      protected function enterFrameHandler(e:Event) : void
+      protected function enterFrameHandler(param1:Event) : void
       {
-         var velocityFactor:* = undefined;
-         var scrollDim:Number = NaN;
-         var maxDim:Number = NaN;
-         var scrollPos:Number = NaN;
-         var bouncing:Number = NaN;
+         var _loc2_:* = undefined;
+         var _loc3_:Number = NaN;
+         var _loc4_:Number = NaN;
+         var _loc5_:Number = NaN;
+         var _loc6_:Number = NaN;
          if(this._bounds != null && this.canScroll)
          {
-            velocityFactor = this._mouseDown ? this.VELOCITY_MOUSE_DOWN_FACTOR : this.VELOCITY_MOUSE_UP_FACTOR;
-            this._velocity *= velocityFactor;
-            scrollDim = this._direction == HORIZONTAL ? this._scrollList.width : this._scrollList.height;
-            maxDim = this._direction == HORIZONTAL ? this._bounds.width : this._bounds.height;
-            scrollPos = this._direction == HORIZONTAL ? this._scrollList.x : this._scrollList.y;
+            _loc2_ = this._mouseDown ? this.VELOCITY_MOUSE_DOWN_FACTOR : this.VELOCITY_MOUSE_UP_FACTOR;
+            this._velocity *= _loc2_;
+            _loc3_ = this._direction == HORIZONTAL ? this._scrollList.width : this._scrollList.height;
+            _loc4_ = this._direction == HORIZONTAL ? this._bounds.width : this._bounds.height;
+            _loc5_ = this._direction == HORIZONTAL ? this._scrollList.x : this._scrollList.y;
             if(!this._mouseDown)
             {
-               bouncing = 0;
-               if(scrollPos >= 0 || scrollDim <= maxDim)
+               _loc6_ = 0;
+               if(_loc5_ >= 0 || _loc3_ <= _loc4_)
                {
                   if(this.elasticity)
                   {
-                     bouncing = -scrollPos * this.BOUNCE_FACTOR;
-                     this._position = scrollPos + this._velocity + bouncing;
+                     _loc6_ = -_loc5_ * this.BOUNCE_FACTOR;
+                     this._position = _loc5_ + this._velocity + _loc6_;
                   }
                   else
                   {
                      this._position = 0;
                   }
                }
-               else if(scrollPos + scrollDim <= maxDim)
+               else if(_loc5_ + _loc3_ <= _loc4_)
                {
                   if(this.elasticity)
                   {
-                     bouncing = (maxDim - scrollDim - scrollPos) * this.BOUNCE_FACTOR;
-                     this._position = scrollPos + this._velocity + bouncing;
+                     _loc6_ = (_loc4_ - _loc3_ - _loc5_) * this.BOUNCE_FACTOR;
+                     this._position = _loc5_ + this._velocity + _loc6_;
                   }
                   else
                   {
-                     this._position = maxDim - scrollDim;
+                     this._position = _loc4_ - _loc3_;
                   }
                }
                else
                {
-                  this._position = scrollPos + this._velocity;
+                  this._position = _loc5_ + this._velocity;
                }
-               if(Math.abs(this._velocity) > this.EPSILON || bouncing != 0)
+               if(Math.abs(this._velocity) > this.EPSILON || _loc6_ != 0)
                {
                   if(this._direction == HORIZONTAL)
                   {
@@ -651,21 +655,21 @@ package Mobile.ScrollList
             }
             if(this._prevIndicator)
             {
-               this._prevIndicator.visible = scrollPos < 0;
+               this._prevIndicator.visible = _loc5_ < 0;
             }
             if(this._nextIndicator)
             {
-               this._nextIndicator.visible = scrollPos > maxDim - scrollDim;
+               this._nextIndicator.visible = _loc5_ > _loc4_ - _loc3_;
             }
          }
       }
       
-      protected function mouseDownHandler(e:MouseEvent) : void
+      protected function mouseDownHandler(param1:MouseEvent) : void
       {
          if(!this._mouseDown && this.canScroll)
          {
-            this._mouseDownPoint = new Point(e.stageX,e.stageY);
-            this._prevMouseDownPoint = new Point(e.stageX,e.stageY);
+            this._mouseDownPoint = new Point(param1.stageX,param1.stageY);
+            this._prevMouseDownPoint = new Point(param1.stageX,param1.stageY);
             this._mouseDown = true;
             this._mouseDownPos = this._direction == HORIZONTAL ? this._scrollList.x : this._scrollList.y;
             this._scrollList.stage.addEventListener(MouseEvent.MOUSE_UP,this.mouseUpHandler,false,0,true);
@@ -674,68 +678,68 @@ package Mobile.ScrollList
          }
       }
       
-      protected function mouseMoveHandler(e:MouseEvent) : void
+      protected function mouseMoveHandler(param1:MouseEvent) : void
       {
-         var point:Point = null;
-         var nextScrollListPos:Number = NaN;
+         var _loc2_:Point = null;
+         var _loc3_:Number = NaN;
          if(this._mouseDown && this.canScroll)
          {
-            if(!isNaN(e.stageX) && !isNaN(e.stageY))
+            if(!isNaN(param1.stageX) && !isNaN(param1.stageY))
             {
-               point = new Point(e.stageX,e.stageY);
+               _loc2_ = new Point(param1.stageX,param1.stageY);
                if(this._direction == HORIZONTAL)
                {
-                  nextScrollListPos = point.x - this._prevMouseDownPoint.x;
+                  _loc3_ = _loc2_.x - this._prevMouseDownPoint.x;
                   if(this._scrollList.x >= this._bounds.x || this._scrollList.x <= this._bounds.x - (this._scrollList.width - this._bounds.width))
                   {
                      if(this.elasticity)
                      {
-                        this._scrollList.x += nextScrollListPos * this.RESISTANCE_OUT_BOUNDS;
+                        this._scrollList.x += _loc3_ * this.RESISTANCE_OUT_BOUNDS;
                      }
-                     else if(!(this._scrollList.x >= this._bounds.x && nextScrollListPos > 0 || this._scrollList.x <= this._bounds.x - (this._scrollList.width - this._bounds.width) && nextScrollListPos < 0))
+                     else if(!(this._scrollList.x >= this._bounds.x && _loc3_ > 0 || this._scrollList.x <= this._bounds.x - (this._scrollList.width - this._bounds.width) && _loc3_ < 0))
                      {
-                        this._scrollList.x += nextScrollListPos;
+                        this._scrollList.x += _loc3_;
                      }
                   }
                   else
                   {
-                     this._scrollList.x += nextScrollListPos;
+                     this._scrollList.x += _loc3_;
                   }
                   this._position = this._scrollList.x;
-                  if(Math.abs(point.x - this._mousePressPos) > this.DELTA_MOUSE_POS)
+                  if(Math.abs(_loc2_.x - this._mousePressPos) > this.DELTA_MOUSE_POS)
                   {
                      this.resetPressState(this.getRendererAt(this._tempSelectedIndex));
                      this._tempSelectedIndex = -1;
                   }
-                  this._velocity += (point.x - this._prevMouseDownPoint.x) * this.VELOCITY_MOVE_FACTOR;
+                  this._velocity += (_loc2_.x - this._prevMouseDownPoint.x) * this.VELOCITY_MOVE_FACTOR;
                }
                else
                {
-                  nextScrollListPos = point.y - this._prevMouseDownPoint.y;
+                  _loc3_ = _loc2_.y - this._prevMouseDownPoint.y;
                   if(this._scrollList.y >= this._bounds.y || this._scrollList.y <= this._bounds.y - (this._scrollList.height - this._bounds.height))
                   {
                      if(this.elasticity)
                      {
-                        this._scrollList.y += nextScrollListPos * this.RESISTANCE_OUT_BOUNDS;
+                        this._scrollList.y += _loc3_ * this.RESISTANCE_OUT_BOUNDS;
                      }
-                     else if(!(this._scrollList.y >= this._bounds.y && nextScrollListPos > 0 || this._scrollList.y <= this._bounds.y - (this._scrollList.height - this._bounds.height) && nextScrollListPos < 0))
+                     else if(!(this._scrollList.y >= this._bounds.y && _loc3_ > 0 || this._scrollList.y <= this._bounds.y - (this._scrollList.height - this._bounds.height) && _loc3_ < 0))
                      {
-                        this._scrollList.y += nextScrollListPos;
+                        this._scrollList.y += _loc3_;
                      }
                   }
                   else
                   {
-                     this._scrollList.y += nextScrollListPos;
+                     this._scrollList.y += _loc3_;
                   }
                   this._position = this._scrollList.y;
-                  if(Math.abs(point.y - this._mousePressPos) > this.DELTA_MOUSE_POS)
+                  if(Math.abs(_loc2_.y - this._mousePressPos) > this.DELTA_MOUSE_POS)
                   {
                      this.resetPressState(this.getRendererAt(this._tempSelectedIndex));
                      this._tempSelectedIndex = -1;
                   }
-                  this._velocity += (point.y - this._prevMouseDownPoint.y) * this.VELOCITY_MOVE_FACTOR;
+                  this._velocity += (_loc2_.y - this._prevMouseDownPoint.y) * this.VELOCITY_MOVE_FACTOR;
                }
-               this._prevMouseDownPoint = point;
+               this._prevMouseDownPoint = _loc2_;
             }
             if(isNaN(this.mouseX) || isNaN(this.mouseY) || this.mouseY < this._bounds.y || this.mouseY > this._bounds.height + this._bounds.y || this.mouseX < this._bounds.x || this.mouseX > this._bounds.width + this._bounds.x)
             {
@@ -745,7 +749,7 @@ package Mobile.ScrollList
          }
       }
       
-      protected function mouseUpHandler(e:MouseEvent) : void
+      protected function mouseUpHandler(param1:MouseEvent) : void
       {
          if(this._mouseDown && this.canScroll)
          {
@@ -758,25 +762,27 @@ package Mobile.ScrollList
       
       private function setDataOnVisibleRenderers() : void
       {
-         var rendererPosition:Number = NaN;
-         for(var i:int = 0; i < this._renderers.length; i++)
+         var _loc2_:Number = NaN;
+         var _loc1_:int = 0;
+         while(_loc1_ < this._renderers.length)
          {
-            if(this._renderers[i].data === null)
+            if(this._renderers[_loc1_].data === null)
             {
-               rendererPosition = this._scrollList.y + this._renderers[i].y;
-               if(rendererPosition < this._bounds.y + this._bounds.height && rendererPosition + this._renderers[i].height > this._bounds.y)
+               _loc2_ = this._scrollList.y + this._renderers[_loc1_].y;
+               if(_loc2_ < this._bounds.y + this._bounds.height && _loc2_ + this._renderers[_loc1_].height > this._bounds.y)
                {
-                  this.setRendererData(this._renderers[i],this.data[i],i);
+                  this.setRendererData(this._renderers[_loc1_],this.data[_loc1_],_loc1_);
                }
             }
+            _loc1_++;
          }
       }
       
-      private function setRendererData(renderer:MobileListItemRenderer, data:Object, index:int) : void
+      private function setRendererData(param1:MobileListItemRenderer, param2:Object, param3:int) : void
       {
-         data.id = index;
-         data.textOption = this._textOption;
-         renderer.setData(data);
+         param2.id = param3;
+         param2.textOption = this._textOption;
+         param1.setData(param2);
       }
       
       public function destroy() : void

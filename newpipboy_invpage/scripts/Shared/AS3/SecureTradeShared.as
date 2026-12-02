@@ -105,6 +105,8 @@ package Shared.AS3
       
       public static const CURRENCY_SUPPLIES:uint = 12;
       
+      public static const CURRENCY_MR_FUZZY_TOKEN:uint = 14;
+      
       public static const CURRENCY_INVALID:uint = uint.MAX_VALUE;
       
       public static const MACHINE_TYPE_INVALID:* = 0;
@@ -142,87 +144,52 @@ package Shared.AS3
          super();
       }
       
-      public static function IsCampVendingMenuType(aMode:uint) : Boolean
+      public static function IsCampVendingMenuType(param1:uint) : Boolean
       {
-         return aMode == SecureTradeShared.MODE_VENDING_MACHINE || aMode == SecureTradeShared.MODE_DISPLAY_CASE || aMode == SecureTradeShared.MODE_ALLY || aMode == SecureTradeShared.MODE_CAMP_DISPENSER || aMode == SecureTradeShared.MODE_FERMENTER || aMode == SecureTradeShared.MODE_REFRIGERATOR || aMode == SecureTradeShared.MODE_RECHARGER || aMode == SecureTradeShared.MODE_FREEZER || aMode == SecureTradeShared.MODE_PET;
+         return param1 == SecureTradeShared.MODE_VENDING_MACHINE || param1 == SecureTradeShared.MODE_DISPLAY_CASE || param1 == SecureTradeShared.MODE_ALLY || param1 == SecureTradeShared.MODE_CAMP_DISPENSER || param1 == SecureTradeShared.MODE_FERMENTER || param1 == SecureTradeShared.MODE_REFRIGERATOR || param1 == SecureTradeShared.MODE_RECHARGER || param1 == SecureTradeShared.MODE_FREEZER || param1 == SecureTradeShared.MODE_PET;
       }
       
-      public static function DoesMachineTypeMatchMode(aMachineType:uint, aMode:uint) : Boolean
+      public static function DoesMachineTypeMatchMode(param1:uint, param2:uint) : Boolean
       {
-         return aMachineType == MACHINE_TYPE_VENDING ? aMode == MODE_VENDING_MACHINE : (aMachineType == MACHINE_TYPE_DISPLAY ? aMode == MODE_DISPLAY_CASE : (aMachineType == MACHINE_TYPE_DISPENSER ? aMode == MODE_CAMP_DISPENSER : (aMachineType == MACHINE_TYPE_FERMENTER ? aMode == MODE_FERMENTER : (aMachineType == MACHINE_TYPE_REFRIGERATOR ? aMode == MODE_REFRIGERATOR : (aMachineType == MACHINE_TYPE_ALLY ? aMode == MODE_ALLY : (aMachineType == MACHINE_TYPE_RECHARGER ? aMode == MODE_RECHARGER : (aMachineType == MACHINE_TYPE_FREEZER ? aMode == MODE_FREEZER : (aMachineType == MACHINE_TYPE_PET ? aMode == MODE_PET : false))))))));
+         return param1 == MACHINE_TYPE_VENDING ? param2 == MODE_VENDING_MACHINE : (param1 == MACHINE_TYPE_DISPLAY ? param2 == MODE_DISPLAY_CASE : (param1 == MACHINE_TYPE_DISPENSER ? param2 == MODE_CAMP_DISPENSER : (param1 == MACHINE_TYPE_FERMENTER ? param2 == MODE_FERMENTER : (param1 == MACHINE_TYPE_REFRIGERATOR ? param2 == MODE_REFRIGERATOR : (param1 == MACHINE_TYPE_ALLY ? param2 == MODE_ALLY : (param1 == MACHINE_TYPE_RECHARGER ? param2 == MODE_RECHARGER : (param1 == MACHINE_TYPE_FREEZER ? param2 == MODE_FREEZER : (param1 == MACHINE_TYPE_PET ? param2 == MODE_PET : false))))))));
       }
       
-      public static function setCurrencyIcon(aClip:SWFLoaderClip, aCurrencyType:uint, aIsHUD:Boolean = false) : MovieClip
+      public static function setCurrencyIcon(param1:SWFLoaderClip, param2:uint, param3:Boolean = false) : MovieClip
       {
-         var currencyIcon:String = null;
-         switch(aCurrencyType)
+         var _loc4_:String = null;
+         switch(param2)
          {
             case CURRENCY_CAPS:
-               if(aIsHUD)
-               {
-                  currencyIcon = "IconCu_CapsHUD";
-               }
-               else
-               {
-                  currencyIcon = "IconCu_Caps";
-               }
+               _loc4_ = param3 ? "IconCu_CapsHUD" : "IconCu_Caps";
                break;
             case CURRENCY_LEGENDARY_TOKENS:
-               if(aIsHUD)
-               {
-                  currencyIcon = "IconCu_LegendaryTokenHUD";
-               }
-               else
-               {
-                  currencyIcon = "IconCu_LegendaryToken";
-               }
+               _loc4_ = param3 ? "IconCu_LegendaryTokenHUD" : "IconCu_LegendaryToken";
                break;
             case CURRENCY_POSSUM_BADGES:
-               currencyIcon = "IconCu_Possum";
+               _loc4_ = "IconCu_Possum";
                break;
             case CURRENCY_TADPOLE_BADGES:
-               currencyIcon = "IconCu_Tadpole";
+               _loc4_ = "IconCu_Tadpole";
                break;
             case CURRENCY_GOLD_BULLION:
-               if(aIsHUD)
-               {
-                  currencyIcon = "IconCu_GBHUD";
-               }
-               else
-               {
-                  currencyIcon = "IconCu_GB";
-               }
+               _loc4_ = param3 ? "IconCu_GBHUD" : "IconCu_GB";
                break;
             case CURRENCY_PERK_COINS:
-               if(aIsHUD)
-               {
-                  currencyIcon = "IconCu_LGNPerkCoinHUD";
-               }
-               else
-               {
-                  currencyIcon = "IconCu_LGNPerkCoin";
-               }
+               _loc4_ = param3 ? "IconCu_LGNPerkCoinHUD" : "IconCu_LGNPerkCoin";
                break;
             case CURRENCY_EXPEDITION_ULTRACITE_BATTERY:
-               if(aIsHUD)
-               {
-                  currencyIcon = "IconCu_BatteryHUD";
-               }
+               _loc4_ = "IconCu_BatteryHUD";
                break;
             case CURRENCY_EXPEDITION_STAMPS:
-               if(aIsHUD)
-               {
-                  currencyIcon = "IconCu_StampsHUD";
-               }
-               else
-               {
-                  currencyIcon = "IconCu_Stamps";
-               }
+               _loc4_ = param3 ? "IconCu_StampsHUD" : "IconCu_Stamps";
                break;
             case CURRENCY_SUPPLIES:
-               currencyIcon = "IconCu_SuppliesHUD";
+               _loc4_ = "IconCu_SuppliesHUD";
+               break;
+            case CURRENCY_MR_FUZZY_TOKEN:
+               _loc4_ = param3 ? "IconCu_MrFuzzyTokenHUD" : "IconCu_MrFuzzyToken";
          }
-         return aClip.setContainerIconClip(currencyIcon);
+         return param1.setContainerIconClip(_loc4_);
       }
    }
 }

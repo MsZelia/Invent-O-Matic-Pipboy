@@ -106,10 +106,10 @@ package Shared.AS3
       
       public function BSButtonHint()
       {
-         var frameList:Array = null;
-         var curFrame:FrameLabel = null;
-         var foundHold:Boolean = false;
-         var i:uint = 0;
+         var _loc1_:Array = null;
+         var _loc2_:FrameLabel = null;
+         var _loc3_:Boolean = false;
+         var _loc4_:uint = 0;
          super();
          visible = false;
          mouseChildren = false;
@@ -133,32 +133,34 @@ package Shared.AS3
          this.m_TextFiltersA = this.textField_tf.filters;
          if(this.HoldMeter_mc != null)
          {
-            frameList = this.HoldMeter_mc.currentLabels;
-            foundHold = false;
-            for(i = 1; i < frameList.length; i++)
+            _loc1_ = this.HoldMeter_mc.currentLabels;
+            _loc3_ = false;
+            _loc4_ = 1;
+            while(_loc4_ < _loc1_.length)
             {
-               curFrame = frameList[i] as FrameLabel;
-               if(foundHold)
+               _loc2_ = _loc1_[_loc4_] as FrameLabel;
+               if(_loc3_)
                {
-                  this.m_HoldFrames = curFrame.frame - this.m_HoldStartFrame - 1;
+                  this.m_HoldFrames = _loc2_.frame - this.m_HoldStartFrame - 1;
                   break;
                }
-               if(curFrame.name == "buttonHold")
+               if(_loc2_.name == "buttonHold")
                {
-                  foundHold = true;
-                  this.m_HoldStartFrame = curFrame.frame;
+                  _loc3_ = true;
+                  this.m_HoldStartFrame = _loc2_.frame;
                }
+               _loc4_++;
             }
          }
       }
       
-      public function set ButtonHintData(value:BSButtonHintData) : void
+      public function set ButtonHintData(param1:BSButtonHintData) : void
       {
          if(this._buttonHintData)
          {
             this._buttonHintData.removeEventListener(BSButtonHintData.BUTTON_HINT_DATA_CHANGE,this.onButtonHintDataDirtyEvent);
          }
-         this._buttonHintData = value;
+         this._buttonHintData = param1;
          if(this._buttonHintData)
          {
             this._buttonHintData.addEventListener(BSButtonHintData.BUTTON_HINT_DATA_CHANGE,this.onButtonHintDataDirtyEvent);
@@ -166,52 +168,52 @@ package Shared.AS3
          SetIsDirty();
       }
       
-      private function onButtonHintDataDirtyEvent(arEvent:Event) : void
+      private function onButtonHintDataDirtyEvent(param1:Event) : void
       {
          SetIsDirty();
       }
       
       public function get PCKey() : String
       {
-         var pcKeyName:String = null;
+         var _loc1_:String = null;
          if(this._buttonHintData.PCKey)
          {
-            pcKeyName = this._buttonHintData.PCKey;
-            pcKeyName = this.TranslateKey(pcKeyName);
-            return this.Justification == JUSTIFY_LEFT ? pcKeyName + ")" : "(" + pcKeyName;
+            _loc1_ = this._buttonHintData.PCKey;
+            _loc1_ = this.TranslateKey(_loc1_);
+            return this.Justification == JUSTIFY_LEFT ? _loc1_ + ")" : "(" + _loc1_;
          }
          return "";
       }
       
       public function get SecondaryPCKey() : String
       {
-         var pcKeyName:String = null;
+         var _loc1_:String = null;
          if(this._buttonHintData.SecondaryPCKey)
          {
-            pcKeyName = this._buttonHintData.SecondaryPCKey;
-            pcKeyName = this.TranslateKey(pcKeyName);
-            return "(" + pcKeyName;
+            _loc1_ = this._buttonHintData.SecondaryPCKey;
+            _loc1_ = this.TranslateKey(_loc1_);
+            return "(" + _loc1_;
          }
          return "";
       }
       
-      private function TranslateKey(aKeyName:String) : String
+      private function TranslateKey(param1:String) : String
       {
          switch(uiKeyboard)
          {
             case PlatformChangeEvent.PLATFORM_PC_KB_FR:
-               if(FRtoENMap.hasOwnProperty(aKeyName))
+               if(FRtoENMap.hasOwnProperty(param1))
                {
-                  aKeyName = FRtoENMap[aKeyName];
+                  param1 = FRtoENMap[param1];
                }
                break;
             case PlatformChangeEvent.PLATFORM_PC_KB_BE:
-               if(BEtoENMap.hasOwnProperty(aKeyName))
+               if(BEtoENMap.hasOwnProperty(param1))
                {
-                  aKeyName = BEtoENMap[aKeyName];
+                  param1 = BEtoENMap[param1];
                }
          }
-         return aKeyName;
+         return param1;
       }
       
       private function get UsePCKey() : Boolean
@@ -221,75 +223,75 @@ package Shared.AS3
       
       public function get ControllerButton() : String
       {
-         var fontKey:String = null;
-         var controllerButtonName:String = "";
+         var _loc2_:String = null;
+         var _loc1_:String = "";
          if(uiController != PlatformChangeEvent.PLATFORM_MOBILE && this.UsePCKey)
          {
-            controllerButtonName = this.PCKey;
+            _loc1_ = this.PCKey;
          }
          else
          {
             switch(uiController)
             {
                case PlatformChangeEvent.PLATFORM_PC_KB_MOUSE:
-                  controllerButtonName = this._buttonHintData.PCKey;
+                  _loc1_ = this._buttonHintData.PCKey;
                   break;
                case PlatformChangeEvent.PLATFORM_PC_GAMEPAD:
                case PlatformChangeEvent.PLATFORM_XB1:
                default:
-                  controllerButtonName = this._buttonHintData.XenonButton;
+                  _loc1_ = this._buttonHintData.XenonButton;
                   break;
                case PlatformChangeEvent.PLATFORM_PS4:
-                  controllerButtonName = this._buttonHintData.PSNButton;
+                  _loc1_ = this._buttonHintData.PSNButton;
                   break;
                case PlatformChangeEvent.PLATFORM_MOBILE:
-                  controllerButtonName = "";
+                  _loc1_ = "";
             }
-            fontKey = GlobalFunc.GetButtonFontKey(controllerButtonName,bIsGen9);
-            if(fontKey != "")
+            _loc2_ = GlobalFunc.GetButtonFontKey(_loc1_,bIsGen9);
+            if(_loc2_ != "")
             {
-               controllerButtonName = fontKey;
+               _loc1_ = _loc2_;
             }
          }
-         return controllerButtonName;
+         return _loc1_;
       }
       
       public function get SecondaryControllerButton() : String
       {
-         var fontKey:String = null;
-         var controllerButtonName:String = "";
+         var _loc2_:String = null;
+         var _loc1_:String = "";
          if(this._buttonHintData.hasSecondaryButton)
          {
             if(uiController != PlatformChangeEvent.PLATFORM_MOBILE && this.UsePCKey)
             {
-               controllerButtonName = this.SecondaryPCKey;
+               _loc1_ = this.SecondaryPCKey;
             }
             else
             {
                switch(uiController)
                {
                   case PlatformChangeEvent.PLATFORM_PC_KB_MOUSE:
-                     controllerButtonName = this._buttonHintData.SecondaryPCKey;
+                     _loc1_ = this._buttonHintData.SecondaryPCKey;
                      break;
                   case PlatformChangeEvent.PLATFORM_PC_GAMEPAD:
                   case PlatformChangeEvent.PLATFORM_XB1:
                   default:
-                     controllerButtonName = this._buttonHintData.SecondaryXenonButton;
+                     _loc1_ = this._buttonHintData.SecondaryXenonButton;
                      break;
                   case PlatformChangeEvent.PLATFORM_PS4:
-                     controllerButtonName = this._buttonHintData.SecondaryPSNButton;
+                     _loc1_ = this._buttonHintData.SecondaryPSNButton;
                      break;
                   case PlatformChangeEvent.PLATFORM_MOBILE:
-                     controllerButtonName = "";
+                     _loc1_ = "";
                }
-               fontKey = GlobalFunc.GetButtonFontKey(controllerButtonName);
-               if(fontKey != "")
+               _loc2_ = GlobalFunc.GetButtonFontKey(_loc1_);
+               if(_loc2_ != "")
                {
-                  controllerButtonName = fontKey;
+                  _loc1_ = _loc2_;
                }
             }
          }
-         return controllerButtonName;
+         return _loc1_;
       }
       
       public function get ButtonText() : String
@@ -336,23 +338,23 @@ package Shared.AS3
          return this._buttonHintData.DynamicMovieClipName.length > 0;
       }
       
-      public function onTextClick(aEvent:Event) : void
+      public function onTextClick(param1:Event) : void
       {
-         var triggerPrimaryFunction:* = undefined;
-         var triggerSecondaryFunction:* = undefined;
+         var _loc2_:* = undefined;
+         var _loc3_:* = undefined;
          if(this.ButtonVisible)
          {
-            triggerPrimaryFunction = !this.ButtonDisabled;
-            triggerSecondaryFunction = false;
-            if(Boolean(this._buttonHintData.SecondaryPCKey) && (aEvent as MouseEvent).localX > this._hitArea.width / 2)
+            _loc2_ = !this.ButtonDisabled;
+            _loc3_ = false;
+            if(Boolean(this._buttonHintData.SecondaryPCKey) && (param1 as MouseEvent).localX > this._hitArea.width / 2)
             {
-               triggerSecondaryFunction = !this.SecondaryButtonDisabled;
+               _loc3_ = !this.SecondaryButtonDisabled;
             }
-            if(triggerSecondaryFunction)
+            if(_loc3_)
             {
                this._buttonHintData.onSecondaryButtonClick();
             }
-            else if(triggerPrimaryFunction)
+            else if(_loc2_)
             {
                this._buttonHintData.onTextClick();
             }
@@ -368,11 +370,11 @@ package Shared.AS3
          return this._bButtonPressed;
       }
       
-      public function set bButtonPressed(abButtonPressed:Boolean) : *
+      public function set bButtonPressed(param1:Boolean) : *
       {
-         if(this._bButtonPressed != abButtonPressed)
+         if(this._bButtonPressed != param1)
          {
-            this._bButtonPressed = abButtonPressed;
+            this._bButtonPressed = param1;
             SetIsDirty();
          }
       }
@@ -382,21 +384,21 @@ package Shared.AS3
          return this._bMouseOver;
       }
       
-      public function set bMouseOver(abMouseOver:Boolean) : *
+      public function set bMouseOver(param1:Boolean) : *
       {
-         if(this._bMouseOver != abMouseOver)
+         if(this._bMouseOver != param1)
          {
-            this._bMouseOver = abMouseOver;
+            this._bMouseOver = param1;
             SetIsDirty();
          }
       }
       
-      private function onMouseOver(event:MouseEvent) : *
+      private function onMouseOver(param1:MouseEvent) : *
       {
          this.bMouseOver = true;
       }
       
-      protected function onMouseOut(event:MouseEvent) : *
+      protected function onMouseOut(param1:MouseEvent) : *
       {
          this.bMouseOver = false;
       }
@@ -406,24 +408,24 @@ package Shared.AS3
          return this.m_UseVaultTecColor;
       }
       
-      public function set useVaultTecColor(aUseColor:Boolean) : void
+      public function set useVaultTecColor(param1:Boolean) : void
       {
-         var colorFilter:AdjustColor = null;
-         var matrixArray:Array = null;
-         if(aUseColor != this.m_UseVaultTecColor)
+         var _loc2_:AdjustColor = null;
+         var _loc3_:Array = null;
+         if(param1 != this.m_UseVaultTecColor)
          {
-            this.m_UseVaultTecColor = aUseColor;
-            if(aUseColor)
+            this.m_UseVaultTecColor = param1;
+            if(param1)
             {
                if(colorMatrix == null)
                {
-                  colorFilter = new AdjustColor();
-                  colorFilter.brightness = 100;
-                  colorFilter.contrast = 0;
-                  colorFilter.saturation = -77;
-                  colorFilter.hue = -55;
-                  matrixArray = colorFilter.CalculateFinalFlatArray();
-                  colorMatrix = new ColorMatrixFilter(matrixArray);
+                  _loc2_ = new AdjustColor();
+                  _loc2_.brightness = 100;
+                  _loc2_.contrast = 0;
+                  _loc2_.saturation = -77;
+                  _loc2_.hue = -55;
+                  _loc3_ = _loc2_.CalculateFinalFlatArray();
+                  colorMatrix = new ColorMatrixFilter(_loc3_);
                }
                this.HoldMeter_mc.filters = [colorMatrix];
                this.m_TextColor = LIGHT_YELLOW_COLOR;
@@ -440,21 +442,21 @@ package Shared.AS3
          }
       }
       
-      public function set enableHoverState(aEnabled:Boolean) : void
+      public function set enableHoverState(param1:Boolean) : void
       {
-         this.m_bHoverStateEnabled = aEnabled;
+         this.m_bHoverStateEnabled = param1;
       }
       
-      public function set canHold(aHold:Boolean) : void
+      public function set canHold(param1:Boolean) : void
       {
-         this.m_CanHold = aHold;
+         this.m_CanHold = param1;
       }
       
-      public function set holdPercent(aPercent:Number) : void
+      public function set holdPercent(param1:Number) : void
       {
-         if(aPercent != this.m_HoldPercent)
+         if(param1 != this.m_HoldPercent)
          {
-            this.m_HoldPercent = aPercent;
+            this.m_HoldPercent = param1;
             this.redrawHoldIndicator();
          }
       }
@@ -488,12 +490,12 @@ package Shared.AS3
       
       override public function redrawUIComponent() : void
       {
-         var minXPos:Number = NaN;
-         var maxXPos:Number = NaN;
-         var minYPos:Number = NaN;
-         var maxYPos:Number = NaN;
-         var sizerElements:Array = null;
-         var i:uint = 0;
+         var _loc1_:Number = NaN;
+         var _loc2_:Number = NaN;
+         var _loc3_:Number = NaN;
+         var _loc4_:Number = NaN;
+         var _loc5_:Array = null;
+         var _loc6_:uint = 0;
          super.redrawUIComponent();
          hitArea = null;
          if(contains(this._hitArea))
@@ -521,63 +523,65 @@ package Shared.AS3
             this.redrawHitArea();
             addChild(this._hitArea);
             hitArea = this._hitArea;
-            minXPos = 0;
-            maxXPos = 0;
-            minYPos = 0;
-            maxYPos = 0;
-            sizerElements = [this.IconHolderInstance,this.SecondaryIconHolderInstance,this.textField_tf];
-            for(i = 0; i < sizerElements.length; i++)
+            _loc1_ = 0;
+            _loc2_ = 0;
+            _loc3_ = 0;
+            _loc4_ = 0;
+            _loc5_ = [this.IconHolderInstance,this.SecondaryIconHolderInstance,this.textField_tf];
+            _loc6_ = 0;
+            while(_loc6_ < _loc5_.length)
             {
-               maxXPos = Math.max(maxXPos,sizerElements[i].x + sizerElements[i].width);
-               maxYPos = Math.max(maxYPos,sizerElements[i].y + sizerElements[i].height);
+               _loc2_ = Math.max(_loc2_,_loc5_[_loc6_].x + _loc5_[_loc6_].width);
+               _loc4_ = Math.max(_loc4_,_loc5_[_loc6_].y + _loc5_[_loc6_].height);
+               _loc6_++;
             }
-            this.Sizer_mc.x = minXPos;
-            this.Sizer_mc.y = minYPos;
-            this.Sizer_mc.width = maxXPos - minXPos;
-            this.Sizer_mc.height = maxYPos - minYPos;
+            this.Sizer_mc.x = _loc1_;
+            this.Sizer_mc.y = _loc3_;
+            this.Sizer_mc.width = _loc2_ - _loc1_;
+            this.Sizer_mc.height = _loc4_ - _loc3_;
             if(this.m_bHoverStateEnabled)
             {
                this.Highlight_mc.gotoAndStop(this.ButtonDisabled ? "Disabled" : "Enabled");
                this.Highlight_mc.visible = this.bMouseOver;
-               this.Highlight_mc.x = minXPos;
-               this.Highlight_mc.y = minYPos;
-               this.Highlight_mc.width = maxXPos - minXPos;
-               this.Highlight_mc.height = maxYPos - minYPos;
+               this.Highlight_mc.x = _loc1_;
+               this.Highlight_mc.y = _loc3_;
+               this.Highlight_mc.width = _loc2_ - _loc1_;
+               this.Highlight_mc.height = _loc4_ - _loc3_;
             }
          }
       }
       
-      public function SetFlashing(abFlash:Boolean) : *
+      public function SetFlashing(param1:Boolean) : *
       {
-         if(abFlash != this.bButtonFlashing)
+         if(param1 != this.bButtonFlashing)
          {
-            this.bButtonFlashing = abFlash;
-            this.IconHolderInstance.gotoAndPlay(abFlash ? "Flashing" : "Default");
+            this.bButtonFlashing = param1;
+            this.IconHolderInstance.gotoAndPlay(param1 ? "Flashing" : "Default");
          }
       }
       
-      private function UpdateIconTextField(icon_tf:TextField, controllerText:String) : *
+      private function UpdateIconTextField(param1:TextField, param2:String) : *
       {
-         var formatUpdate:* = undefined;
-         icon_tf.text = controllerText;
-         var expectedFont:String = this.GetExpectedFont();
-         var currentFont:String = icon_tf.getTextFormat().font;
-         if(expectedFont != currentFont)
+         var _loc6_:* = undefined;
+         param1.text = param2;
+         var _loc3_:String = this.GetExpectedFont();
+         var _loc4_:String = param1.getTextFormat().font;
+         if(_loc3_ != _loc4_)
          {
-            formatUpdate = new TextFormat(expectedFont);
-            icon_tf.setTextFormat(formatUpdate);
+            _loc6_ = new TextFormat(_loc3_);
+            param1.setTextFormat(_loc6_);
          }
-         var expectedY:Number = this.UsePCKey ? 1.25 : 2.25;
-         if(icon_tf.y != expectedY)
+         var _loc5_:Number = this.UsePCKey ? 1.25 : 2.25;
+         if(param1.y != _loc5_)
          {
-            icon_tf.y = expectedY;
+            param1.y = _loc5_;
          }
       }
       
       private function redrawDynamicMovieClip() : void
       {
-         var clipClass:Class = null;
-         var clipScale:Number = NaN;
+         var _loc1_:Class = null;
+         var _loc2_:Number = NaN;
          if(this._buttonHintData.DynamicMovieClipName != this._strCurrentDynamicMovieClipName)
          {
             if(this.DynamicMovieClip)
@@ -586,12 +590,12 @@ package Shared.AS3
             }
             if(this.UseDynamicMovieClip)
             {
-               clipClass = getDefinitionByName(this._buttonHintData.DynamicMovieClipName) as Class;
-               this.DynamicMovieClip = new (clipClass as Class)();
+               _loc1_ = getDefinitionByName(this._buttonHintData.DynamicMovieClipName) as Class;
+               this.DynamicMovieClip = new (_loc1_ as Class)();
                addChild(this.DynamicMovieClip);
-               clipScale = this._DyanmicMovieHeight / this.DynamicMovieClip.height;
-               this.DynamicMovieClip.scaleX = clipScale;
-               this.DynamicMovieClip.scaleY = clipScale;
+               _loc2_ = this._DyanmicMovieHeight / this.DynamicMovieClip.height;
+               this.DynamicMovieClip.scaleX = _loc2_;
+               this.DynamicMovieClip.scaleY = _loc2_;
                this.DynamicMovieClip.alpha = this.AllButtonsDisabled ? DISABLED_GREY_OUT_ALPHA : 1;
                this.DynamicMovieClip.x = this.Justification == JUSTIFY_LEFT ? this.IconHolderInstance.width + DYNAMIC_MOVIE_CLIP_BUFFER : this.IconHolderInstance.x - this.DynamicMovieClip.width - DYNAMIC_MOVIE_CLIP_BUFFER;
                this.DynamicMovieClip.y = this._DynamicMovieY;
@@ -601,26 +605,26 @@ package Shared.AS3
       
       private function redrawTextField() : void
       {
-         var holdButtonOffset:* = undefined;
-         var color:uint = 0;
-         var filters:Array = null;
+         var _loc1_:* = undefined;
+         var _loc2_:uint = 0;
+         var _loc3_:Array = null;
          this.textField_tf.visible = !this.UseDynamicMovieClip;
          if(this.textField_tf.visible)
          {
             GlobalFunc.SetText(this.textField_tf,this.ButtonText,false,this.ForceUppercase,false);
             this.textField_tf.alpha = this.AllButtonsDisabled ? DISABLED_GREY_OUT_ALPHA : 1;
-            holdButtonOffset = this.m_CanHold ? HOLD_TEXT_OFFSET : 0;
-            this.textField_tf.x = this.Justification == JUSTIFY_LEFT ? this.IconHolderInstance.width + holdButtonOffset : this.IconHolderInstance.x - this.textField_tf.width - holdButtonOffset;
+            _loc1_ = this.m_CanHold ? HOLD_TEXT_OFFSET : 0;
+            this.textField_tf.x = this.Justification == JUSTIFY_LEFT ? this.IconHolderInstance.width + _loc1_ : this.IconHolderInstance.x - this.textField_tf.width - _loc1_;
             if(this.m_bHoverStateEnabled)
             {
-               color = this.bMouseOver ? BLACK_COLOR : this.m_TextColor;
-               filters = this.bMouseOver ? null : this.m_TextFiltersA;
-               this.textField_tf.textColor = color;
-               this.textField_tf.filters = filters;
-               this.IconHolderInstance.IconAnimInstance.Icon_tf.textColor = color;
-               this.IconHolderInstance.IconAnimInstance.Icon_tf.filters = filters;
-               this.SecondaryIconHolderInstance.IconAnimInstance.Icon_tf.textColor = color;
-               this.SecondaryIconHolderInstance.IconAnimInstance.Icon_tf.filters = filters;
+               _loc2_ = this.bMouseOver ? BLACK_COLOR : this.m_TextColor;
+               _loc3_ = this.bMouseOver ? null : this.m_TextFiltersA;
+               this.textField_tf.textColor = _loc2_;
+               this.textField_tf.filters = _loc3_;
+               this.IconHolderInstance.IconAnimInstance.Icon_tf.textColor = _loc2_;
+               this.IconHolderInstance.IconAnimInstance.Icon_tf.filters = _loc3_;
+               this.SecondaryIconHolderInstance.IconAnimInstance.Icon_tf.textColor = _loc2_;
+               this.SecondaryIconHolderInstance.IconAnimInstance.Icon_tf.filters = _loc3_;
             }
          }
       }
@@ -645,38 +649,38 @@ package Shared.AS3
       
       private function redrawHitArea() : void
       {
-         var bounds:* = this.getBounds(this);
-         this._hitArea.x = bounds.x;
-         this._hitArea.width = bounds.width;
-         this._hitArea.y = bounds.y;
-         this._hitArea.height = bounds.height;
+         var _loc1_:* = this.getBounds(this);
+         this._hitArea.x = _loc1_.x;
+         this._hitArea.width = _loc1_.width;
+         this._hitArea.y = _loc1_.y;
+         this._hitArea.height = _loc1_.height;
       }
       
       private function GetExpectedFont() : String
       {
-         var expectedFormat:String = null;
-         var bUseInverted:Boolean = false;
+         var _loc1_:String = null;
+         var _loc2_:Boolean = false;
          if(this.UsePCKey)
          {
-            expectedFormat = "$MAIN_Font";
+            _loc1_ = "$MAIN_Font";
          }
          else
          {
-            bUseInverted = !this.bMouseOver && !this.bButtonPressed;
-            expectedFormat = bUseInverted ? "$Controller_buttons" : "$Controller_buttons_inverted";
+            _loc2_ = !this.bMouseOver && !this.bButtonPressed;
+            _loc1_ = _loc2_ ? "$Controller_buttons" : "$Controller_buttons_inverted";
          }
-         return expectedFormat;
+         return _loc1_;
       }
       
-      private function SetUpTextFields(aTextField:TextField) : *
+      private function SetUpTextFields(param1:TextField) : *
       {
-         aTextField.autoSize = TextFieldAutoSize.LEFT;
-         aTextField.antiAliasType = AntiAliasType.NORMAL;
+         param1.autoSize = TextFieldAutoSize.LEFT;
+         param1.antiAliasType = AntiAliasType.NORMAL;
       }
       
       private function updateButtonHintFilters() : void
       {
-         var index:* = this.filters.indexOf(WarningColorMatrixFilter);
+         var _loc1_:* = this.filters.indexOf(WarningColorMatrixFilter);
          if(this._buttonHintData.IsWarning)
          {
             this.filters = [WarningColorMatrixFilter];

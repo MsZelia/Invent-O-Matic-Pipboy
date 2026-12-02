@@ -4,7 +4,7 @@ package
    import flash.display.MovieClip;
    import flash.text.TextField;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol17")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol294")]
    public class WorldPetsInfoPanel extends MovieClip
    {
       
@@ -20,9 +20,11 @@ package
       
       public var LevelLeft_tf:TextField;
       
-      public var LevelRight_tf:TextField;
-      
       public var Name_tf:TextField;
+      
+      public var Health_tf:TextField;
+      
+      public var Damage_tf:TextField;
       
       private var m_HealthBarMaxWidth:Number;
       
@@ -32,40 +34,42 @@ package
          this.m_HealthBarMaxWidth = this.HealthBar_mc.width;
       }
       
-      public function updateLevel(aLevel:uint, aPercentage:Number, aMaxLevel:uint) : *
+      public function updateLevel(param1:uint, param2:Number, param3:uint) : *
       {
-         var nextLevel:uint = 0;
-         var barPercent:* = 0;
-         if(aLevel >= aMaxLevel)
+         var _loc4_:* = 0;
+         if(param1 >= param3)
          {
-            barPercent = 1;
-            this.LevelLeft_tf.text = aMaxLevel.toString();
-            this.LevelRight_tf.text = aMaxLevel.toString();
+            _loc4_ = 1;
+            this.LevelLeft_tf.text = param3.toString();
          }
          else
          {
-            nextLevel = uint(aLevel + 1);
-            barPercent = Math.max(Math.min(aPercentage,1),0);
-            this.LevelLeft_tf.text = aLevel.toString();
-            this.LevelRight_tf.text = nextLevel.toString();
+            _loc4_ = Math.max(Math.min(param2,1),0);
+            this.LevelLeft_tf.text = param1.toString();
          }
-         var totalWidth:* = this.LevelRight_tf.x + this.LevelRight_tf.width - this.LevelLeft_tf.x;
-         var availableWidth:* = Math.max(MIN_LEVEL_BAR_WIDTH,totalWidth - this.LevelRight_tf.textWidth - this.LevelLeft_tf.textWidth - LEVEL_BAR_TEXT_MARGIN * 2);
+         var _loc5_:Number = this.LevelBarBack_mc.x + this.LevelBarBack_mc.width;
          this.LevelBarBack_mc.x = this.LevelLeft_tf.x + this.LevelLeft_tf.textWidth + LEVEL_BAR_TEXT_MARGIN;
          this.LevelBar_mc.x = this.LevelBarBack_mc.x;
-         this.LevelBarBack_mc.width = availableWidth;
-         this.LevelBar_mc.width = availableWidth * barPercent;
+         var _loc6_:Number = Math.max(MIN_LEVEL_BAR_WIDTH,_loc5_ - this.LevelBarBack_mc.x);
+         this.LevelBarBack_mc.width = _loc6_;
+         this.LevelBar_mc.width = _loc6_ * _loc4_;
       }
       
-      public function updateHealth(aPercentage:Number) : *
+      public function updateHealth(param1:Number, param2:uint, param3:uint) : *
       {
-         this.HealthBar_mc.width = Math.max(Math.min(aPercentage,1),0) * this.m_HealthBarMaxWidth;
+         this.HealthBar_mc.width = Math.max(Math.min(param1,1),0) * this.m_HealthBarMaxWidth;
+         this.Health_tf.text = param2.toString() + "/" + param3.toString();
       }
       
-      public function updateName(aName:String) : *
+      public function updateName(param1:String) : *
       {
-         this.Name_tf.text = aName;
+         this.Name_tf.text = param1;
          GlobalFunc.TruncateSingleLineText(this.Name_tf);
+      }
+      
+      public function updateDamage(param1:uint) : *
+      {
+         this.Damage_tf.text = param1.toString();
       }
    }
 }

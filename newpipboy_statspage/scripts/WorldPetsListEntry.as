@@ -5,7 +5,7 @@ package
    import flash.text.TextField;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol41")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol23")]
    public class WorldPetsListEntry extends BSScrollingListEntry
    {
       
@@ -22,39 +22,39 @@ package
          this.m_BaseX = x;
       }
       
-      override public function SetEntryText(aEntryObject:Object, astrTextOption:String) : *
+      override public function SetEntryText(param1:Object, param2:String) : *
       {
-         var state:* = null;
-         x = this.m_BaseX + aEntryObject.level * ENTRY_INDENT;
-         if(aEntryObject.isCategory())
+         var _loc3_:* = null;
+         x = this.m_BaseX + param1.level * ENTRY_INDENT;
+         if(param1.isCategory())
          {
-            state = aEntryObject.expanded ? "expanded" : "collapsed";
+            _loc3_ = param1.expanded ? "expanded" : "collapsed";
          }
-         else if(aEntryObject.data.FormID == 0)
+         else if(param1.data.FormID == 0)
          {
-            state = "none";
+            _loc3_ = "none";
          }
-         else if(aEntryObject.data.FormID == StatsPage_WorldPetsTab.SelectedFormID)
+         else if(param1.data.FormID == StatsPage_WorldPetsTab.SelectedFormID)
          {
-            state = "enabled";
+            _loc3_ = "enabled";
          }
-         else if(StatsPage_WorldPetsTab.SelectedFormID == 0 && StatsPage_WorldPetsTab.ActiveCampPets.indexOf(aEntryObject.data.FormID) >= 0)
+         else if(StatsPage_WorldPetsTab.SelectedFormID == 0 && StatsPage_WorldPetsTab.ActiveCampPets.indexOf(param1.data.FormID) >= 0)
          {
-            state = "camp";
+            _loc3_ = "camp";
          }
          else
          {
-            state = "disabled";
+            _loc3_ = "disabled";
          }
          if(selected)
          {
-            state += "_selected";
+            _loc3_ += "_selected";
          }
-         gotoAndStop(state);
+         gotoAndStop(_loc3_);
          TextFieldEx.setTextAutoSize(this.Name_tf,"shrink");
-         if(aEntryObject.nodeName != undefined)
+         if(param1.nodeName != undefined)
          {
-            GlobalFunc.SetText(this.Name_tf,aEntryObject.nodeName,true);
+            GlobalFunc.SetText(this.Name_tf,param1.nodeName,true);
          }
          else
          {

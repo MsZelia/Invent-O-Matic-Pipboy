@@ -14,39 +14,39 @@ package Shared.AS3.Data
       
       public function AttachToDataManager() : Boolean
       {
-         var connectedShuttle:UIDataShuttleConnector = BSUIDataManager.ConnectDataShuttleConnector(this);
-         return connectedShuttle == this;
+         var _loc1_:UIDataShuttleConnector = BSUIDataManager.ConnectDataShuttleConnector(this);
+         return _loc1_ == this;
       }
       
-      public function Watch(aProviderName:String, aDoDispatch:Boolean, existingDataShuttle:UIDataFromClient = null) : UIDataFromClient
+      public function Watch(param1:String, param2:Boolean, param3:UIDataFromClient = null) : UIDataFromClient
       {
-         var k:String = null;
-         var payload:Object = new Object();
-         var fromClient:UIDataFromClient = existingDataShuttle;
-         if(!fromClient)
+         var _loc6_:String = null;
+         var _loc4_:Object = new Object();
+         var _loc5_:UIDataFromClient = param3;
+         if(!_loc5_)
          {
-            fromClient = new UIDataFromClient(payload);
+            _loc5_ = new UIDataFromClient(_loc4_);
          }
          else
          {
-            payload = fromClient.data;
-            for(k in payload)
+            _loc4_ = _loc5_.data;
+            for(_loc6_ in _loc4_)
             {
-               payload[k] = undefined;
+               _loc4_[_loc6_] = undefined;
             }
          }
-         if(this._Watch(aProviderName,payload))
+         if(this._Watch(param1,_loc4_))
          {
-            fromClient.isTest = false;
-            fromClient.SetReady(aDoDispatch);
-            return fromClient;
+            _loc5_.isTest = false;
+            _loc5_.SetReady(param2);
+            return _loc5_;
          }
          return null;
       }
       
-      public function onFlush(... args) : void
+      public function onFlush(... rest) : void
       {
-         BSUIDataManager.Flush(args);
+         BSUIDataManager.Flush(rest);
       }
    }
 }

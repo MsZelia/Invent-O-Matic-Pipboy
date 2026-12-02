@@ -66,9 +66,9 @@ package
          this.bItemHealthEnabled = true;
       }
       
-      public function set blankEntryFillTarget(aValue:uint) : void
+      public function set blankEntryFillTarget(param1:uint) : void
       {
-         this.m_BlankEntryFillTarget = aValue;
+         this.m_BlankEntryFillTarget = param1;
       }
       
       public function get blankEntryFillTarget() : uint
@@ -76,9 +76,9 @@ package
          return this.m_BlankEntryFillTarget;
       }
       
-      public function set entrySpacing(aSpacing:Number) : *
+      public function set entrySpacing(param1:Number) : *
       {
-         this.m_EntrySpacing = aSpacing;
+         this.m_EntrySpacing = param1;
          this.m_EntrySpacingChanged = true;
       }
       
@@ -92,9 +92,9 @@ package
          return this.m_EntrySpacing;
       }
       
-      public function set bottomUp(aUp:Boolean) : *
+      public function set bottomUp(param1:Boolean) : *
       {
-         this.m_BottomUp = aUp;
+         this.m_BottomUp = param1;
       }
       
       public function get bottomUp() : Boolean
@@ -102,9 +102,9 @@ package
          return this.m_BottomUp;
       }
       
-      public function set currencyType(aCurrencyType:uint) : *
+      public function set currencyType(param1:uint) : *
       {
-         this._currencyType = aCurrencyType;
+         this._currencyType = param1;
       }
       
       public function get InfoObj() : Array
@@ -112,14 +112,14 @@ package
          return this._InfoObj;
       }
       
-      public function set InfoObj(aNewArray:Array) : *
+      public function set InfoObj(param1:Array) : *
       {
-         this._InfoObj = aNewArray;
+         this._InfoObj = param1;
       }
       
-      public function set showItemDesc(aVal:Boolean) : *
+      public function set showItemDesc(param1:Boolean) : *
       {
-         this._showItemDesc = aVal;
+         this._showItemDesc = param1;
       }
       
       public function get showItemDesc() : Boolean
@@ -127,9 +127,9 @@ package
          return this._showItemDesc;
       }
       
-      public function set showValueEntry(aVal:Boolean) : *
+      public function set showValueEntry(param1:Boolean) : *
       {
-         this._showValueEntry = aVal;
+         this._showValueEntry = param1;
       }
       
       public function get showValueEntry() : Boolean
@@ -142,9 +142,9 @@ package
          return this.m_Count;
       }
       
-      public function set Count(aCount:uint) : void
+      public function set Count(param1:uint) : void
       {
-         this.m_Count = aCount;
+         this.m_Count = param1;
       }
       
       public function onDataChange() : *
@@ -154,202 +154,205 @@ package
       
       override public function redrawUIComponent() : void
       {
-         var newEntry:ItemCard_Entry = null;
-         var legendaryModsAndLevelEntry:Object = null;
-         var durability:Number = NaN;
-         var itemLevel:Number = NaN;
-         var dataIdx:int = 0;
-         var text:String = null;
-         var underscoreIndex:uint = 0;
-         var damageType:uint = 0;
-         var armorType:uint = 0;
-         var entryType:uint = 0;
-         var stackWTEntry:ItemCard_Entry = null;
-         var dataEntry:Object = null;
-         var newDescriptionEntry:ItemCard_DescriptionEntry = null;
+         var _loc2_:ItemCard_Entry = null;
+         var _loc7_:Object = null;
+         var _loc9_:Number = NaN;
+         var _loc11_:Number = NaN;
+         var _loc12_:int = 0;
+         var _loc15_:String = null;
+         var _loc16_:uint = 0;
+         var _loc17_:uint = 0;
+         var _loc18_:uint = 0;
+         var _loc19_:uint = 0;
+         var _loc20_:ItemCard_Entry = null;
+         var _loc21_:Object = null;
+         var _loc22_:ItemCard_DescriptionEntry = null;
          super.redrawUIComponent();
          while(this.numChildren > 0)
          {
             this.removeChildAt(0);
          }
-         var currY:Number = 0;
-         var newEntries:Vector.<ItemCard_Entry> = new Vector.<ItemCard_Entry>();
-         var hasDMGEntry:Boolean = false;
-         var hasDREntry:Boolean = false;
-         var descriptionEntries:Array = new Array();
-         var itemHealthEntry:Object = new Object();
-         var legendaryMods:Number = 0;
-         for(dataIdx = int(this._InfoObj.length - 1); dataIdx >= 0; dataIdx--)
+         var _loc1_:Number = 0;
+         var _loc3_:Vector.<ItemCard_Entry> = new Vector.<ItemCard_Entry>();
+         var _loc4_:Boolean = false;
+         var _loc5_:Boolean = false;
+         var _loc6_:Array = new Array();
+         var _loc8_:Object = new Object();
+         var _loc10_:Number = 0;
+         _loc12_ = int(this._InfoObj.length - 1);
+         while(_loc12_ >= 0)
          {
-            switch(this._InfoObj[dataIdx].text)
+            switch(this._InfoObj[_loc12_].text)
             {
                case ItemCard_MultiEntry.DMG_WEAP_ID:
-                  hasDMGEntry ||= ItemCard_MultiEntry.IsEntryValid(this._InfoObj[dataIdx]);
+                  _loc4_ ||= ItemCard_MultiEntry.IsEntryValid(this._InfoObj[_loc12_]);
                   break;
                case ItemCard_MultiEntry.DMG_ARMO_ID:
-                  hasDREntry ||= ItemCard_MultiEntry.IsEntryValid(this._InfoObj[dataIdx]);
+                  _loc5_ ||= ItemCard_MultiEntry.IsEntryValid(this._InfoObj[_loc12_]);
                   break;
                case "$health":
-                  itemHealthEntry.currentHealth = this._InfoObj[dataIdx].currentHealth;
-                  itemHealthEntry.maxMeterHealth = this._InfoObj[dataIdx].maximumHealth;
-                  itemHealthEntry.maximumHealth = this._InfoObj[dataIdx].maximumHealth;
+                  _loc8_.currentHealth = this._InfoObj[_loc12_].currentHealth;
+                  _loc8_.maxMeterHealth = this._InfoObj[_loc12_].maximumHealth;
+                  _loc8_.maximumHealth = this._InfoObj[_loc12_].maximumHealth;
                   break;
                case "currentHealth":
-                  itemHealthEntry.currentHealth = this._InfoObj[dataIdx].value;
+                  _loc8_.currentHealth = this._InfoObj[_loc12_].value;
                   break;
                case "maxMeterHealth":
-                  itemHealthEntry.maxMeterHealth = this._InfoObj[dataIdx].value;
+                  _loc8_.maxMeterHealth = this._InfoObj[_loc12_].value;
                   break;
                case "minMeterHealth":
-                  itemHealthEntry.minMeterHealth = this._InfoObj[dataIdx].value;
+                  _loc8_.minMeterHealth = this._InfoObj[_loc12_].value;
                   break;
                case "healthPercent":
                case "canSpoil":
                case "isSpoiled":
                   break;
                case "maximumHealth":
-                  itemHealthEntry.maxMeterHealth = this._InfoObj[dataIdx].value;
-                  itemHealthEntry.maximumHealth = this._InfoObj[dataIdx].value;
+                  _loc8_.maxMeterHealth = this._InfoObj[_loc12_].value;
+                  _loc8_.maximumHealth = this._InfoObj[_loc12_].value;
                   break;
                case "legendaryMods":
-                  legendaryMods = Number(this._InfoObj[dataIdx].value);
-                  if(ItemCard_DurabilityEntry.IsEntryValid(this._InfoObj[dataIdx]))
+                  _loc10_ = Number(this._InfoObj[_loc12_].value);
+                  if(ItemCard_DurabilityEntry.IsEntryValid(this._InfoObj[_loc12_]))
                   {
-                     legendaryModsAndLevelEntry = this._InfoObj[dataIdx];
+                     _loc7_ = this._InfoObj[_loc12_];
                   }
                   break;
                case "$StatDurability":
                case "durability":
-                  itemHealthEntry.durability = this._InfoObj[dataIdx].value;
+                  _loc8_.durability = this._InfoObj[_loc12_].value;
                   break;
                case "$StatLevel":
                case "itemLevel":
-                  itemLevel = Number(this._InfoObj[dataIdx].value);
+                  _loc11_ = Number(this._InfoObj[_loc12_].value);
                   break;
                default:
-                  text = this._InfoObj[dataIdx].text;
-                  if(text.search("dmg_") != -1)
+                  _loc15_ = this._InfoObj[_loc12_].text;
+                  if(_loc15_.search("dmg_") != -1)
                   {
-                     hasDMGEntry = true;
-                     underscoreIndex = uint(text.indexOf("_"));
-                     damageType = uint(text.substr(underscoreIndex + 1));
-                     this._InfoObj[dataIdx].damageType = damageType;
-                     this._InfoObj[dataIdx].text = ItemCard_MultiEntry.DMG_WEAP_ID;
+                     _loc4_ = true;
+                     _loc16_ = uint(_loc15_.indexOf("_"));
+                     _loc17_ = uint(_loc15_.substr(_loc16_ + 1));
+                     this._InfoObj[_loc12_].damageType = _loc17_;
+                     this._InfoObj[_loc12_].text = ItemCard_MultiEntry.DMG_WEAP_ID;
                   }
-                  else if(text.search("dr_") != -1)
+                  else if(_loc15_.search("dr_") != -1)
                   {
-                     hasDREntry = true;
-                     underscoreIndex = uint(text.indexOf("_"));
-                     armorType = uint(text.substr(underscoreIndex + 1));
-                     this._InfoObj[dataIdx].damageType = armorType;
-                     this._InfoObj[dataIdx].text = ItemCard_MultiEntry.DMG_ARMO_ID;
+                     _loc5_ = true;
+                     _loc16_ = uint(_loc15_.indexOf("_"));
+                     _loc18_ = uint(_loc15_.substr(_loc16_ + 1));
+                     this._InfoObj[_loc12_].damageType = _loc18_;
+                     this._InfoObj[_loc12_].text = ItemCard_MultiEntry.DMG_ARMO_ID;
                   }
-                  else if(this._InfoObj[dataIdx].entryType != this.ET_ITEM_DESCRIPTION || this._InfoObj[dataIdx].showAsDescription != undefined && !this._InfoObj[dataIdx].showAsDescription)
+                  else if(this._InfoObj[_loc12_].entryType != this.ET_ITEM_DESCRIPTION || this._InfoObj[_loc12_].showAsDescription != undefined && !this._InfoObj[_loc12_].showAsDescription)
                   {
-                     if(ItemCard_DurabilityEntry.IsEntryValid(this._InfoObj[dataIdx]))
+                     if(ItemCard_DurabilityEntry.IsEntryValid(this._InfoObj[_loc12_]))
                      {
-                        legendaryModsAndLevelEntry = this._InfoObj[dataIdx];
+                        _loc7_ = this._InfoObj[_loc12_];
                      }
                      else
                      {
-                        entryType = this.GetEntryType(this._InfoObj[dataIdx]);
-                        newEntry = this.CreateEntry(entryType);
-                        if(newEntry != null)
+                        _loc19_ = this.GetEntryType(this._InfoObj[_loc12_]);
+                        _loc2_ = this.CreateEntry(_loc19_);
+                        if(_loc2_ != null)
                         {
-                           if(this._InfoObj[dataIdx].text == "$wt" && this.m_Count > 1)
+                           if(this._InfoObj[_loc12_].text == "$wt" && this.m_Count > 1)
                            {
-                              stackWTEntry = new ItemCard_StandardEntry();
-                              stackWTEntry.populateStackWeight(this._InfoObj[dataIdx],this.m_Count);
-                              newEntries.push(stackWTEntry);
+                              _loc20_ = new ItemCard_StandardEntry();
+                              _loc20_.populateStackWeight(this._InfoObj[_loc12_],this.m_Count);
+                              _loc3_.push(_loc20_);
                            }
-                           newEntry.PopulateEntry(this._InfoObj[dataIdx]);
-                           newEntries.push(newEntry);
+                           _loc2_.PopulateEntry(this._InfoObj[_loc12_]);
+                           _loc3_.push(_loc2_);
                         }
                      }
                   }
                   break;
             }
+            _loc12_--;
          }
          if(this._showItemDesc)
          {
-            for each(dataEntry in this._InfoObj)
+            for each(_loc21_ in this._InfoObj)
             {
-               if((dataEntry.showAsDescription == true || dataEntry.entryType == this.ET_ITEM_DESCRIPTION) && dataEntry.value != "")
+               if((_loc21_.showAsDescription == true || _loc21_.entryType == this.ET_ITEM_DESCRIPTION) && _loc21_.value != "")
                {
-                  descriptionEntries.push(dataEntry);
+                  _loc6_.push(_loc21_);
                }
             }
          }
-         if(itemLevel)
+         if(_loc11_)
          {
-            legendaryModsAndLevelEntry = {
-               "itemLevel":itemLevel,
-               "legendaryMods":legendaryMods
+            _loc7_ = {
+               "itemLevel":_loc11_,
+               "legendaryMods":_loc10_
             };
          }
-         if(hasDMGEntry)
+         if(_loc4_)
          {
-            newEntry = this.CreateEntry(this.ET_DMG_WEAP);
-            if(newEntry != null)
+            _loc2_ = this.CreateEntry(this.ET_DMG_WEAP);
+            if(_loc2_ != null)
             {
-               (newEntry as ItemCard_MultiEntry).PopulateMultiEntry(this._InfoObj,ItemCard_MultiEntry.DMG_WEAP_ID);
-               newEntries.push(newEntry);
+               (_loc2_ as ItemCard_MultiEntry).PopulateMultiEntry(this._InfoObj,ItemCard_MultiEntry.DMG_WEAP_ID);
+               _loc3_.push(_loc2_);
             }
          }
-         if(hasDREntry)
+         if(_loc5_)
          {
-            newEntry = this.CreateEntry(this.ET_DMG_ARMO);
-            if(newEntry != null)
+            _loc2_ = this.CreateEntry(this.ET_DMG_ARMO);
+            if(_loc2_ != null)
             {
-               (newEntry as ItemCard_MultiEntry).PopulateMultiEntry(this._InfoObj,ItemCard_MultiEntry.DMG_ARMO_ID);
-               newEntries.push(newEntry);
+               (_loc2_ as ItemCard_MultiEntry).PopulateMultiEntry(this._InfoObj,ItemCard_MultiEntry.DMG_ARMO_ID);
+               _loc3_.push(_loc2_);
             }
          }
-         if(itemHealthEntry.maxMeterHealth > 0 && itemHealthEntry.currentHealth != -1 && this.bItemHealthEnabled)
+         if(_loc8_.maxMeterHealth > 0 && _loc8_.currentHealth != -1 && this.bItemHealthEnabled)
          {
-            newEntry = this.CreateEntry(this.ET_ITEM_HEALTH);
-            if(newEntry != null)
+            _loc2_ = this.CreateEntry(this.ET_ITEM_HEALTH);
+            if(_loc2_ != null)
             {
-               (newEntry as ItemCard_ItemHealthEntry).PopulateEntry(itemHealthEntry);
-               newEntries.push(newEntry);
+               (_loc2_ as ItemCard_ItemHealthEntry).PopulateEntry(_loc8_);
+               _loc3_.push(_loc2_);
             }
          }
-         if(legendaryModsAndLevelEntry != null)
+         if(_loc7_ != null)
          {
-            newEntry = this.CreateEntry(this.ET_LEGENDARY_AND_LEVEL);
-            if(newEntry != null)
+            _loc2_ = this.CreateEntry(this.ET_LEGENDARY_AND_LEVEL);
+            if(_loc2_ != null)
             {
-               (newEntry as ItemCard_DurabilityEntry).PopulateEntry(legendaryModsAndLevelEntry);
-               newEntries.push(newEntry);
+               (_loc2_ as ItemCard_DurabilityEntry).PopulateEntry(_loc7_);
+               _loc3_.push(_loc2_);
             }
          }
-         if(descriptionEntries.length > 0)
+         if(_loc6_.length > 0)
          {
-            newEntry = this.CreateEntry(this.ET_ITEM_DESCRIPTION);
-            newDescriptionEntry = newEntry as ItemCard_DescriptionEntry;
-            if(newDescriptionEntry != null)
+            _loc2_ = this.CreateEntry(this.ET_ITEM_DESCRIPTION);
+            _loc22_ = _loc2_ as ItemCard_DescriptionEntry;
+            if(_loc22_ != null)
             {
-               newDescriptionEntry.PopulateEntries(descriptionEntries);
-               newEntries.push(newEntry);
+               _loc22_.PopulateEntries(_loc6_);
+               _loc3_.push(_loc2_);
             }
          }
-         this.FillBlankEntries(newEntries);
-         var newEntriesLen:int = int(newEntries.length);
+         this.FillBlankEntries(_loc3_);
+         var _loc13_:int = int(_loc3_.length);
          if(!this.m_BottomUp)
          {
-            newEntries.reverse();
+            _loc3_.reverse();
          }
          this.m_EntryCount = 0;
-         for(var i:int = 0; i < newEntriesLen; i++)
+         var _loc14_:int = 0;
+         while(_loc14_ < _loc13_)
          {
-            addChild(newEntries[i]);
-            if(newEntries[i] is ItemCard_MultiEntry)
+            addChild(_loc3_[_loc14_]);
+            if(_loc3_[_loc14_] is ItemCard_MultiEntry)
             {
-               this.m_EntryCount += (newEntries[i] as ItemCard_MultiEntry).entryCount;
+               this.m_EntryCount += (_loc3_[_loc14_] as ItemCard_MultiEntry).entryCount;
             }
-            else if(newEntries[i] is ItemCard_ComponentsEntry)
+            else if(_loc3_[_loc14_] is ItemCard_ComponentsEntry)
             {
-               this.m_EntryCount += (newEntries[i] as ItemCard_ComponentsEntry).entryCount;
+               this.m_EntryCount += (_loc3_[_loc14_] as ItemCard_ComponentsEntry).entryCount;
             }
             else
             {
@@ -357,135 +360,140 @@ package
             }
             if(this.m_BottomUp)
             {
-               if(currY < 0)
+               if(_loc1_ < 0)
                {
-                  currY -= this.m_EntrySpacing;
+                  _loc1_ -= this.m_EntrySpacing;
                }
-               currY -= newEntries[i].height;
-               newEntries[i].y = currY;
+               _loc1_ -= _loc3_[_loc14_].height;
+               _loc3_[_loc14_].y = _loc1_;
             }
             else
             {
-               newEntries[i].y = currY;
-               currY += newEntries[i].height + this.m_EntrySpacing;
+               _loc3_[_loc14_].y = _loc1_;
+               _loc1_ += _loc3_[_loc14_].height + this.m_EntrySpacing;
             }
+            _loc14_++;
          }
          dispatchEvent(new Event(EVENT_ITEM_CARD_UPDATED,true));
       }
       
-      private function FillBlankEntries(aEntries:Vector.<ItemCard_Entry>) : void
+      private function FillBlankEntries(param1:Vector.<ItemCard_Entry>) : void
       {
-         var newEntry:ItemCard_Entry = null;
-         var blankIndex:uint = 0;
-         var actualNumEntries:int = 0;
-         var entriesLen:int = int(aEntries.length);
-         for(var i:int = 0; i < entriesLen; i++)
+         var _loc5_:ItemCard_Entry = null;
+         var _loc6_:uint = 0;
+         var _loc2_:int = 0;
+         var _loc3_:int = int(param1.length);
+         var _loc4_:int = 0;
+         while(_loc4_ < _loc3_)
          {
-            if(aEntries[i] is ItemCard_MultiEntry)
+            if(param1[_loc4_] is ItemCard_MultiEntry)
             {
-               actualNumEntries += (aEntries[i] as ItemCard_MultiEntry).entryCount;
+               _loc2_ += (param1[_loc4_] as ItemCard_MultiEntry).entryCount;
             }
-            else if(aEntries[i] is ItemCard_ComponentsEntry)
+            else if(param1[_loc4_] is ItemCard_ComponentsEntry)
             {
-               actualNumEntries += (aEntries[i] as ItemCard_ComponentsEntry).entryCount;
+               _loc2_ += (param1[_loc4_] as ItemCard_ComponentsEntry).entryCount;
             }
             else
             {
-               actualNumEntries++;
+               _loc2_++;
             }
+            _loc4_++;
          }
-         if(actualNumEntries < this.m_BlankEntryFillTarget)
+         if(_loc2_ < this.m_BlankEntryFillTarget)
          {
-            for(blankIndex = uint(actualNumEntries); blankIndex < this.m_BlankEntryFillTarget; blankIndex++)
+            _loc6_ = uint(_loc2_);
+            while(_loc6_ < this.m_BlankEntryFillTarget)
             {
-               newEntry = new ItemCard_StandardEntry();
-               newEntry.PopulateEntry({
+               _loc5_ = new ItemCard_StandardEntry();
+               _loc5_.PopulateEntry({
                   "text":"",
                   "value":""
                });
-               aEntries.unshift(newEntry);
+               param1.unshift(_loc5_);
+               _loc6_++;
             }
          }
       }
       
-      private function GetEntryType(aEntryObj:Object) : uint
+      private function GetEntryType(param1:Object) : uint
       {
-         var returnVal:uint = this.ET_STANDARD;
-         if(aEntryObj.text == "$val")
+         var _loc2_:uint = this.ET_STANDARD;
+         if(param1.text == "$val")
          {
-            returnVal = this.ET_VALUE;
+            _loc2_ = this.ET_VALUE;
          }
-         else if(aEntryObj.damageType == 10 || aEntryObj.entryType == this.ET_AMMO)
+         else if(param1.damageType == 10 || param1.entryType == this.ET_AMMO)
          {
-            returnVal = this.ET_AMMO;
+            _loc2_ = this.ET_AMMO;
          }
-         else if(aEntryObj.duration != null && aEntryObj.duration > 0)
+         else if(param1.duration != null && param1.duration > 0)
          {
-            returnVal = this.ET_TIMED_EFFECT;
+            _loc2_ = this.ET_TIMED_EFFECT;
          }
-         else if(aEntryObj.components is Array && aEntryObj.components.length > 0)
+         else if(param1.components is Array && param1.components.length > 0)
          {
-            returnVal = this.ET_COMPONENTS_LIST;
+            _loc2_ = this.ET_COMPONENTS_LIST;
          }
-         else if(aEntryObj.text == "$ATTACKMODE")
+         else if(param1.text == "$ATTACKMODE")
          {
-            returnVal = this.ET_FIRE_MODE;
+            _loc2_ = this.ET_FIRE_MODE;
          }
-         else if(aEntryObj.hideDifferenceValue == true)
+         else if(param1.hideDifferenceValue == true)
          {
-            returnVal = this.ET_HIDE_DIFFERENCE;
+            _loc2_ = this.ET_HIDE_DIFFERENCE;
          }
-         return returnVal;
+         return _loc2_;
       }
       
-      private function CreateEntry(aEntryType:uint) : ItemCard_Entry
+      private function CreateEntry(param1:uint) : ItemCard_Entry
       {
-         var returnVal:ItemCard_Entry = null;
-         switch(aEntryType)
+         var _loc2_:ItemCard_Entry = null;
+         switch(param1)
          {
             case this.ET_VALUE:
                if(this._showValueEntry)
                {
-                  returnVal = new ItemCard_ValueEntry();
-                  (returnVal as ItemCard_ValueEntry).currencyType = this._currencyType;
+                  _loc2_ = new ItemCard_ValueEntry();
+                  (_loc2_ as ItemCard_ValueEntry).currencyType = this._currencyType;
                }
                break;
             case this.ET_STANDARD:
-               returnVal = new ItemCard_StandardEntry();
+               _loc2_ = new ItemCard_StandardEntry();
                break;
             case this.ET_AMMO:
-               returnVal = new ItemCard_AmmoEntry();
+               _loc2_ = new ItemCard_AmmoEntry();
                break;
             case this.ET_DMG_WEAP:
             case this.ET_DMG_ARMO:
-               returnVal = new ItemCard_MultiEntry();
+               _loc2_ = new ItemCard_MultiEntry();
                if(this.m_EntrySpacingChanged)
                {
-                  (returnVal as ItemCard_MultiEntry).entrySpacing = this.m_EntrySpacing;
+                  (_loc2_ as ItemCard_MultiEntry).entrySpacing = this.m_EntrySpacing;
                }
                break;
             case this.ET_TIMED_EFFECT:
-               returnVal = new ItemCard_TimedEntry();
+               _loc2_ = new ItemCard_TimedEntry();
                break;
             case this.ET_COMPONENTS_LIST:
-               returnVal = new ItemCard_ComponentsEntry();
+               _loc2_ = new ItemCard_ComponentsEntry();
                break;
             case this.ET_ITEM_DESCRIPTION:
-               returnVal = new ItemCard_DescriptionEntry();
+               _loc2_ = new ItemCard_DescriptionEntry();
                break;
             case this.ET_LEGENDARY_AND_LEVEL:
-               returnVal = new ItemCard_DurabilityEntry();
+               _loc2_ = new ItemCard_DurabilityEntry();
                break;
             case this.ET_ITEM_HEALTH:
-               returnVal = new ItemCard_ItemHealthEntry();
+               _loc2_ = new ItemCard_ItemHealthEntry();
                break;
             case this.ET_FIRE_MODE:
-               returnVal = new ItemCard_FireModeEntry();
+               _loc2_ = new ItemCard_FireModeEntry();
                break;
             case this.ET_HIDE_DIFFERENCE:
-               returnVal = new ItemCard_HideDifferenceEntry();
+               _loc2_ = new ItemCard_HideDifferenceEntry();
          }
-         return returnVal;
+         return _loc2_;
       }
       
       public function HideItemHealth() : *

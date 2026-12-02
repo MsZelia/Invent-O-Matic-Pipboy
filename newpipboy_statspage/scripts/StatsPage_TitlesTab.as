@@ -8,7 +8,7 @@ package
    import flash.text.TextField;
    import flash.ui.Keyboard;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol266")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol271")]
    public class StatsPage_TitlesTab extends IPipBoyTab
    {
       
@@ -61,14 +61,14 @@ package
          return ActiveList == NewPipBoyShared.STATS_TAB_PREFIX ? SelectedPrefix : SelectedSuffix;
       }
       
-      override public function processProvider(aData:Object, aType:uint) : void
+      override public function processProvider(param1:Object, param2:uint) : void
       {
-         StatsPage_TitlesTab.ActiveList = aData.TabIndex;
-         StatsPage_TitlesTab.SelectedPrefix = aData.PrefixFormID;
-         StatsPage_TitlesTab.SelectedSuffix = aData.SuffixFormID;
-         this.m_IsPrefix = aData.TabIndex == NewPipBoyShared.STATS_TAB_PREFIX;
-         this.m_BaseName = aData.BaseName;
-         this.m_Data = aData;
+         StatsPage_TitlesTab.ActiveList = param1.TabIndex;
+         StatsPage_TitlesTab.SelectedPrefix = param1.PrefixFormID;
+         StatsPage_TitlesTab.SelectedSuffix = param1.SuffixFormID;
+         this.m_IsPrefix = param1.TabIndex == NewPipBoyShared.STATS_TAB_PREFIX;
+         this.m_BaseName = param1.BaseName;
+         this.m_Data = param1;
          this.setDisplay();
          this.setName();
       }
@@ -107,58 +107,58 @@ package
          var filterAndUpdateTitlesFunc:Function;
          this.m_PrefixString = "";
          this.m_SuffixString = "";
-         filterAndUpdateTitlesFunc = function(title:Object, index:int, arr:Array):Boolean
+         filterAndUpdateTitlesFunc = function(param1:Object, param2:int, param3:Array):Boolean
          {
-            var flag:uint = m_IsPrefix ? PREFIX_FLAG : SUFFIX_FLAG;
-            if(title.formID == StatsPage_TitlesTab.SelectedPrefix)
+            var _loc4_:uint = m_IsPrefix ? PREFIX_FLAG : SUFFIX_FLAG;
+            if(param1.formID == StatsPage_TitlesTab.SelectedPrefix)
             {
-               m_PrefixString = title.title;
+               m_PrefixString = param1.title;
             }
-            if(title.formID == StatsPage_TitlesTab.SelectedSuffix)
+            if(param1.formID == StatsPage_TitlesTab.SelectedSuffix)
             {
-               m_SuffixString = title.title;
+               m_SuffixString = param1.title;
             }
-            return (title.flags & flag) != 0;
+            return (param1.flags & _loc4_) != 0;
          };
          this.List_mc.entryData = (this.m_Data.Titles as Array).filter(filterAndUpdateTitlesFunc).sortOn(["title"]);
          this.List_mc.selectedIndex = 0;
          this.List_mc.visible = true;
       }
       
-      private function onItemPress(e:Event) : *
+      private function onItemPress(param1:Event) : *
       {
-         var selected:Object = this.List_mc.selectedEntry;
-         var selectedForm:uint = uint(selected.formID);
-         var isDeselecting:Boolean = this.m_IsPrefix ? StatsPage_TitlesTab.SelectedPrefix == selectedForm : StatsPage_TitlesTab.SelectedSuffix == selectedForm;
-         if(isDeselecting)
+         var _loc2_:Object = this.List_mc.selectedEntry;
+         var _loc3_:uint = uint(_loc2_.formID);
+         var _loc4_:Boolean = this.m_IsPrefix ? StatsPage_TitlesTab.SelectedPrefix == _loc3_ : StatsPage_TitlesTab.SelectedSuffix == _loc3_;
+         if(_loc4_)
          {
-            selectedForm = 0;
+            _loc3_ = 0;
          }
          if(this.m_IsPrefix)
          {
-            StatsPage_TitlesTab.SelectedPrefix = selectedForm;
-            this.m_PrefixString = isDeselecting ? "" : selected.title;
+            StatsPage_TitlesTab.SelectedPrefix = _loc3_;
+            this.m_PrefixString = _loc4_ ? "" : _loc2_.title;
          }
          else
          {
-            StatsPage_TitlesTab.SelectedSuffix = selectedForm;
-            this.m_SuffixString = isDeselecting ? "" : selected.title;
+            StatsPage_TitlesTab.SelectedSuffix = _loc3_;
+            this.m_SuffixString = _loc4_ ? "" : _loc2_.title;
          }
          this.setName();
-         BSUIDataManager.dispatchEvent(new CustomEvent(NewPipBoyShared.STAT_NEW_TITLE,{"formID":selectedForm}));
+         BSUIDataManager.dispatchEvent(new CustomEvent(NewPipBoyShared.STAT_NEW_TITLE,{"formID":_loc3_}));
          this.List_mc.invalidateData();
       }
       
-      private function onHighlightChange(aEvent:Event) : void
+      private function onHighlightChange(param1:Event) : void
       {
          this.m_LastCheckTime = 0;
          this.m_Bounced = false;
          GlobalFunc.PlayMenuSound("UIGeneralFocus");
       }
       
-      override public function ProcessRightThumbstickInput(auiDirection:uint) : Boolean
+      override public function ProcessRightThumbstickInput(param1:uint) : Boolean
       {
-         switch(auiDirection)
+         switch(param1)
          {
             case NewPipBoyShared.DIRECTION_UP:
                if(this.List_mc.selectedIndex > 0)
@@ -175,27 +175,27 @@ package
          return true;
       }
       
-      override public function CanSwitchTabs(aEventName:String) : Boolean
+      override public function CanSwitchTabs(param1:String) : Boolean
       {
-         var didBounce:Boolean = this.m_Bounced;
+         var _loc2_:Boolean = this.m_Bounced;
          this.m_Bounced = false;
-         var skipBounceCheck:Boolean = aEventName == "CLICK" || aEventName.indexOf("Strafe") != -1;
-         var stickCheck:* = aEventName.indexOf("Stick") != -1;
-         if(!didBounce && (skipBounceCheck || stickCheck))
+         var _loc3_:Boolean = param1 == "CLICK" || param1.indexOf("Strafe") != -1;
+         var _loc4_:* = param1.indexOf("Stick") != -1;
+         if(!_loc2_ && (_loc3_ || _loc4_))
          {
             this.m_LastCheckTime = new Date().getTime();
          }
-         return didBounce || skipBounceCheck;
+         return _loc2_ || _loc3_;
       }
       
-      private function onEdgeBounce(aEvent:Event) : void
+      private function onEdgeBounce(param1:Event) : void
       {
-         var diff:Number = NaN;
+         var _loc2_:Number = NaN;
          if(stage.focus == this.List_mc)
          {
             this.m_Bounced = true;
-            diff = new Date().getTime() - this.m_LastCheckTime;
-            if(diff < RECHECK_DELAY)
+            _loc2_ = new Date().getTime() - this.m_LastCheckTime;
+            if(_loc2_ < RECHECK_DELAY)
             {
                switch(this.List_mc.lastNavDirection)
                {

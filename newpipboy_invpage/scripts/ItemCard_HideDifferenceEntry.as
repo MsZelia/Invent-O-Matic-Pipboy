@@ -8,13 +8,13 @@ package
          super();
       }
       
-      override public function PopulateEntry(aInfoObj:Object) : *
+      override public function PopulateEntry(param1:Object) : *
       {
          if(totalFrames > 1)
          {
-            gotoAndStop(aInfoObj.difference != 0 ? (aInfoObj.difference > 0 ? "good" : "bad") : "default");
+            gotoAndStop(param1.difference != 0 ? (param1.difference > 0 ? "good" : "bad") : "default");
          }
-         super.PopulateEntry(aInfoObj);
+         super.PopulateEntry(param1);
       }
    }
 }

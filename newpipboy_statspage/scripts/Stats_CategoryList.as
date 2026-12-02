@@ -2,7 +2,7 @@ package
 {
    import Shared.AS3.BSScrollingList;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol219")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol222")]
    public dynamic class Stats_CategoryList extends BSScrollingList
    {
       

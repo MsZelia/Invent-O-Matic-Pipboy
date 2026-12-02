@@ -67,9 +67,9 @@ package
          return this.m_ShouldUpdateItemCardScroll;
       }
       
-      public function set ShouldUpdateItemCardScroll(aBool:Boolean) : void
+      public function set ShouldUpdateItemCardScroll(param1:Boolean) : void
       {
-         this.m_ShouldUpdateItemCardScroll = aBool;
+         this.m_ShouldUpdateItemCardScroll = param1;
       }
       
       public function get DisableInput() : Boolean
@@ -77,9 +77,9 @@ package
          return this.m_DisableInput;
       }
       
-      public function set DisableInput(aBool:Boolean) : void
+      public function set DisableInput(param1:Boolean) : void
       {
-         this.m_DisableInput = aBool;
+         this.m_DisableInput = param1;
       }
       
       public function get AllowAutoScroll() : Boolean
@@ -87,43 +87,43 @@ package
          return this.m_AllowAutoScroll;
       }
       
-      public function set AllowAutoScroll(aBool:Boolean) : void
+      public function set AllowAutoScroll(param1:Boolean) : void
       {
-         this.m_AllowAutoScroll = aBool;
+         this.m_AllowAutoScroll = param1;
       }
       
-      public function ProcessRightThumbstickInput(auiDirection:uint) : Boolean
+      public function ProcessRightThumbstickInput(param1:uint) : Boolean
       {
-         var bHandled:Boolean = false;
+         var _loc2_:Boolean = false;
          if(this.isItemCardScrollable() && !this.DisableInput && visible)
          {
-            if(auiDirection == 1)
+            if(param1 == 1)
             {
                this.scrollItemCard(true);
             }
-            else if(auiDirection == 3)
+            else if(param1 == 3)
             {
                this.scrollItemCard(false);
             }
-            bHandled = true;
+            _loc2_ = true;
          }
-         return bHandled;
+         return _loc2_;
       }
       
-      public function onMouseWheel(event:MouseEvent) : void
+      public function onMouseWheel(param1:MouseEvent) : void
       {
-         var globalMouse:Point = localToGlobal(new Point(mouseX,mouseY));
-         if(this.isItemCardScrollable() && !this.DisableInput && visible && hitTestPoint(globalMouse.x,globalMouse.y))
+         var _loc2_:Point = localToGlobal(new Point(mouseX,mouseY));
+         if(this.isItemCardScrollable() && !this.DisableInput && visible && hitTestPoint(_loc2_.x,_loc2_.y))
          {
-            if(event.delta > 0)
+            if(param1.delta > 0)
             {
                this.scrollItemCard(true);
             }
-            else if(event.delta < 0)
+            else if(param1.delta < 0)
             {
                this.scrollItemCard(false);
             }
-            event.stopPropagation();
+            param1.stopPropagation();
          }
       }
       
@@ -132,49 +132,49 @@ package
          return this.ItemCard_mc.height > this.m_OriginalMaskSizerHeight;
       }
       
-      private function scrollItemCard(aIsScrollUp:Boolean) : void
+      private function scrollItemCard(param1:Boolean) : void
       {
-         var maxY:Number = this.m_OriginalItemCardY + this.m_HeightDifference;
+         var _loc2_:Number = this.m_OriginalItemCardY + this.m_HeightDifference;
          this.clearTween();
-         if(aIsScrollUp)
+         if(param1)
          {
-            if(this.ItemCard_mc.y < maxY)
+            if(this.ItemCard_mc.y < _loc2_)
             {
-               this.ItemCard_mc.y = Math.min(this.ItemCard_mc.y + SCROLL_SPEED,maxY);
+               this.ItemCard_mc.y = Math.min(this.ItemCard_mc.y + SCROLL_SPEED,_loc2_);
             }
          }
          else if(this.ItemCard_mc.y > this.m_OriginalItemCardY)
          {
             this.ItemCard_mc.y = Math.max(this.ItemCard_mc.y - SCROLL_SPEED,this.m_OriginalItemCardY);
          }
-         this.ScrollUp_mc.visible = this.ItemCard_mc.y != maxY;
+         this.ScrollUp_mc.visible = this.ItemCard_mc.y != _loc2_;
          this.ScrollDown_mc.visible = this.ItemCard_mc.y != this.m_OriginalItemCardY;
       }
       
       private function onItemCardUpdated() : void
       {
-         var isMinHeightDiff:* = false;
-         var tweenTime:Number = NaN;
+         var _loc1_:* = false;
+         var _loc2_:Number = NaN;
          if(this.m_ShouldUpdateItemCardScroll)
          {
             this.m_ShouldUpdateItemCardScroll = false;
             this.m_HeightDifference = this.ItemCard_mc.height - this.m_OriginalMaskSizerHeight;
-            isMinHeightDiff = this.m_HeightDifference >= SCROLL_MIN_HEIGHT_DIFF;
+            _loc1_ = this.m_HeightDifference >= SCROLL_MIN_HEIGHT_DIFF;
             if(this.isItemCardScrollable())
             {
-               this.ScrollUp_mc.visible = isMinHeightDiff;
-               this.ScrollDown_mc.visible = isMinHeightDiff;
-               this.ScrollButtonData.ButtonVisible = isMinHeightDiff;
+               this.ScrollUp_mc.visible = _loc1_;
+               this.ScrollDown_mc.visible = _loc1_;
+               this.ScrollButtonData.ButtonVisible = _loc1_;
                this.ItemCard_mc.y = this.m_OriginalItemCardY + this.m_HeightDifference;
-               if(isMinHeightDiff)
+               if(_loc1_)
                {
                   this.clearTween();
                   this.MaskSizer_mc.height = this.m_OriginalMaskSizerHeight;
                   this.MaskSizer_mc.y = this.m_OriginalMaskSizerY;
                   if(this.m_AllowAutoScroll)
                   {
-                     tweenTime = this.m_HeightDifference * TWEEN_TIME_MODIFIER;
-                     this.m_ItemCardTween = new Tween(this.ItemCard_mc,"y",Regular.easeInOut,this.ItemCard_mc.y,this.m_OriginalItemCardY,tweenTime,true);
+                     _loc2_ = this.m_HeightDifference * TWEEN_TIME_MODIFIER;
+                     this.m_ItemCardTween = new Tween(this.ItemCard_mc,"y",Regular.easeInOut,this.ItemCard_mc.y,this.m_OriginalItemCardY,_loc2_,true);
                      this.m_ItemCardTween.looping = true;
                   }
                }

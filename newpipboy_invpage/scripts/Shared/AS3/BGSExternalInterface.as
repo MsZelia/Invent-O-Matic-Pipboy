@@ -8,26 +8,26 @@ package Shared.AS3
          super();
       }
       
-      public static function call(BGSCodeObj:Object, ... args) : void
+      public static function call(param1:Object, ... rest) : void
       {
-         var funcName:String = null;
-         var func:Function = null;
-         if(BGSCodeObj != null)
+         var _loc3_:String = null;
+         var _loc4_:Function = null;
+         if(param1 != null)
          {
-            funcName = args.shift();
-            func = BGSCodeObj[funcName];
-            if(func != null)
+            _loc3_ = rest.shift();
+            _loc4_ = param1[_loc3_];
+            if(_loc4_ != null)
             {
-               func.apply(null,args);
+               _loc4_.apply(null,rest);
             }
             else
             {
-               trace("BGSExternalInterface::call -- Can\'t call function \'" + funcName + "\' on BGSCodeObj. This function doesn\'t exist!");
+               trace("BGSExternalInterface::call -- Can\'t call function \'" + _loc3_ + "\' on BGSCodeObj. This function doesn\'t exist!");
             }
          }
          else
          {
-            trace("BGSExternalInterface::call -- Can\'t call function \'" + funcName + "\' on BGSCodeObj. BGSCodeObj is null!");
+            trace("BGSExternalInterface::call -- Can\'t call function \'" + _loc3_ + "\' on BGSCodeObj. BGSCodeObj is null!");
          }
       }
    }

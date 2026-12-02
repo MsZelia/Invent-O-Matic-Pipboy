@@ -146,19 +146,23 @@ package Shared
       
       public static const WORLD_TYPE_PUBLICCUSTOM:uint = 7;
       
-      public static const QUEST_DISPLAY_TYPE_NONE:uint = 0;
+      public static const QUEST_DISPLAY_TYPE_NONE:uint = EnumHelper.GetEnum(0);
       
-      public static const QUEST_DISPLAY_TYPE_MAIN:uint = 1;
+      public static const QUEST_DISPLAY_TYPE_MAIN:uint = EnumHelper.GetEnum();
       
-      public static const QUEST_DISPLAY_TYPE_SIDE:uint = 2;
+      public static const QUEST_DISPLAY_TYPE_SIDE:uint = EnumHelper.GetEnum();
       
-      public static const QUEST_DISPLAY_TYPE_MISC:uint = 3;
+      public static const QUEST_DISPLAY_TYPE_MISC:uint = EnumHelper.GetEnum();
       
-      public static const QUEST_DISPLAY_TYPE_EVENT:uint = 4;
+      public static const QUEST_DISPLAY_TYPE_EVENT:uint = EnumHelper.GetEnum();
       
-      public static const QUEST_DISPLAY_TYPE_OTHER:uint = 5;
+      public static const QUEST_DISPLAY_TYPE_OTHER:uint = EnumHelper.GetEnum();
       
-      public static const QUEST_DISPLAY_TYPE_FUEL:uint = 6;
+      public static const QUEST_DISPLAY_TYPE_FUEL:uint = EnumHelper.GetEnum();
+      
+      public static const QUEST_TARGET_STYLE_DEFAULT:uint = EnumHelper.GetEnum(0);
+      
+      public static const QUEST_TARGET_STYLE_HIGH_PRIORITY:uint = EnumHelper.GetEnum();
       
       public static const STAT_VALUE_TYPE_INTEGER:uint = 0;
       
@@ -290,6 +294,8 @@ package Shared
       
       public static const REWARD_TYPE_ENUM_PLAYER_TITLE:* = 39;
       
+      public static const REWARD_TYPE_ENUM_MR_FUZZY_TOKEN:* = 41;
+      
       public static const CUSTOM_TITLE_DELIMITER:* = "<";
       
       public static const CUSTOM_TITLE_DIVIDER:* = " |";
@@ -413,645 +419,685 @@ package Shared
          super();
       }
       
-      public static function GetButtonFontKey(aMapping:String, bIsGen9:Boolean = false) : String
+      public static function GetButtonFontKey(param1:String, param2:Boolean = false) : String
       {
-         var fontKey:String = "";
-         if(bIsGen9 && Boolean(ButtonMappingToFontKeyGen9.hasOwnProperty(aMapping)))
+         var _loc3_:String = "";
+         if(param2 && Boolean(ButtonMappingToFontKeyGen9.hasOwnProperty(param1)))
          {
-            fontKey = ButtonMappingToFontKeyGen9[aMapping];
+            _loc3_ = ButtonMappingToFontKeyGen9[param1];
          }
-         else if(ButtonMappingToFontKey.hasOwnProperty(aMapping))
+         else if(ButtonMappingToFontKey.hasOwnProperty(param1))
          {
-            fontKey = ButtonMappingToFontKey[aMapping];
+            _loc3_ = ButtonMappingToFontKey[param1];
          }
-         return fontKey;
+         return _loc3_;
       }
       
-      public static function CloneObject(aObjectToClone:Object) : *
+      public static function CloneObject(param1:Object) : *
       {
-         var byteArray:ByteArray = new ByteArray();
-         byteArray.writeObject(aObjectToClone);
-         byteArray.position = 0;
-         return byteArray.readObject();
+         var _loc2_:ByteArray = new ByteArray();
+         _loc2_.writeObject(param1);
+         _loc2_.position = 0;
+         return _loc2_.readObject();
       }
       
-      public static function GenerateNameAndTitle(nameSource:String) : String
+      public static function GenerateNameAndTitle(param1:String) : String
       {
-         var x:uint = 0;
-         var builtName:String = "";
-         var splitNames:Array = nameSource.split(CUSTOM_TITLE_DELIMITER);
-         builtName = splitNames[0];
-         var hasTitle:Boolean = splitNames.length > 2 ? !(splitNames[1] == "" && splitNames[2] == "") : splitNames.length > 1 && splitNames[1] != "";
-         if(hasTitle)
+         var _loc5_:uint = 0;
+         var _loc2_:String = "";
+         var _loc3_:Array = param1.split(CUSTOM_TITLE_DELIMITER);
+         _loc2_ = _loc3_[0];
+         var _loc4_:Boolean = _loc3_.length > 2 ? !(_loc3_[1] == "" && _loc3_[2] == "") : _loc3_.length > 1 && _loc3_[1] != "";
+         if(_loc4_)
          {
-            builtName += CUSTOM_TITLE_DIVIDER;
-            for(x = 1; x < splitNames.length; x++)
+            _loc2_ += CUSTOM_TITLE_DIVIDER;
+            _loc5_ = 1;
+            while(_loc5_ < _loc3_.length)
             {
-               builtName += " " + splitNames[x];
+               _loc2_ += " " + _loc3_[_loc5_];
+               _loc5_++;
             }
          }
-         return builtName;
+         return _loc2_;
       }
       
-      public static function GenerateName(nameSource:String) : String
+      public static function SetQuestKeyframe(param1:MovieClip, param2:uint, param3:uint, param4:Boolean = false) : void
       {
-         return nameSource.split(CUSTOM_TITLE_DELIMITER)[0];
-      }
-      
-      public static function HasPlayerTitle(nameSource:String) : Boolean
-      {
-         return nameSource.indexOf(CUSTOM_TITLE_DELIMITER) > -1;
-      }
-      
-      public static function HasCampTitle(nameSource:String) : Boolean
-      {
-         var splitNames:Array = nameSource.split(CUSTOM_TITLE_DELIMITER);
-         return splitNames.length > 2 && !(splitNames[1] == "" && splitNames[2] == "");
-      }
-      
-      public static function GenerateTitle(nameSource:String) : String
-      {
-         var x:uint = 0;
-         var builtTitle:String = "";
-         var splitNames:Array = nameSource.split(CUSTOM_TITLE_DELIMITER);
-         if(splitNames.length > 1)
+         var _loc5_:* = null;
+         var _loc6_:Boolean = false;
+         if(param1)
          {
-            builtTitle = splitNames[1];
-            for(x = 2; x < splitNames.length; x++)
+            _loc6_ = true;
+            switch(param2)
             {
-               if(splitNames[x].length > 0)
+               case QUEST_DISPLAY_TYPE_MAIN:
+                  _loc5_ = "Main";
+                  break;
+               case QUEST_DISPLAY_TYPE_SIDE:
+                  _loc5_ = "Side";
+                  break;
+               case QUEST_DISPLAY_TYPE_FUEL:
+                  _loc5_ = param4 ? "Fuel" : "Misc";
+                  _loc6_ = false;
+                  break;
+               default:
+                  _loc5_ = "Misc";
+                  _loc6_ = false;
+            }
+            if(_loc6_ && param3 == QUEST_TARGET_STYLE_HIGH_PRIORITY)
+            {
+               _loc5_ += "Priority";
+            }
+            param1.gotoAndStop(_loc5_);
+         }
+      }
+      
+      public static function GenerateName(param1:String) : String
+      {
+         return param1.split(CUSTOM_TITLE_DELIMITER)[0];
+      }
+      
+      public static function HasPlayerTitle(param1:String) : Boolean
+      {
+         return param1.indexOf(CUSTOM_TITLE_DELIMITER) > -1;
+      }
+      
+      public static function HasCampTitle(param1:String) : Boolean
+      {
+         var _loc2_:Array = param1.split(CUSTOM_TITLE_DELIMITER);
+         return _loc2_.length > 2 && !(_loc2_[1] == "" && _loc2_[2] == "");
+      }
+      
+      public static function GenerateTitle(param1:String) : String
+      {
+         var _loc4_:uint = 0;
+         var _loc2_:String = "";
+         var _loc3_:Array = param1.split(CUSTOM_TITLE_DELIMITER);
+         if(_loc3_.length > 1)
+         {
+            _loc2_ = _loc3_[1];
+            _loc4_ = 2;
+            while(_loc4_ < _loc3_.length)
+            {
+               if(_loc3_[_loc4_].length > 0)
                {
-                  builtTitle += " " + splitNames[x];
+                  _loc2_ += " " + _loc3_[_loc4_];
                }
+               _loc4_++;
             }
          }
-         return builtTitle;
+         return _loc2_;
       }
       
-      public static function GenerateNameAndTitleArray(nameSource:String) : Array
+      public static function GenerateNameAndTitleArray(param1:String) : Array
       {
-         var x:uint = 0;
-         var splitNames:Array = nameSource.split(CUSTOM_TITLE_DELIMITER);
-         var builtTitle:String = "";
-         if(splitNames.length > 1)
+         var _loc5_:uint = 0;
+         var _loc2_:Array = param1.split(CUSTOM_TITLE_DELIMITER);
+         var _loc3_:String = "";
+         if(_loc2_.length > 1)
          {
-            builtTitle = splitNames[1];
-            for(x = 2; x < splitNames.length; x++)
+            _loc3_ = _loc2_[1];
+            _loc5_ = 2;
+            while(_loc5_ < _loc2_.length)
             {
-               if(splitNames[x].length > 0)
+               if(_loc2_[_loc5_].length > 0)
                {
-                  builtTitle += " " + splitNames[x];
+                  _loc3_ += " " + _loc2_[_loc5_];
                }
+               _loc5_++;
             }
          }
-         var builtStrings:Array = new Array(splitNames[0]);
-         if(builtTitle != "")
+         var _loc4_:Array = new Array(_loc2_[0]);
+         if(_loc3_ != "")
          {
-            builtStrings.push(builtTitle);
+            _loc4_.push(_loc3_);
          }
-         return builtStrings;
+         return _loc4_;
       }
       
-      public static function Lerp(aTargetMin:Number, aTargetMax:Number, aSourceMin:Number, aSourceMax:Number, aSource:Number, abClamp:Boolean) : Number
+      public static function Lerp(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number, param6:Boolean) : Number
       {
-         var fresult:Number = aTargetMin + (aSource - aSourceMin) / (aSourceMax - aSourceMin) * (aTargetMax - aTargetMin);
-         if(abClamp)
+         var _loc7_:Number = param1 + (param5 - param3) / (param4 - param3) * (param2 - param1);
+         if(param6)
          {
-            if(aTargetMin < aTargetMax)
+            if(param1 < param2)
             {
-               fresult = Math.min(Math.max(fresult,aTargetMin),aTargetMax);
+               _loc7_ = Math.min(Math.max(_loc7_,param1),param2);
             }
             else
             {
-               fresult = Math.min(Math.max(fresult,aTargetMax),aTargetMin);
+               _loc7_ = Math.min(Math.max(_loc7_,param2),param1);
             }
          }
-         return fresult;
+         return _loc7_;
       }
       
-      public static function PadNumber(aNumber:Number, aLength:uint) : String
+      public static function PadNumber(param1:Number, param2:uint) : String
       {
-         var output:String = "" + aNumber;
-         while(output.length < aLength)
+         var _loc3_:String = "" + param1;
+         while(_loc3_.length < param2)
          {
-            output = "0" + output;
+            _loc3_ = "0" + _loc3_;
          }
-         return output;
+         return _loc3_;
       }
       
-      public static function setChallengeRewardIcon(aClip:SWFLoaderClip, aChallengeType:uint, aCustomIcon:String = "") : MovieClip
+      public static function setChallengeRewardIcon(param1:SWFLoaderClip, param2:uint, param3:String = "") : MovieClip
       {
-         var rewardIcon:String = null;
-         switch(aChallengeType)
+         var _loc4_:String = null;
+         switch(param2)
          {
             case REWARD_TYPE_ENUM_ATOMS:
-               rewardIcon = "IconCR_Atoms";
+               _loc4_ = "IconCR_Atoms";
                break;
             case REWARD_TYPE_ENUM_PERK_PACKS:
-               rewardIcon = "IconCR_PerkPack";
+               _loc4_ = "IconCR_PerkPack";
                break;
             case REWARD_TYPE_ENUM_PERK_COIN:
-               rewardIcon = "IconCR_PerkCoin";
+               _loc4_ = "IconCR_PerkCoin";
                break;
             case REWARD_TYPE_ENUM_PHOTO_FRAMES:
-               rewardIcon = "IconCR_PhotoMode";
+               _loc4_ = "IconCR_PhotoMode";
                break;
             case REWARD_TYPE_ENUM_EMOTES:
-               rewardIcon = "IconCR_Emote";
+               _loc4_ = "IconCR_Emote";
                break;
             case REWARD_TYPE_ENUM_ICONS:
-               rewardIcon = "IconCR_PlayerIcon";
+               _loc4_ = "IconCR_PlayerIcon";
                break;
             case REWARD_TYPE_ENUM_WEAPON:
-               rewardIcon = "IconCR_Weapon";
+               _loc4_ = "IconCR_Weapon";
                break;
             case REWARD_TYPE_ENUM_WEAPON_MOD:
-               rewardIcon = "IconCR_WeaponMod";
+               _loc4_ = "IconCR_WeaponMod";
                break;
             case REWARD_TYPE_ENUM_ARMOR:
-               rewardIcon = "IconCR_Armor";
+               _loc4_ = "IconCR_Armor";
                break;
             case REWARD_TYPE_ENUM_ARMOR_MOD:
-               rewardIcon = "IconCR_ArmorMod";
+               _loc4_ = "IconCR_ArmorMod";
                break;
             case REWARD_TYPE_ENUM_AMMO:
-               rewardIcon = "IconCR_Ammo";
+               _loc4_ = "IconCR_Ammo";
                break;
             case REWARD_TYPE_ENUM_PHOTO_POSE:
-               rewardIcon = "IconCR_PhotoMode";
+               _loc4_ = "IconCR_PhotoMode";
                break;
             case REWARD_TYPE_ENUM_COMPONENTS:
-               rewardIcon = "IconCR_Components";
+               _loc4_ = "IconCR_Components";
                break;
             case REWARD_TYPE_ENUM_EXPERIENCE:
-               rewardIcon = "IconCR_Experience";
+               _loc4_ = "IconCR_Experience";
                break;
             case REWARD_TYPE_ENUM_BADGES:
-               rewardIcon = "IconCR_Badges";
+               _loc4_ = "IconCR_Badges";
                break;
             case REWARD_TYPE_ENUM_STIMPAKS:
-               rewardIcon = "IconCR_Stimpaks";
+               _loc4_ = "IconCR_Stimpaks";
                break;
             case REWARD_TYPE_ENUM_CHEMS:
-               rewardIcon = "IconCR_Chems";
+               _loc4_ = "IconCR_Chems";
                break;
             case REWARD_TYPE_ENUM_BOOK:
-               rewardIcon = "IconCR_Recipe";
+               _loc4_ = "IconCR_Recipe";
                break;
             case REWARD_TYPE_ENUM_CAPS:
-               rewardIcon = "IconCR_Caps";
+               _loc4_ = "IconCR_Caps";
                break;
             case REWARD_TYPE_ENUM_LEGENDARY_TOKENS:
-               rewardIcon = "IconCR_LegendaryToken";
+               _loc4_ = "IconCR_LegendaryToken";
                break;
             case REWARD_TYPE_ENUM_POSSUM_BADGES:
             case REWARD_TYPE_ENUM_TADPOLE_BADGES:
-               rewardIcon = "IconCR_Caps";
+               _loc4_ = "IconCR_Caps";
                break;
             case REWARD_TYPE_ENUM_CUSTOM_ICON:
-               if(aCustomIcon.length > 0)
+               if(param3.length > 0)
                {
-                  rewardIcon = aCustomIcon;
+                  _loc4_ = param3;
                   break;
                }
                throw new Error("GlobalFunc.setChallengeRewardIcon: No custom icon specified.");
                break;
             case REWARD_TYPE_ENUM_CAMP:
-               rewardIcon = "IconCR_Camp";
+               _loc4_ = "IconCR_Camp";
                break;
             case REWARD_TYPE_ENUM_GOLD_BULLION:
-               rewardIcon = "IconCR_GoldBullion";
+               _loc4_ = "IconCR_GoldBullion";
                break;
             case REWARD_TYPE_ENUM_SCORE:
-               rewardIcon = "IconCR_Score";
+               _loc4_ = "IconCR_Score";
                break;
             case REWARD_TYPE_ENUM_REPAIR_KIT:
-               rewardIcon = "IconCR_RepairKit";
+               _loc4_ = "IconCR_RepairKit";
                break;
             case REWARD_TYPE_ENUM_LUNCH_BOX:
-               rewardIcon = "IconCR_LunchBox";
+               _loc4_ = "IconCR_LunchBox";
                break;
             case REWARD_TYPE_ENUM_PREMIUM:
-               rewardIcon = "IconCR_Premium";
+               _loc4_ = "IconCR_Premium";
                break;
             case REWARD_TYPE_ENUM_SCORE_BOOST:
-               rewardIcon = "IconCR_ScoreBoost";
+               _loc4_ = "IconCR_ScoreBoost";
                break;
             case REWARD_TYPE_ENUM_STAMPS:
-               rewardIcon = "IconCR_Stamps";
+               _loc4_ = "IconCR_Stamps";
                break;
             case REWARD_TYPE_ENUM_SCOUT_BACKPACK:
-               rewardIcon = "IconCR_ScoutBackpack";
+               _loc4_ = "IconCR_ScoutBackpack";
                break;
             case REWARD_TYPE_ENUM_SCOUT_BANNER:
-               rewardIcon = "IconCR_ScoutBanner";
+               _loc4_ = "IconCR_ScoutBanner";
                break;
             case REWARD_TYPE_ENUM_FOOD_AND_DRINK:
-               rewardIcon = "IconCR_FoodAndDrink";
+               _loc4_ = "IconCR_FoodAndDrink";
                break;
             case REWARD_TYPE_ENUM_RE_ROLLER:
-               rewardIcon = "IconCR_ReRoller";
+               _loc4_ = "IconCR_ReRoller";
                break;
             case REWARD_TYPE_ENUM_SCORE_BOOSTER_CONSUMABLE:
-               rewardIcon = "IconCR_ScoreBoosterConsumable";
+               _loc4_ = "IconCR_ScoreBoosterConsumable";
                break;
             case REWARD_TYPE_ENUM_FLAIR:
-               rewardIcon = "IconCR_Flair";
+               _loc4_ = "IconCR_Flair";
                break;
             case REWARD_TYPE_ENUM_TICKETS:
-               rewardIcon = "IconCR_Ticket";
+               _loc4_ = "IconCR_Ticket";
                break;
             case REWARD_TYPE_ENUM_PLAYER_TITLE:
-               rewardIcon = "IconCR_PlayerTitle";
+               _loc4_ = "IconCR_PlayerTitle";
+               break;
+            case REWARD_TYPE_ENUM_MR_FUZZY_TOKEN:
+               _loc4_ = "IconCR_MrFuzzyToken";
          }
-         return aClip.setContainerIconClip(rewardIcon);
+         return param1.setContainerIconClip(_loc4_);
       }
       
-      public static function parseStatValue(aValue:Number, aValueType:uint) : String
+      public static function parseStatValue(param1:Number, param2:uint) : String
       {
-         switch(aValueType)
+         switch(param2)
          {
             case GlobalFunc.STAT_VALUE_TYPE_TIME:
-               return ShortTimeString(aValue);
+               return ShortTimeString(param1);
             default:
-               return aValue.toString();
+               return param1.toString();
          }
       }
       
-      public static function ShortTimeStringMinutes(aSeconds:Number) : String
+      public static function ShortTimeStringMinutes(param1:Number) : String
       {
-         var tmpText:TextField = new TextField();
-         var remain:Number = 0;
-         var days:Number = Math.floor(aSeconds / 86400);
-         remain = aSeconds % 86400;
-         var hours:Number = Math.floor(remain / 3600);
-         remain = aSeconds % 3600;
-         var mins:Number = Math.floor(remain / 60);
-         var timeVal:* = 0;
-         if(days >= 1)
+         var _loc2_:TextField = new TextField();
+         var _loc3_:Number = 0;
+         var _loc4_:Number = Math.floor(param1 / 86400);
+         _loc3_ = param1 % 86400;
+         var _loc5_:Number = Math.floor(_loc3_ / 3600);
+         _loc3_ = param1 % 3600;
+         var _loc6_:Number = Math.floor(_loc3_ / 60);
+         var _loc7_:* = 0;
+         if(_loc4_ >= 1)
          {
-            tmpText.text = "$ShortTimeDays";
-            timeVal = days;
+            _loc2_.text = "$ShortTimeDays";
+            _loc7_ = _loc4_;
          }
-         else if(hours >= 1)
+         else if(_loc5_ >= 1)
          {
-            tmpText.text = "$ShortTimeHours";
-            timeVal = hours;
+            _loc2_.text = "$ShortTimeHours";
+            _loc7_ = _loc5_;
          }
          else
          {
-            tmpText.text = "$ShortTimeMinutes";
-            timeVal = mins;
+            _loc2_.text = "$ShortTimeMinutes";
+            _loc7_ = _loc6_;
          }
-         tmpText.text = tmpText.text.replace("{time}",timeVal.toString());
-         return tmpText.text;
+         _loc2_.text = _loc2_.text.replace("{time}",_loc7_.toString());
+         return _loc2_.text;
       }
       
-      public static function ShortTimeString(aSeconds:Number) : String
+      public static function ShortTimeString(param1:Number) : String
       {
-         var remain:Number = 0;
-         var tmpText:TextField = new TextField();
-         var days:Number = Math.floor(aSeconds / 86400);
-         remain = aSeconds % 86400;
-         var hours:Number = Math.floor(remain / 3600);
-         remain = aSeconds % 3600;
-         var mins:Number = Math.floor(remain / 60);
-         remain = aSeconds % 60;
-         var secs:Number = Math.floor(remain);
-         var timeVal:* = 0;
-         if(days >= 1)
+         var _loc2_:Number = 0;
+         var _loc3_:TextField = new TextField();
+         var _loc4_:Number = Math.floor(param1 / 86400);
+         _loc2_ = param1 % 86400;
+         var _loc5_:Number = Math.floor(_loc2_ / 3600);
+         _loc2_ = param1 % 3600;
+         var _loc6_:Number = Math.floor(_loc2_ / 60);
+         _loc2_ = param1 % 60;
+         var _loc7_:Number = Math.floor(_loc2_);
+         var _loc8_:* = 0;
+         if(_loc4_ >= 1)
          {
-            tmpText.text = "$ShortTimeDays";
-            timeVal = days;
+            _loc3_.text = "$ShortTimeDays";
+            _loc8_ = _loc4_;
          }
-         else if(hours >= 1)
+         else if(_loc5_ >= 1)
          {
-            tmpText.text = "$ShortTimeHours";
-            timeVal = hours;
+            _loc3_.text = "$ShortTimeHours";
+            _loc8_ = _loc5_;
          }
-         else if(mins >= 1)
+         else if(_loc6_ >= 1)
          {
-            tmpText.text = "$ShortTimeMinutes";
-            timeVal = mins;
+            _loc3_.text = "$ShortTimeMinutes";
+            _loc8_ = _loc6_;
          }
-         else if(secs >= 1)
+         else if(_loc7_ >= 1)
          {
-            tmpText.text = "$ShortTimeSeconds";
-            timeVal = secs;
+            _loc3_.text = "$ShortTimeSeconds";
+            _loc8_ = _loc7_;
          }
          else
          {
-            tmpText.text = "$ShortTimeSecond";
-            timeVal = secs;
+            _loc3_.text = "$ShortTimeSecond";
+            _loc8_ = _loc7_;
          }
-         if(timeVal != 0)
+         if(_loc8_ != 0)
          {
-            tmpText.text = tmpText.text.replace("{time}",timeVal.toString());
-            return tmpText.text;
+            _loc3_.text = _loc3_.text.replace("{time}",_loc8_.toString());
+            return _loc3_.text;
          }
          return "0";
       }
       
-      public static function SimpleTimeString(aSeconds:Number) : String
+      public static function SimpleTimeString(param1:Number) : String
       {
-         var remain:Number = 0;
-         var tmpText:TextField = new TextField();
-         var days:Number = Math.floor(aSeconds / 86400);
-         remain = aSeconds % 86400;
-         var hours:Number = Math.floor(remain / 3600);
-         remain = aSeconds % 3600;
-         var mins:Number = Math.floor(remain / 60);
-         remain = aSeconds % 60;
-         var secs:Number = Math.floor(remain);
-         var timeVal:* = 0;
-         if(days > 1)
+         var _loc2_:Number = 0;
+         var _loc3_:TextField = new TextField();
+         var _loc4_:Number = Math.floor(param1 / 86400);
+         _loc2_ = param1 % 86400;
+         var _loc5_:Number = Math.floor(_loc2_ / 3600);
+         _loc2_ = param1 % 3600;
+         var _loc6_:Number = Math.floor(_loc2_ / 60);
+         _loc2_ = param1 % 60;
+         var _loc7_:Number = Math.floor(_loc2_);
+         var _loc8_:* = 0;
+         if(_loc4_ > 1)
          {
-            tmpText.text = "$SimpleTimeDays";
-            timeVal = days;
+            _loc3_.text = "$SimpleTimeDays";
+            _loc8_ = _loc4_;
          }
-         else if(days == 1)
+         else if(_loc4_ == 1)
          {
-            tmpText.text = "$SimpleTimeDay";
-            timeVal = days;
+            _loc3_.text = "$SimpleTimeDay";
+            _loc8_ = _loc4_;
          }
-         else if(hours > 1)
+         else if(_loc5_ > 1)
          {
-            tmpText.text = "$SimpleTimeHours";
-            timeVal = hours;
+            _loc3_.text = "$SimpleTimeHours";
+            _loc8_ = _loc5_;
          }
-         else if(hours == 1)
+         else if(_loc5_ == 1)
          {
-            tmpText.text = "$SimpleTimeHour";
-            timeVal = hours;
+            _loc3_.text = "$SimpleTimeHour";
+            _loc8_ = _loc5_;
          }
-         else if(mins > 1)
+         else if(_loc6_ > 1)
          {
-            tmpText.text = "$SimpleTimeMinutes";
-            timeVal = mins;
+            _loc3_.text = "$SimpleTimeMinutes";
+            _loc8_ = _loc6_;
          }
-         else if(mins == 1)
+         else if(_loc6_ == 1)
          {
-            tmpText.text = "$SimpleTimeMinute";
-            timeVal = mins;
+            _loc3_.text = "$SimpleTimeMinute";
+            _loc8_ = _loc6_;
          }
-         else if(secs > 1)
+         else if(_loc7_ > 1)
          {
-            tmpText.text = "$SimpleTimeSeconds";
-            timeVal = secs;
+            _loc3_.text = "$SimpleTimeSeconds";
+            _loc8_ = _loc7_;
          }
-         else if(secs == 1)
+         else if(_loc7_ == 1)
          {
-            tmpText.text = "$SimpleTimeSecond";
-            timeVal = secs;
+            _loc3_.text = "$SimpleTimeSecond";
+            _loc8_ = _loc7_;
          }
-         if(timeVal != 0)
+         if(_loc8_ != 0)
          {
-            tmpText.text = tmpText.text.replace("{time}",timeVal.toString());
-            return tmpText.text;
+            _loc3_.text = _loc3_.text.replace("{time}",_loc8_.toString());
+            return _loc3_.text;
          }
          return "0";
       }
       
-      public static function FormatTimeString(aSeconds:Number) : String
+      public static function FormatTimeString(param1:Number) : String
       {
-         var remain:Number = 0;
-         var days:Number = Math.floor(aSeconds / 86400);
-         remain = aSeconds % 86400;
-         var hours:Number = Math.floor(remain / 3600);
-         remain = aSeconds % 3600;
-         var minutes:Number = Math.floor(remain / 60);
-         remain = aSeconds % 60;
-         var seconds:Number = Math.floor(remain);
-         var hasTime:Boolean = false;
-         var output:* = "";
-         if(days > 0)
+         var _loc2_:Number = 0;
+         var _loc3_:Number = Math.floor(param1 / 86400);
+         _loc2_ = param1 % 86400;
+         var _loc4_:Number = Math.floor(_loc2_ / 3600);
+         _loc2_ = param1 % 3600;
+         var _loc5_:Number = Math.floor(_loc2_ / 60);
+         _loc2_ = param1 % 60;
+         var _loc6_:Number = Math.floor(_loc2_);
+         var _loc7_:Boolean = false;
+         var _loc8_:* = "";
+         if(_loc3_ > 0)
          {
-            output = PadNumber(days,2);
-            hasTime = true;
+            _loc8_ = PadNumber(_loc3_,2);
+            _loc7_ = true;
          }
-         if(days > 0 || hours > 0)
+         if(_loc3_ > 0 || _loc4_ > 0)
          {
-            if(hasTime)
+            if(_loc7_)
             {
-               output += ":";
+               _loc8_ += ":";
             }
             else
             {
-               hasTime = true;
+               _loc7_ = true;
             }
-            output += PadNumber(hours,2);
+            _loc8_ += PadNumber(_loc4_,2);
          }
-         if(days > 0 || hours > 0 || minutes > 0)
+         if(_loc3_ > 0 || _loc4_ > 0 || _loc5_ > 0)
          {
-            if(hasTime)
+            if(_loc7_)
             {
-               output += ":";
+               _loc8_ += ":";
             }
             else
             {
-               hasTime = true;
+               _loc7_ = true;
             }
-            output += PadNumber(minutes,2);
+            _loc8_ += PadNumber(_loc5_,2);
          }
-         if(days > 0 || hours > 0 || minutes > 0 || seconds > 0)
+         if(_loc3_ > 0 || _loc4_ > 0 || _loc5_ > 0 || _loc6_ > 0)
          {
-            if(hasTime)
+            if(_loc7_)
             {
-               output += ":";
+               _loc8_ += ":";
             }
-            else if(days == 0 && hours == 0 && minutes == 0)
+            else if(_loc3_ == 0 && _loc4_ == 0 && _loc5_ == 0)
             {
-               output = "0:";
+               _loc8_ = "0:";
             }
-            output += PadNumber(seconds,2);
+            _loc8_ += PadNumber(_loc6_,2);
          }
-         return output;
+         return _loc8_;
       }
       
-      public static function ImageFrameFromCharacter(aInput:String) : uint
+      public static function ImageFrameFromCharacter(param1:String) : uint
       {
-         var firstChar:String = null;
-         if(aInput != null && aInput.length > 0)
+         var _loc2_:String = null;
+         if(param1 != null && param1.length > 0)
          {
-            firstChar = aInput.substring(0,1).toLowerCase();
-            if(IMAGE_FRAME_MAP[firstChar] != null)
+            _loc2_ = param1.substring(0,1).toLowerCase();
+            if(IMAGE_FRAME_MAP[_loc2_] != null)
             {
-               return IMAGE_FRAME_MAP[firstChar];
+               return IMAGE_FRAME_MAP[_loc2_];
             }
          }
          return 1;
       }
       
-      public static function GetAccountIconPath(aInput:String) : String
+      public static function GetAccountIconPath(param1:String) : String
       {
-         if(aInput == null || aInput.length == 0)
+         if(param1 == null || param1.length == 0)
          {
-            aInput = "Textures/ATX/Storefront/Player/PlayerIcons/ATX_PlayerIcon_VaultBoy_76.dds";
+            param1 = "Textures/ATX/Storefront/Player/PlayerIcons/ATX_PlayerIcon_VaultBoy_76.dds";
          }
-         return aInput;
+         return param1;
       }
       
-      public static function RoundDecimal(aNumber:Number, aPrecision:Number) : Number
+      public static function RoundDecimal(param1:Number, param2:Number) : Number
       {
-         var decimal:Number = Math.pow(10,aPrecision);
-         return Math.round(decimal * aNumber) / decimal;
+         var _loc3_:Number = Math.pow(10,param2);
+         return Math.round(_loc3_ * param1) / _loc3_;
       }
       
-      public static function CloseToNumber(aNumber1:Number, aNumber2:Number, aEpsilon:Number = 0.001) : Boolean
+      public static function CloseToNumber(param1:Number, param2:Number, param3:Number = 0.001) : Boolean
       {
-         return Math.abs(aNumber1 - aNumber2) < aEpsilon;
+         return Math.abs(param1 - param2) < param3;
       }
       
-      public static function Clamp(val:Number, min:Number, max:Number) : Number
+      public static function Clamp(param1:Number, param2:Number, param3:Number) : Number
       {
-         return Math.max(min,Math.min(max,val));
+         return Math.max(param2,Math.min(param3,param1));
       }
       
       public static function MaintainTextFormat() : *
       {
-         TextField.prototype.SetText = function(aText:String, abHTMLText:Boolean = false, aUpperCase:Boolean = false):*
+         TextField.prototype.SetText = function(param1:String, param2:Boolean = false, param3:Boolean = false):*
          {
-            var oldSpacing:Number = NaN;
-            var oldKerning:Boolean = false;
-            if(!aText || aText == "")
+            var _loc5_:Number = NaN;
+            var _loc6_:Boolean = false;
+            if(!param1 || param1 == "")
             {
-               aText = " ";
+               param1 = " ";
             }
-            if(aUpperCase && aText.charAt(0) != "$")
+            if(param3 && param1.charAt(0) != "$")
             {
-               aText = aText.toUpperCase();
+               param1 = param1.toUpperCase();
             }
-            var format:TextFormat = this.getTextFormat();
-            if(abHTMLText)
+            var _loc4_:TextFormat = this.getTextFormat();
+            if(param2)
             {
-               oldSpacing = Number(format.letterSpacing);
-               oldKerning = Boolean(format.kerning);
-               this.htmlText = aText;
-               format = this.getTextFormat();
-               format.letterSpacing = oldSpacing;
-               format.kerning = oldKerning;
-               this.setTextFormat(format);
-               this.htmlText = aText;
+               _loc5_ = Number(_loc4_.letterSpacing);
+               _loc6_ = Boolean(_loc4_.kerning);
+               this.htmlText = param1;
+               _loc4_ = this.getTextFormat();
+               _loc4_.letterSpacing = _loc5_;
+               _loc4_.kerning = _loc6_;
+               this.setTextFormat(_loc4_);
+               this.htmlText = param1;
             }
             else
             {
-               this.text = aText;
-               this.setTextFormat(format);
-               this.text = aText;
+               this.text = param1;
+               this.setTextFormat(_loc4_);
+               this.text = param1;
             }
          };
       }
       
-      public static function TruncateSingleLineText(aTextField:TextField) : *
+      public static function TruncateSingleLineText(param1:TextField) : *
       {
-         var lastVisibleIndex:int = 0;
-         if(aTextField.text.length > 3)
+         var _loc2_:int = 0;
+         if(param1.text.length > 3)
          {
-            lastVisibleIndex = aTextField.getCharIndexAtPoint(aTextField.width,0);
-            if(lastVisibleIndex > 0)
+            _loc2_ = param1.getCharIndexAtPoint(param1.width,0);
+            if(_loc2_ > 0)
             {
-               aTextField.replaceText(lastVisibleIndex - 1,aTextField.length,"…");
+               param1.replaceText(_loc2_ - 1,param1.length,"…");
             }
          }
       }
       
-      public static function SetTruncatedMultilineText(aTextField:TextField, aText:String, abUpperCase:Boolean = false) : *
+      public static function SetTruncatedMultilineText(param1:TextField, param2:String, param3:Boolean = false) : *
       {
-         var stringToDisplay:* = null;
-         var lastLineTextStartsAt:int = 0;
-         var truncateAt:* = undefined;
-         var metrics:TextLineMetrics = aTextField.getLineMetrics(0);
-         var maxVisibleLines:int = aTextField.height / metrics.height;
-         aTextField.text = "W";
-         var maxCharactersPerLine:int = aTextField.width / aTextField.textWidth;
-         GlobalFunc.SetText(aTextField,aText,false,abUpperCase);
-         var numVisibleLines:int = Math.min(maxVisibleLines,aTextField.numLines);
-         if(aTextField.numLines > maxVisibleLines)
+         var _loc8_:* = null;
+         var _loc9_:int = 0;
+         var _loc10_:* = undefined;
+         var _loc4_:TextLineMetrics = param1.getLineMetrics(0);
+         var _loc5_:int = param1.height / _loc4_.height;
+         param1.text = "W";
+         var _loc6_:int = param1.width / param1.textWidth;
+         GlobalFunc.SetText(param1,param2,false,param3);
+         var _loc7_:int = Math.min(_loc5_,param1.numLines);
+         if(param1.numLines > _loc5_)
          {
-            stringToDisplay = aText;
-            lastLineTextStartsAt = aTextField.getLineOffset(maxVisibleLines - 1);
-            truncateAt = lastLineTextStartsAt + maxCharactersPerLine - 1;
-            if(stringToDisplay.charAt(truncateAt - 1) == " ")
+            _loc8_ = param2;
+            _loc9_ = param1.getLineOffset(_loc5_ - 1);
+            _loc10_ = _loc9_ + _loc6_ - 1;
+            if(_loc8_.charAt(_loc10_ - 1) == " ")
             {
-               truncateAt--;
+               _loc10_--;
             }
-            stringToDisplay = stringToDisplay.substr(0,truncateAt) + "…";
-            GlobalFunc.SetText(aTextField,stringToDisplay,false,abUpperCase);
+            _loc8_ = _loc8_.substr(0,_loc10_) + "…";
+            GlobalFunc.SetText(param1,_loc8_,false,param3);
          }
       }
       
-      public static function SetText(aTextField:TextField, aText:String, abHTMLText:Boolean = false, abUpperCase:Boolean = false, abTruncate:* = false) : *
+      public static function SetText(param1:TextField, param2:String, param3:Boolean = false, param4:Boolean = false, param5:* = false) : *
       {
-         var format:TextFormat = null;
-         var oldSpacing:Number = NaN;
-         var oldKerning:Boolean = false;
-         if(!aText || aText == "")
+         var _loc6_:TextFormat = null;
+         var _loc7_:Number = NaN;
+         var _loc8_:Boolean = false;
+         if(!param2 || param2 == "")
          {
-            aText = " ";
+            param2 = " ";
          }
-         if(abUpperCase && aText.charAt(0) != "$")
+         if(param4 && param2.charAt(0) != "$")
          {
-            aText = aText.toUpperCase();
+            param2 = param2.toUpperCase();
          }
-         if(abHTMLText)
+         if(param3)
          {
-            format = aTextField.getTextFormat();
-            oldSpacing = Number(format.letterSpacing);
-            oldKerning = Boolean(format.kerning);
-            aTextField.htmlText = aText;
-            format = aTextField.getTextFormat();
-            format.letterSpacing = oldSpacing;
-            format.kerning = oldKerning;
-            aTextField.setTextFormat(format);
+            _loc6_ = param1.getTextFormat();
+            _loc7_ = Number(_loc6_.letterSpacing);
+            _loc8_ = Boolean(_loc6_.kerning);
+            param1.htmlText = param2;
+            _loc6_ = param1.getTextFormat();
+            _loc6_.letterSpacing = _loc7_;
+            _loc6_.kerning = _loc8_;
+            param1.setTextFormat(_loc6_);
          }
          else
          {
-            aTextField.text = aText;
+            param1.text = param2;
          }
-         if(abTruncate)
+         if(param5)
          {
-            if(aTextField.textWidth > aTextField.width)
+            if(param1.textWidth > param1.width)
             {
-               GlobalFunc.TruncateSingleLineText(aTextField);
+               GlobalFunc.TruncateSingleLineText(param1);
             }
-            else if(aTextField.multiline)
+            else if(param1.multiline)
             {
-               GlobalFunc.SetTruncatedMultilineText(aTextField,aText,abUpperCase);
+               GlobalFunc.SetTruncatedMultilineText(param1,param2,param4);
             }
          }
       }
       
-      public static function LockToSafeRect(aDisplayObject:DisplayObject, aPosition:String, aSafeX:Number = 0, aSafeY:Number = 0) : *
+      public static function LockToSafeRect(param1:DisplayObject, param2:String, param3:Number = 0, param4:Number = 0) : *
       {
-         var visibleRect:Rectangle = Extensions.visibleRect;
-         var topLeft_Global:Point = new Point(visibleRect.x + aSafeX,visibleRect.y + aSafeY);
-         var bottomRight_Global:Point = new Point(visibleRect.x + visibleRect.width - aSafeX,visibleRect.y + visibleRect.height - aSafeY);
-         var topLeft:Point = aDisplayObject.parent.globalToLocal(topLeft_Global);
-         var bottomRight:Point = aDisplayObject.parent.globalToLocal(bottomRight_Global);
-         var centerPoint:Point = Point.interpolate(topLeft,bottomRight,0.5);
-         if(aPosition == "T" || aPosition == "TL" || aPosition == "TR" || aPosition == "TC")
+         var _loc5_:Rectangle = Extensions.visibleRect;
+         var _loc6_:Point = new Point(_loc5_.x + param3,_loc5_.y + param4);
+         var _loc7_:Point = new Point(_loc5_.x + _loc5_.width - param3,_loc5_.y + _loc5_.height - param4);
+         var _loc8_:Point = param1.parent.globalToLocal(_loc6_);
+         var _loc9_:Point = param1.parent.globalToLocal(_loc7_);
+         var _loc10_:Point = Point.interpolate(_loc8_,_loc9_,0.5);
+         if(param2 == "T" || param2 == "TL" || param2 == "TR" || param2 == "TC")
          {
-            aDisplayObject.y = topLeft.y;
+            param1.y = _loc8_.y;
          }
-         if(aPosition == "CR" || aPosition == "CC" || aPosition == "CL")
+         if(param2 == "CR" || param2 == "CC" || param2 == "CL")
          {
-            aDisplayObject.y = centerPoint.y;
+            param1.y = _loc10_.y;
          }
-         if(aPosition == "B" || aPosition == "BL" || aPosition == "BR" || aPosition == "BC")
+         if(param2 == "B" || param2 == "BL" || param2 == "BR" || param2 == "BC")
          {
-            aDisplayObject.y = bottomRight.y;
+            param1.y = _loc9_.y;
          }
-         if(aPosition == "L" || aPosition == "TL" || aPosition == "BL" || aPosition == "CL")
+         if(param2 == "L" || param2 == "TL" || param2 == "BL" || param2 == "CL")
          {
-            aDisplayObject.x = topLeft.x;
+            param1.x = _loc8_.x;
          }
-         if(aPosition == "TC" || aPosition == "CC" || aPosition == "BC")
+         if(param2 == "TC" || param2 == "CC" || param2 == "BC")
          {
-            aDisplayObject.x = centerPoint.x;
+            param1.x = _loc10_.x;
          }
-         if(aPosition == "R" || aPosition == "TR" || aPosition == "BR" || aPosition == "CR")
+         if(param2 == "R" || param2 == "TR" || param2 == "BR" || param2 == "CR")
          {
-            aDisplayObject.x = bottomRight.x;
+            param1.x = _loc9_.x;
          }
       }
       
@@ -1059,70 +1105,72 @@ package Shared
       {
          MovieClip.prototype.getMovieClips = function():Array
          {
-            var i:* = undefined;
-            var movieClips:* = new Array();
-            for(i in this)
+            var _loc2_:* = undefined;
+            var _loc1_:* = new Array();
+            for(_loc2_ in this)
             {
-               if(this[i] is MovieClip && this[i] != this)
+               if(this[_loc2_] is MovieClip && this[_loc2_] != this)
                {
-                  movieClips.push(this[i]);
+                  _loc1_.push(this[_loc2_]);
                }
             }
-            return movieClips;
+            return _loc1_;
          };
          MovieClip.prototype.showMovieClips = function():*
          {
-            var i:* = undefined;
-            for(i in this)
+            var _loc1_:* = undefined;
+            for(_loc1_ in this)
             {
-               if(this[i] is MovieClip && this[i] != this)
+               if(this[_loc1_] is MovieClip && this[_loc1_] != this)
                {
-                  trace(this[i]);
-                  this[i].showMovieClips();
+                  trace(this[_loc1_]);
+                  this[_loc1_].showMovieClips();
                }
             }
          };
       }
       
-      public static function TraceFunction(bShowCallstack:Boolean = false, ... args) : *
+      public static function TraceFunction(param1:Boolean = false, ... rest) : *
       {
-         var functionLine:Array = null;
-         var paramString:* = null;
-         var i:* = undefined;
-         var callstackString:String = null;
-         var callStack:String = new Error().getStackTrace();
-         var callStackA:Array = callStack.split("\n");
-         if(callStackA.length >= 2)
+         var _loc5_:Array = null;
+         var _loc6_:* = null;
+         var _loc7_:* = undefined;
+         var _loc8_:String = null;
+         var _loc3_:String = new Error().getStackTrace();
+         var _loc4_:Array = _loc3_.split("\n");
+         if(_loc4_.length >= 2)
          {
-            functionLine = callStackA[2].split(" ")[1].split("()");
-            paramString = "";
-            for(i = 0; i < args.length; i++)
+            _loc5_ = _loc4_[2].split(" ")[1].split("()");
+            _loc6_ = "";
+            _loc7_ = 0;
+            while(_loc7_ < rest.length)
             {
-               paramString += args[i];
-               if(i < args.length - 1)
+               _loc6_ += rest[_loc7_];
+               if(_loc7_ < rest.length - 1)
                {
-                  paramString += ", ";
+                  _loc6_ += ", ";
                }
+               _loc7_++;
             }
-            callstackString = "";
-            if(bShowCallstack && callStackA.length > 2)
+            _loc8_ = "";
+            if(param1 && _loc4_.length > 2)
             {
-               callstackString = "\n" + callStackA.slice(3).join("\n");
+               _loc8_ = "\n" + _loc4_.slice(3).join("\n");
             }
-            trace(new Array("[FUNCTION TRACE] ",functionLine[0],"(",paramString,")",callstackString).join(""));
+            trace(new Array("[FUNCTION TRACE] ",_loc5_[0],"(",_loc6_,")",_loc8_).join(""));
          }
       }
       
-      public static function InspectObject(aObject:Object, abRecursive:Boolean = false, abIncludeProperties:Boolean = false) : void
+      public static function InspectObject(param1:Object, param2:Boolean = false, param3:Boolean = false) : void
       {
-         var className:String = getQualifiedClassName(aObject);
-         trace("Inspecting object with type " + className);
+         var _loc4_:String = getQualifiedClassName(param1);
+         trace("Inspecting object with type " + _loc4_);
          trace("{");
-         InspectObjectHelper(aObject,abRecursive,abIncludeProperties);
+         InspectObjectHelper(param1,param2,param3);
          trace("}");
       }
       
-      private static function InspectObjectHelper(aObject:Object, abRecursive:Boolean, abIncludeProperties:Boolean, astrIndent:String = "\t") : void
+      private static function InspectObjectHelper(param1:Object, param2:Boolean, param3:Boolean, param4:String = "\t") : void
       {
          var member:XML = null;
          var constMember:XML = null;
@@ -1137,6 +1185,10 @@ package Shared
          var value:Object = null;
          var subid:String = null;
          var subvalue:Object = null;
+         var aObject:Object = param1;
+         var abRecursive:Boolean = param2;
+         var abIncludeProperties:Boolean = param3;
+         var astrIndent:String = param4;
          var typeDef:XML = describeType(aObject);
          if(abIncludeProperties)
          {
@@ -1192,15 +1244,15 @@ package Shared
       
       public static function AddReverseFunctions() : *
       {
-         MovieClip.prototype.PlayReverseCallback = function(event:Event):*
+         MovieClip.prototype.PlayReverseCallback = function(param1:Event):*
          {
-            if(event.currentTarget.currentFrame > 1)
+            if(param1.currentTarget.currentFrame > 1)
             {
-               event.currentTarget.gotoAndStop(event.currentTarget.currentFrame - 1);
+               param1.currentTarget.gotoAndStop(param1.currentTarget.currentFrame - 1);
             }
             else
             {
-               event.currentTarget.removeEventListener(Event.ENTER_FRAME,event.currentTarget.PlayReverseCallback);
+               param1.currentTarget.removeEventListener(Event.ENTER_FRAME,param1.currentTarget.PlayReverseCallback);
             }
          };
          MovieClip.prototype.PlayReverse = function():*
@@ -1215,316 +1267,324 @@ package Shared
                this.gotoAndStop(1);
             }
          };
-         MovieClip.prototype.PlayForward = function(aFrameLabel:String):*
+         MovieClip.prototype.PlayForward = function(param1:String):*
          {
             delete this.onEnterFrame;
-            this.gotoAndPlay(aFrameLabel);
+            this.gotoAndPlay(param1);
          };
-         MovieClip.prototype.PlayForward = function(aFrame:Number):*
+         MovieClip.prototype.PlayForward = function(param1:Number):*
          {
             delete this.onEnterFrame;
-            this.gotoAndPlay(aFrame);
+            this.gotoAndPlay(param1);
          };
       }
       
-      public static function PlayPipboySound(aSoundID:String) : *
+      public static function PlayPipboySound(param1:String) : *
       {
          BSUIDataManager.dispatchEvent(new CustomEvent(GlobalFunc.PLAY_MENU_SOUND,{
-            "soundID":aSoundID,
+            "soundID":param1,
             "soundFormID":0,
             "overrideOutput":false
          }));
       }
       
-      public static function PlayMenuSound(aSoundID:String) : *
+      public static function PlayMenuSound(param1:String) : *
       {
          BSUIDataManager.dispatchEvent(new CustomEvent(GlobalFunc.PLAY_MENU_SOUND,{
-            "soundID":aSoundID,
+            "soundID":param1,
             "soundFormID":0,
             "overrideOutput":true
          }));
       }
       
-      public static function PlayMenuSoundWithFormID(aSoundFormID:uint) : *
+      public static function PlayMenuSoundWithFormID(param1:uint) : *
       {
          BSUIDataManager.dispatchEvent(new CustomEvent(GlobalFunc.PLAY_MENU_SOUND,{
             "soundID":"",
-            "soundFormID":aSoundFormID,
+            "soundFormID":param1,
             "overrideOutput":true
          }));
       }
       
-      public static function ShowHUDMessage(aMessage:String) : *
+      public static function ShowHUDMessage(param1:String) : *
       {
-         BSUIDataManager.dispatchEvent(new CustomEvent(GlobalFunc.SHOW_HUD_MESSAGE,{"text":aMessage}));
+         BSUIDataManager.dispatchEvent(new CustomEvent(GlobalFunc.SHOW_HUD_MESSAGE,{"text":param1}));
       }
       
-      public static function updateConditionMeter(aBar:MovieClip, aCurrentHealth:Number, aMaximumHealth:Number, aDurability:Number) : void
+      public static function updateConditionMeter(param1:MovieClip, param2:Number, param3:Number, param4:Number) : void
       {
-         var conditionInternal:MovieClip = null;
-         if(aMaximumHealth > 0)
+         var _loc5_:MovieClip = null;
+         if(param3 > 0)
          {
-            aBar.visible = true;
-            conditionInternal = aBar.MeterClip_mc;
-            aBar.gotoAndStop(GlobalFunc.Lerp(aBar.totalFrames,1,0,DURABILITY_MAX,aDurability,true));
-            if(aCurrentHealth > 0)
+            param1.visible = true;
+            _loc5_ = param1.MeterClip_mc;
+            param1.gotoAndStop(GlobalFunc.Lerp(param1.totalFrames,1,0,DURABILITY_MAX,param4,true));
+            if(param2 > 0)
             {
-               conditionInternal.gotoAndStop(GlobalFunc.Lerp(conditionInternal.totalFrames,2,0,aMaximumHealth * 2,aCurrentHealth,true));
+               _loc5_.gotoAndStop(GlobalFunc.Lerp(_loc5_.totalFrames,2,0,param3 * 2,param2,true));
             }
             else
             {
-               conditionInternal.gotoAndStop(1);
+               _loc5_.gotoAndStop(1);
             }
          }
          else
          {
-            aBar.visible = false;
+            param1.visible = false;
          }
       }
       
-      public static function updateVoiceIndicator(aClip:MovieClip, aVoiceEnabled:Boolean, aSpeaking:Boolean, aSameChannel:Boolean, aIsAlly:Boolean = true, aIsEnemy:Boolean = false) : void
+      public static function updateVoiceIndicator(param1:MovieClip, param2:Boolean, param3:Boolean, param4:Boolean, param5:Boolean = true, param6:Boolean = false) : void
       {
-         if(!aVoiceEnabled)
+         if(!param2)
          {
-            aClip.gotoAndStop("muted");
+            param1.gotoAndStop("muted");
          }
-         else if(!aSameChannel)
+         else if(!param4)
          {
-            aClip.gotoAndStop("hasMicSpeakingChannel");
+            param1.gotoAndStop("hasMicSpeakingChannel");
          }
-         else if(aSpeaking)
+         else if(param3)
          {
-            aClip.gotoAndStop("hasMicSpeaking");
+            param1.gotoAndStop("hasMicSpeaking");
          }
          else
          {
-            aClip.gotoAndStop("hasMic");
+            param1.gotoAndStop("hasMic");
          }
-         if(aClip.Icon_mc)
+         if(param1.Icon_mc)
          {
-            if(aIsEnemy)
+            if(param6)
             {
-               aClip.Icon_mc.gotoAndStop("enemy");
+               param1.Icon_mc.gotoAndStop("enemy");
             }
-            else if(aIsAlly)
+            else if(param5)
             {
-               aClip.Icon_mc.gotoAndStop("ally");
+               param1.Icon_mc.gotoAndStop("ally");
             }
             else
             {
-               aClip.Icon_mc.gotoAndStop("neutral");
+               param1.Icon_mc.gotoAndStop("neutral");
             }
          }
       }
       
-      public static function quickMultiLineShrinkToFit(aField:TextField, aBaseSize:Number = 0, aBaseLeading:Number = 0) : void
+      public static function quickMultiLineShrinkToFit(param1:TextField, param2:Number = 0, param3:Number = 0) : void
       {
-         var thisTextFormat:TextFormat = aField.getTextFormat();
-         if(aBaseSize == 0)
+         var _loc4_:TextFormat = param1.getTextFormat();
+         if(param2 == 0)
          {
-            aBaseSize = thisTextFormat.size as Number;
+            param2 = _loc4_.size as Number;
          }
-         thisTextFormat.size = aBaseSize;
-         thisTextFormat.leading = aBaseLeading;
-         aField.setTextFormat(thisTextFormat);
-         var needEvaluateSize:Boolean = false;
-         if(getTextfieldSize(aField) > aField.height)
+         _loc4_.size = param2;
+         _loc4_.leading = param3;
+         param1.setTextFormat(_loc4_);
+         var _loc5_:Boolean = false;
+         if(getTextfieldSize(param1) > param1.height)
          {
-            thisTextFormat.size = TEXT_SIZE_VERYSMALL;
-            thisTextFormat.leading = TEXT_LEADING_MIN;
-            aField.setTextFormat(thisTextFormat);
-            needEvaluateSize = true;
+            _loc4_.size = TEXT_SIZE_VERYSMALL;
+            _loc4_.leading = TEXT_LEADING_MIN;
+            param1.setTextFormat(_loc4_);
+            _loc5_ = true;
          }
-         if(needEvaluateSize && getTextfieldSize(aField) > aField.height)
+         if(_loc5_ && getTextfieldSize(param1) > param1.height)
          {
-            thisTextFormat.size = TEXT_SIZE_MIN;
-            thisTextFormat.leading = TEXT_LEADING_MIN;
-            aField.setTextFormat(thisTextFormat);
+            _loc4_.size = TEXT_SIZE_MIN;
+            _loc4_.leading = TEXT_LEADING_MIN;
+            param1.setTextFormat(_loc4_);
          }
       }
       
-      public static function shrinkMultiLineTextToFit(aField:TextField, aBaseSize:Number = 0, aBottomPadding:Number = 0) : void
+      public static function shrinkMultiLineTextToFit(param1:TextField, param2:Number = 0, param3:Number = 0) : void
       {
-         var thisTextFormat:TextFormat = aField.getTextFormat();
-         if(aBaseSize == 0)
+         var _loc4_:TextFormat = param1.getTextFormat();
+         if(param2 == 0)
          {
-            aBaseSize = thisTextFormat.size as Number;
+            param2 = _loc4_.size as Number;
          }
-         var curSize:Number = aBaseSize;
-         thisTextFormat.size = curSize;
-         aField.setTextFormat(thisTextFormat);
-         while(getTextfieldSize(aField) > aField.height - aBottomPadding && curSize > TEXT_SIZE_MIN)
+         var _loc5_:Number = param2;
+         _loc4_.size = _loc5_;
+         param1.setTextFormat(_loc4_);
+         while(getTextfieldSize(param1) > param1.height - param3 && _loc5_ > TEXT_SIZE_MIN)
          {
-            curSize--;
-            thisTextFormat.size = curSize;
-            aField.setTextFormat(thisTextFormat);
-         }
-      }
-      
-      public static function shrinkMultilineToFitLines(aTextField:TextField, aText:String, abUpperCase:Boolean = false) : *
-      {
-         var thisTextFormat:TextFormat = aTextField.getTextFormat();
-         var curSize:Number = thisTextFormat.size as Number;
-         var metrics:TextLineMetrics = aTextField.getLineMetrics(0);
-         var maxVisibleLines:int = aTextField.height / metrics.height;
-         GlobalFunc.SetText(aTextField,aText,false,abUpperCase);
-         while(aTextField.numLines > maxVisibleLines && curSize > TEXT_SIZE_MIN)
-         {
-            curSize--;
-            thisTextFormat.size = curSize;
-            aTextField.setTextFormat(thisTextFormat);
-            GlobalFunc.SetText(aTextField,aText,false,abUpperCase);
+            _loc5_--;
+            _loc4_.size = _loc5_;
+            param1.setTextFormat(_loc4_);
          }
       }
       
-      public static function shrinkToFitText(aTextField:TextField) : *
+      public static function shrinkMultilineToFitLines(param1:TextField, param2:String, param3:Boolean = false) : *
       {
-         var textFormat:TextFormat = aTextField.getTextFormat();
-         var currentSize:Number = textFormat.size as Number;
-         while(aTextField.textWidth > aTextField.width && currentSize >= MINIMUM_FONT_SIZE)
+         var _loc4_:TextFormat = param1.getTextFormat();
+         var _loc5_:Number = _loc4_.size as Number;
+         var _loc6_:TextLineMetrics = param1.getLineMetrics(0);
+         var _loc7_:int = param1.height / _loc6_.height;
+         GlobalFunc.SetText(param1,param2,false,param3);
+         while(param1.numLines > _loc7_ && _loc5_ > TEXT_SIZE_MIN)
          {
-            currentSize--;
-            textFormat.size = currentSize;
-            aTextField.setTextFormat(textFormat);
+            _loc5_--;
+            _loc4_.size = _loc5_;
+            param1.setTextFormat(_loc4_);
+            GlobalFunc.SetText(param1,param2,false,param3);
          }
       }
       
-      public static function getTextfieldSize(aTextfield:TextField, aVertical:Boolean = true) : *
+      public static function shrinkToFitText(param1:TextField) : *
       {
-         var totalSize:Number = NaN;
-         var i:uint = 0;
-         if(aTextfield.multiline)
+         var _loc2_:TextFormat = param1.getTextFormat();
+         var _loc3_:Number = _loc2_.size as Number;
+         while(param1.textWidth > param1.width && _loc3_ >= MINIMUM_FONT_SIZE)
          {
-            totalSize = 0;
-            for(i = 0; i < aTextfield.numLines; i++)
+            _loc3_--;
+            _loc2_.size = _loc3_;
+            param1.setTextFormat(_loc2_);
+         }
+      }
+      
+      public static function getTextfieldSize(param1:TextField, param2:Boolean = true) : *
+      {
+         var _loc3_:Number = NaN;
+         var _loc4_:uint = 0;
+         if(param1.multiline)
+         {
+            _loc3_ = 0;
+            _loc4_ = 0;
+            while(_loc4_ < param1.numLines)
             {
-               totalSize += aVertical ? aTextfield.getLineMetrics(i).height : aTextfield.getLineMetrics(i).width;
+               _loc3_ += param2 ? param1.getLineMetrics(_loc4_).height : param1.getLineMetrics(_loc4_).width;
+               _loc4_++;
             }
-            return totalSize;
+            return _loc3_;
          }
-         return aVertical ? aTextfield.textHeight : aTextfield.textWidth;
+         return param2 ? param1.textHeight : param1.textWidth;
       }
       
-      public static function getDisplayObjectSize(aObject:DisplayObject, aVertical:Boolean = false) : *
+      public static function getDisplayObjectSize(param1:DisplayObject, param2:Boolean = false) : *
       {
-         if(aObject is BSScrollingList)
+         if(param1 is BSScrollingList)
          {
-            return (aObject as BSScrollingList).shownItemsHeight;
+            return (param1 as BSScrollingList).shownItemsHeight;
          }
-         if(aObject is BCGridList)
+         if(param1 is BCGridList)
          {
-            return (aObject as BCGridList).displayHeight;
+            return (param1 as BCGridList).displayHeight;
          }
-         if(aObject is MovieClip)
+         if(param1 is MovieClip)
          {
-            if(aObject["Sizer_mc"] != undefined && aObject["Sizer_mc"] != null)
+            if(param1["Sizer_mc"] != undefined && param1["Sizer_mc"] != null)
             {
-               return aVertical ? aObject["Sizer_mc"].height : aObject["Sizer_mc"].width;
+               return param2 ? param1["Sizer_mc"].height : param1["Sizer_mc"].width;
             }
-            if(aObject["textField"] != null)
+            if(param1["textField"] != null)
             {
-               return getTextfieldSize(aObject["textField"],aVertical);
+               return getTextfieldSize(param1["textField"],param2);
             }
-            if(aObject["displayHeight"] != null)
+            if(param1["displayHeight"] != null)
             {
-               return aObject["displayHeight"];
+               return param1["displayHeight"];
             }
-            return aVertical ? aObject.height : aObject.width;
+            return param2 ? param1.height : param1.width;
          }
-         if(aObject is TextField)
+         if(param1 is TextField)
          {
-            return getTextfieldSize(aObject as TextField,aVertical);
+            return getTextfieldSize(param1 as TextField,param2);
          }
          throw new Error("GlobalFunc.getDisplayObjectSize: unsupported object type");
       }
       
-      public static function arrangeItems(aItems:Array, aVertical:Boolean, aAlign:uint = 0, aSpacing:Number = 0, aReverse:Boolean = false, aOffset:Number = 0) : Number
+      public static function arrangeItems(param1:Array, param2:Boolean, param3:uint = 0, param4:Number = 0, param5:Boolean = false, param6:Number = 0) : Number
       {
-         var positionOrigin:Number = NaN;
-         var offsetMultiplier:Number = NaN;
-         var itemIndex:uint = 0;
-         var curItem:Object = null;
-         var itemSizes:Array = null;
-         var itemCount:uint = 0;
-         var itemLength:uint = aItems.length;
-         var totalDistance:Number = 0;
-         if(itemLength > 0)
+         var _loc9_:Number = NaN;
+         var _loc10_:Number = NaN;
+         var _loc11_:uint = 0;
+         var _loc12_:Object = null;
+         var _loc13_:Array = null;
+         var _loc14_:uint = 0;
+         var _loc7_:uint = param1.length;
+         var _loc8_:Number = 0;
+         if(_loc7_ > 0)
          {
-            positionOrigin = 0;
-            offsetMultiplier = aReverse ? -1 : 1;
-            itemSizes = [];
-            itemCount = aItems.length;
-            for(itemIndex = 0; itemIndex < itemCount; itemIndex++)
+            _loc9_ = 0;
+            _loc10_ = param5 ? -1 : 1;
+            _loc13_ = [];
+            _loc14_ = param1.length;
+            _loc11_ = 0;
+            while(_loc11_ < _loc14_)
             {
-               if(itemIndex > 0)
+               if(_loc11_ > 0)
                {
-                  totalDistance += aSpacing;
+                  _loc8_ += param4;
                }
-               itemSizes[itemIndex] = getDisplayObjectSize(aItems[itemIndex],aVertical);
-               totalDistance += itemSizes[itemIndex];
+               _loc13_[_loc11_] = getDisplayObjectSize(param1[_loc11_],param2);
+               _loc8_ += _loc13_[_loc11_];
+               _loc11_++;
             }
-            if(aAlign == ALIGN_CENTER)
+            if(param3 == ALIGN_CENTER)
             {
-               positionOrigin = totalDistance * -0.5;
+               _loc9_ = _loc8_ * -0.5;
             }
-            else if(aAlign == ALIGN_RIGHT)
+            else if(param3 == ALIGN_RIGHT)
             {
-               positionOrigin = -totalDistance - itemSizes[0];
+               _loc9_ = -_loc8_ - _loc13_[0];
             }
-            if(aReverse)
+            if(param5)
             {
-               aItems.reverse();
-               itemSizes.reverse();
+               param1.reverse();
+               _loc13_.reverse();
             }
-            positionOrigin += aOffset;
-            for(itemIndex = 0; itemIndex < itemCount; itemIndex++)
+            _loc9_ += param6;
+            _loc11_ = 0;
+            while(_loc11_ < _loc14_)
             {
-               if(aVertical)
+               if(param2)
                {
-                  aItems[itemIndex].y = positionOrigin;
+                  param1[_loc11_].y = _loc9_;
                }
                else
                {
-                  aItems[itemIndex].x = positionOrigin;
+                  param1[_loc11_].x = _loc9_;
                }
-               positionOrigin += itemSizes[itemIndex] + aSpacing;
+               _loc9_ += _loc13_[_loc11_] + param4;
+               _loc11_++;
             }
          }
-         return totalDistance;
+         return _loc8_;
       }
       
-      public static function StringTrim(astrText:String) : String
+      public static function StringTrim(param1:String) : String
       {
-         var strResult:String = null;
-         var startIndex:Number = 0;
-         var endIndex:Number = 0;
-         var strLength:Number = astrText.length;
-         while(astrText.charAt(startIndex) == " " || astrText.charAt(startIndex) == "\n" || astrText.charAt(startIndex) == "\r" || astrText.charAt(startIndex) == "\t")
+         var _loc5_:String = null;
+         var _loc2_:Number = 0;
+         var _loc3_:Number = 0;
+         var _loc4_:Number = param1.length;
+         while(param1.charAt(_loc2_) == " " || param1.charAt(_loc2_) == "\n" || param1.charAt(_loc2_) == "\r" || param1.charAt(_loc2_) == "\t")
          {
-            startIndex++;
+            _loc2_++;
          }
-         strResult = astrText.substring(startIndex);
-         endIndex = strResult.length - 1;
-         while(strResult.charAt(endIndex) == " " || strResult.charAt(endIndex) == "\n" || strResult.charAt(endIndex) == "\r" || strResult.charAt(endIndex) == "\t")
+         _loc5_ = param1.substring(_loc2_);
+         _loc3_ = _loc5_.length - 1;
+         while(_loc5_.charAt(_loc3_) == " " || _loc5_.charAt(_loc3_) == "\n" || _loc5_.charAt(_loc3_) == "\r" || _loc5_.charAt(_loc3_) == "\t")
          {
-            endIndex--;
+            _loc3_--;
          }
-         return strResult.substring(0,endIndex + 1);
+         return _loc5_.substring(0,_loc3_ + 1);
       }
       
-      public static function BSASSERT(abConditional:Boolean, asMessage:String) : void
+      public static function BSASSERT(param1:Boolean, param2:String) : void
       {
-         var callStack:String = null;
-         if(!abConditional)
+         var _loc3_:String = null;
+         if(!param1)
          {
-            callStack = new Error().getStackTrace();
-            fscommand("BSASSERT",asMessage + "\nCallstack:\n" + callStack);
+            _loc3_ = new Error().getStackTrace();
+            fscommand("BSASSERT",param2 + "\nCallstack:\n" + _loc3_);
          }
       }
       
-      public static function HasFFEvent(aDataObject:Object, asEventString:String) : Boolean
+      public static function HasFFEvent(param1:Object, param2:String) : Boolean
       {
          var obj:Object = null;
+         var aDataObject:Object = param1;
+         var asEventString:String = param2;
          var result:Boolean = false;
          try
          {
@@ -1548,10 +1608,13 @@ package Shared
          return result;
       }
       
-      public static function ReceiveFFEvent(aDataObject:Object, asEventString:String, aOutObject:Object) : Boolean
+      public static function ReceiveFFEvent(param1:Object, param2:String, param3:Object) : Boolean
       {
          var obj:Object = null;
          var i:String = null;
+         var aDataObject:Object = param1;
+         var asEventString:String = param2;
+         var aOutObject:Object = param3;
          var result:Boolean = false;
          try
          {
@@ -1579,66 +1642,77 @@ package Shared
          return result;
       }
       
-      public static function LocalizeFormattedString(aFormatString:String, ... aParameters) : String
+      public static function LocalizeFormattedString(param1:String, ... rest) : String
       {
-         var resultString:String = "";
-         var localizationTextField:TextField = new TextField();
-         localizationTextField.text = aFormatString;
-         resultString = localizationTextField.text;
-         for(var i:uint = 0; i < aParameters.length; i++)
+         var _loc3_:String = "";
+         var _loc4_:TextField = new TextField();
+         _loc4_.text = param1;
+         _loc3_ = _loc4_.text;
+         var _loc5_:uint = 0;
+         while(_loc5_ < rest.length)
          {
-            localizationTextField.text = aParameters[i];
-            resultString = resultString.replace("{" + (i + 1) + "}",localizationTextField.text);
+            _loc4_.text = rest[_loc5_];
+            _loc3_ = _loc3_.replace("{" + (_loc5_ + 1) + "}",_loc4_.text);
+            _loc5_++;
          }
-         return resultString;
+         return _loc3_;
       }
       
-      public static function BuildStarsGlyphString(aEntryObject:Object) : String
+      public static function BuildStarsGlyphString(param1:Object) : String
       {
-         var starGlyph:String = null;
-         var legendaryModIndex:* = undefined;
-         var isLegendary:Boolean = false;
-         var numLegendaryStars:Number = 0;
-         var starsText:String = "";
-         if(aEntryObject != null)
+         var _loc5_:String = null;
+         var _loc6_:* = undefined;
+         var _loc2_:Boolean = false;
+         var _loc3_:Number = 0;
+         var _loc4_:String = "";
+         if(param1 != null)
          {
-            if(aEntryObject.hasOwnProperty("isLegendary") && aEntryObject.hasOwnProperty("numLegendaryStars") && aEntryObject.isLegendary && aEntryObject.numLegendaryStars > 0)
+            if(param1.hasOwnProperty("isLegendary") && param1.hasOwnProperty("numLegendaryStars") && param1.isLegendary && param1.numLegendaryStars > 0)
             {
-               starGlyph = LocalizeFormattedString("$LegendaryModGlyph");
-               numLegendaryStars = Number(aEntryObject.numLegendaryStars);
-               for(legendaryModIndex = 0; legendaryModIndex < numLegendaryStars; legendaryModIndex++)
+               _loc5_ = LocalizeFormattedString("$LegendaryModGlyph");
+               _loc3_ = Number(param1.numLegendaryStars);
+               _loc6_ = 0;
+               while(_loc6_ < _loc3_)
                {
-                  starsText += starGlyph;
+                  _loc4_ += _loc5_;
+                  _loc6_++;
                }
             }
-            if(Boolean(aEntryObject.hasOwnProperty("hasUniqueEffect")) && Boolean(aEntryObject.hasUniqueEffect))
+            if(Boolean(param1.hasOwnProperty("hasUniqueEffect")) && Boolean(param1.hasUniqueEffect))
             {
-               starsText += LocalizeFormattedString("$UniqueModGlyph");
+               _loc4_ += LocalizeFormattedString("$UniqueModGlyph");
             }
-            if(starsText.length > 0)
+            if(_loc4_.length > 0)
             {
-               starsText = " " + starsText;
+               _loc4_ = " " + _loc4_;
             }
          }
-         return starsText;
+         return _loc4_;
       }
       
-      public static function TrimZeros(aValueText:String) : String
+      public static function TrimZeros(param1:String) : String
       {
-         var currIndex:* = undefined;
-         var indexOfDecimal:* = aValueText.indexOf(".");
-         if(indexOfDecimal > -1)
+         var _loc3_:* = undefined;
+         var _loc2_:* = param1.indexOf(".");
+         if(_loc2_ > -1)
          {
-            for(currIndex = aValueText.length - 1; currIndex > indexOfDecimal; currIndex--)
+            _loc3_ = param1.length - 1;
+            while(_loc3_ > _loc2_)
             {
-               if(aValueText.charAt(currIndex) != "0")
+               if(param1.charAt(_loc3_) != "0")
                {
                   break;
                }
+               _loc3_--;
             }
-            aValueText = currIndex == indexOfDecimal ? aValueText.substring(0,indexOfDecimal) : aValueText.substring(0,currIndex + 1);
+            param1 = _loc3_ == _loc2_ ? param1.substring(0,_loc2_) : param1.substring(0,_loc3_ + 1);
          }
-         return aValueText;
+         return param1;
+      }
+      
+      public static function CenterTextFieldVertical(param1:TextField, param2:Number) : void
+      {
+         param1.y = param2 - param1.textHeight / 2;
       }
    }
 }

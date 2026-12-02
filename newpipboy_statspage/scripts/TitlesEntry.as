@@ -5,7 +5,7 @@ package
    import flash.display.MovieClip;
    import flash.text.TextField;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol45")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol27")]
    public class TitlesEntry extends BSScrollingListEntry
    {
       
@@ -19,12 +19,12 @@ package
          addFrameScript(0,this.frame1,1,this.frame2);
       }
       
-      override public function SetEntryText(aEntryObject:Object, astrTextOption:String) : *
+      override public function SetEntryText(param1:Object, param2:String) : *
       {
          gotoAndStop(selected ? "selected" : "unselected");
-         this.TitleName_tf.text = aEntryObject.title as String;
+         this.TitleName_tf.text = param1.title as String;
          GlobalFunc.TruncateSingleLineText(this.TitleName_tf);
-         this.EquipIcon_mc.visible = aEntryObject.formID == StatsPage_TitlesTab.SelectedForm;
+         this.EquipIcon_mc.visible = param1.formID == StatsPage_TitlesTab.SelectedForm;
       }
       
       internal function frame1() : *

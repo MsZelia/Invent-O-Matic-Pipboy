@@ -24,32 +24,32 @@ package
          return this.m_TabIndex;
       }
       
-      public function set TabIndex(aIndex:uint) : void
+      public function set TabIndex(param1:uint) : void
       {
-         if(this.m_TabIndex != aIndex)
+         if(this.m_TabIndex != param1)
          {
-            this.m_TabIndex = aIndex;
+            this.m_TabIndex = param1;
          }
       }
       
-      public function SetPlatform(auiPlatform:uint, abPS3Switch:Boolean, auiController:uint, auiKeyboard:uint) : void
+      public function SetPlatform(param1:uint, param2:Boolean, param3:uint, param4:uint) : void
       {
       }
       
-      public function processProvider(aData:Object, aType:uint) : void
+      public function processProvider(param1:Object, param2:uint) : void
       {
       }
       
-      public function ProcessUserEvent(strEventName:String) : Boolean
+      public function ProcessUserEvent(param1:String) : Boolean
       {
          return false;
       }
       
-      public function SetVisibility(aVisible:Boolean) : void
+      public function SetVisibility(param1:Boolean) : void
       {
-         if(this.visible != aVisible)
+         if(this.visible != param1)
          {
-            if(aVisible)
+            if(param1)
             {
                this.OnEntry();
             }
@@ -57,11 +57,11 @@ package
             {
                this.OnExit();
             }
-            this.visible = aVisible;
+            this.visible = param1;
          }
       }
       
-      public function CanSwitchTabs(aEventName:String) : Boolean
+      public function CanSwitchTabs(param1:String) : Boolean
       {
          return true;
       }
@@ -74,7 +74,7 @@ package
       {
       }
       
-      public function ProcessRightThumbstickInput(auiDirection:uint) : Boolean
+      public function ProcessRightThumbstickInput(param1:uint) : Boolean
       {
          return false;
       }

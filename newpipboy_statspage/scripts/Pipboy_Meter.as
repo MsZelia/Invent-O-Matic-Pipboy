@@ -3,7 +3,7 @@ package
    import Shared.AS3.BSUIComponent;
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol249")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol255")]
    public class Pipboy_Meter extends BSUIComponent
    {
       
@@ -28,11 +28,11 @@ package
          this.m_InitialWidth = this.width;
       }
       
-      public function SetMeter(aValue:Number, aGhostValue:Number, aMaxValue:Number) : *
+      public function SetMeter(param1:Number, param2:Number, param3:Number) : *
       {
-         this.m_Value = Math.min(aValue,aMaxValue);
-         this.m_GhostValue = aGhostValue;
-         this.m_MaxValue = aMaxValue;
+         this.m_Value = Math.min(param1,param3);
+         this.m_GhostValue = param2;
+         this.m_MaxValue = param3;
          if(this.Fill_mc != null)
          {
             this.Fill_mc.visible = this.m_Value > 0 && this.m_MaxValue > 0;

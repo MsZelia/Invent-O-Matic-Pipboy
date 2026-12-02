@@ -44,10 +44,10 @@ package Shared.AS3
       
       private var m_ValidBackTarget:Boolean = true;
       
-      public function BSCollapsingListNode(nodeName:String)
+      public function BSCollapsingListNode(param1:String)
       {
          super();
-         this.m_NodeName = nodeName;
+         this.m_NodeName = param1;
       }
       
       public function get parentNode() : BSCollapsingListNode
@@ -55,9 +55,9 @@ package Shared.AS3
          return this.m_Parent;
       }
       
-      public function set parentNode(newValue:BSCollapsingListNode) : *
+      public function set parentNode(param1:BSCollapsingListNode) : *
       {
-         this.m_Parent = newValue;
+         this.m_Parent = param1;
       }
       
       public function get data() : Object
@@ -65,9 +65,9 @@ package Shared.AS3
          return this.m_Data;
       }
       
-      public function set data(newValue:Object) : *
+      public function set data(param1:Object) : *
       {
-         this.m_Data = newValue;
+         this.m_Data = param1;
       }
       
       public function get nodeName() : String
@@ -75,9 +75,9 @@ package Shared.AS3
          return this.m_NodeName;
       }
       
-      public function set nodeName(newValue:String) : *
+      public function set nodeName(param1:String) : *
       {
-         this.m_NodeName = newValue;
+         this.m_NodeName = param1;
       }
       
       public function get itemIndex() : uint
@@ -85,9 +85,9 @@ package Shared.AS3
          return this.m_ItemIndex;
       }
       
-      public function set itemIndex(newValue:uint) : *
+      public function set itemIndex(param1:uint) : *
       {
-         this.m_ItemIndex = newValue;
+         this.m_ItemIndex = param1;
       }
       
       public function get level() : uint
@@ -95,9 +95,9 @@ package Shared.AS3
          return this.m_Level;
       }
       
-      public function set level(newValue:uint) : *
+      public function set level(param1:uint) : *
       {
-         this.m_Level = newValue;
+         this.m_Level = param1;
       }
       
       public function get expanded() : Boolean
@@ -105,9 +105,9 @@ package Shared.AS3
          return this.m_Expanded;
       }
       
-      public function set expanded(newValue:Boolean) : *
+      public function set expanded(param1:Boolean) : *
       {
-         this.m_Expanded = newValue;
+         this.m_Expanded = param1;
       }
       
       public function get visible() : Boolean
@@ -115,9 +115,9 @@ package Shared.AS3
          return this.m_Visible;
       }
       
-      public function set visible(newValue:Boolean) : *
+      public function set visible(param1:Boolean) : *
       {
-         this.m_Visible = newValue;
+         this.m_Visible = param1;
          this.updateVisibility();
       }
       
@@ -126,9 +126,9 @@ package Shared.AS3
          return this.m_AllowMultipleExpandedCategories;
       }
       
-      public function set allowMultipleExpandedCategories(newValue:Boolean) : *
+      public function set allowMultipleExpandedCategories(param1:Boolean) : *
       {
-         this.m_AllowMultipleExpandedCategories = newValue;
+         this.m_AllowMultipleExpandedCategories = param1;
       }
       
       public function get collapseSubWhenCollapsing() : Boolean
@@ -136,9 +136,9 @@ package Shared.AS3
          return this.m_CollapseSubWhenCollapsing;
       }
       
-      public function set collapseSubWhenCollapsing(newValue:Boolean) : *
+      public function set collapseSubWhenCollapsing(param1:Boolean) : *
       {
-         this.m_CollapseSubWhenCollapsing = newValue;
+         this.m_CollapseSubWhenCollapsing = param1;
       }
       
       public function get validBackTarget() : Boolean
@@ -146,9 +146,9 @@ package Shared.AS3
          return this.m_ValidBackTarget;
       }
       
-      public function set validBackTarget(newValue:Boolean) : *
+      public function set validBackTarget(param1:Boolean) : *
       {
-         this.m_ValidBackTarget = newValue;
+         this.m_ValidBackTarget = param1;
       }
       
       public function get children() : Array
@@ -176,18 +176,18 @@ package Shared.AS3
          return this.m_Parent == null;
       }
       
-      public function append(child:BSCollapsingListNode, abTriggerUpdate:Boolean = true) : *
+      public function append(param1:BSCollapsingListNode, param2:Boolean = true) : *
       {
-         if(child.parentNode == null)
+         if(param1.parentNode == null)
          {
-            this.m_Children.push(child);
-            child.parentNode = this;
-            child.level = this.level + 1;
+            this.m_Children.push(param1);
+            param1.parentNode = this;
+            param1.level = this.level + 1;
             if(this.expanded)
             {
-               child.updateVisibility();
+               param1.updateVisibility();
             }
-            if(abTriggerUpdate)
+            if(param2)
             {
                this.triggerHierarchyUpdateEvent();
             }
@@ -198,14 +198,14 @@ package Shared.AS3
          }
       }
       
-      public function clear(abTriggerUpdate:Boolean = true) : *
+      public function clear(param1:Boolean = true) : *
       {
-         var child:* = undefined;
-         for each(child in this.m_Children)
+         var _loc2_:* = undefined;
+         for each(_loc2_ in this.m_Children)
          {
-            if(child is BSCollapsingListNode)
+            if(_loc2_ is BSCollapsingListNode)
             {
-               child.parentNode = null;
+               _loc2_.parentNode = null;
             }
             else
             {
@@ -213,7 +213,7 @@ package Shared.AS3
             }
          }
          this.m_Children = new Array();
-         if(abTriggerUpdate)
+         if(param1)
          {
             this.triggerUpdateEvent();
          }
@@ -228,14 +228,14 @@ package Shared.AS3
          }
       }
       
-      public function triggerUpdateEvent(abForce:Boolean = false) : *
+      public function triggerUpdateEvent(param1:Boolean = false) : *
       {
-         if(abForce || this.isVisible())
+         if(param1 || this.isVisible())
          {
             dispatchEvent(new Event(BSCollapsingListNode.UPDATE_EVENT,true,true));
             if(this.m_Parent != null)
             {
-               this.m_Parent.triggerUpdateEvent(abForce);
+               this.m_Parent.triggerUpdateEvent(param1);
             }
          }
       }
@@ -257,10 +257,10 @@ package Shared.AS3
          }
       }
       
-      public function expand(abTriggerUpdate:Boolean = true) : Boolean
+      public function expand(param1:Boolean = true) : Boolean
       {
-         var child:* = undefined;
-         var hasExpanded:* = false;
+         var _loc3_:* = undefined;
+         var _loc2_:* = false;
          if(!this.m_Expanded)
          {
             if(this.m_Parent != null)
@@ -275,112 +275,112 @@ package Shared.AS3
                }
             }
             this.m_Expanded = true;
-            hasExpanded = true;
-            for each(child in this.m_Children)
+            _loc2_ = true;
+            for each(_loc3_ in this.m_Children)
             {
-               child.updateVisibility();
+               _loc3_.updateVisibility();
             }
-            if(abTriggerUpdate)
+            if(param1)
             {
                this.triggerUpdateEvent();
             }
             dispatchEvent(new Event(BSCollapsingListNode.EXPAND_EVENT,true,true));
          }
-         return hasExpanded;
+         return _loc2_;
       }
       
-      public function collapse(abTriggerUpdate:Boolean = true) : Boolean
+      public function collapse(param1:Boolean = true) : Boolean
       {
-         var child:* = undefined;
-         var entry:* = undefined;
-         var subCategory:* = undefined;
-         var hasCollapsed:* = false;
+         var _loc3_:* = undefined;
+         var _loc4_:* = undefined;
+         var _loc5_:* = undefined;
+         var _loc2_:* = false;
          if(this.m_Expanded)
          {
             if(this.m_CollapseSubWhenCollapsing)
             {
-               for each(entry in this.m_Children)
+               for each(_loc4_ in this.m_Children)
                {
-                  subCategory = entry as BSCollapsingListNode;
-                  if(subCategory != null)
+                  _loc5_ = _loc4_ as BSCollapsingListNode;
+                  if(_loc5_ != null)
                   {
-                     subCategory.collapse();
+                     _loc5_.collapse();
                   }
                }
             }
             this.m_Expanded = false;
-            hasCollapsed = true;
-            for each(child in this.m_Children)
+            _loc2_ = true;
+            for each(_loc3_ in this.m_Children)
             {
-               child.updateVisibility();
+               _loc3_.updateVisibility();
             }
-            if(abTriggerUpdate)
+            if(param1)
             {
                this.triggerUpdateEvent();
             }
             dispatchEvent(new Event(BSCollapsingListNode.COLLAPSE_EVENT,true,true));
          }
-         return hasCollapsed;
+         return _loc2_;
       }
       
-      protected function collapseAll(abTriggerUpdate:Boolean = true) : *
+      protected function collapseAll(param1:Boolean = true) : *
       {
-         var child:* = undefined;
-         var node:* = undefined;
-         for each(child in this.children)
+         var _loc2_:* = undefined;
+         var _loc3_:* = undefined;
+         for each(_loc2_ in this.children)
          {
-            node = child as BSCollapsingListNode;
-            if(node != null)
+            _loc3_ = _loc2_ as BSCollapsingListNode;
+            if(_loc3_ != null)
             {
-               node.collapse(false);
+               _loc3_.collapse(false);
             }
          }
-         if(abTriggerUpdate)
+         if(param1)
          {
             this.triggerUpdateEvent();
          }
       }
       
-      public function toggle(abTriggerUpdate:Boolean = true) : *
+      public function toggle(param1:Boolean = true) : *
       {
          if(this.m_Expanded)
          {
-            this.collapse(abTriggerUpdate);
+            this.collapse(param1);
          }
          else
          {
-            this.expand(abTriggerUpdate);
+            this.expand(param1);
          }
       }
       
-      public function saveState(selectedIndex:int) : Object
+      public function saveState(param1:int) : Object
       {
-         var child:* = undefined;
-         var id:String = null;
-         var state:Object = new Object();
-         state["Expanded"] = this.m_Expanded;
-         for each(child in this.m_Children)
+         var _loc3_:* = undefined;
+         var _loc4_:String = null;
+         var _loc2_:Object = new Object();
+         _loc2_["Expanded"] = this.m_Expanded;
+         for each(_loc3_ in this.m_Children)
          {
-            if(child is BSCollapsingListNode)
+            if(_loc3_ is BSCollapsingListNode)
             {
-               state["_" + child.id] = child.saveState(selectedIndex);
+               _loc2_["_" + _loc3_.id] = _loc3_.saveState(param1);
             }
-            if(child.itemIndex == selectedIndex)
+            if(_loc3_.itemIndex == param1)
             {
-               id = child.id;
-               if(id != null)
+               _loc4_ = _loc3_.id;
+               if(_loc4_ != null)
                {
-                  state["Selected"] = id;
+                  _loc2_["Selected"] = _loc4_;
                }
             }
          }
-         return state;
+         return _loc2_;
       }
       
-      public function loadState(aState:Object) : *
+      public function loadState(param1:Object) : *
       {
-         var child:* = undefined;
-         if(Boolean(aState.hasOwnProperty("Expanded")) && aState["Expanded"] as Boolean)
+         var _loc3_:* = undefined;
+         if(Boolean(param1.hasOwnProperty("Expanded")) && param1["Expanded"] as Boolean)
          {
             this.expand(false);
          }
@@ -388,51 +388,51 @@ package Shared.AS3
          {
             this.collapse(false);
          }
-         var selectedId:String = aState.hasOwnProperty("Selected") ? aState["Selected"] as String : null;
-         for each(child in this.m_Children)
+         var _loc2_:String = param1.hasOwnProperty("Selected") ? param1["Selected"] as String : null;
+         for each(_loc3_ in this.m_Children)
          {
-            if(child is BSCollapsingListNode)
+            if(_loc3_ is BSCollapsingListNode)
             {
-               if(aState.hasOwnProperty("_" + child.id))
+               if(param1.hasOwnProperty("_" + _loc3_.id))
                {
-                  child.loadState(aState["_" + child.id]);
+                  _loc3_.loadState(param1["_" + _loc3_.id]);
                }
             }
          }
       }
       
-      public function loadSelected(aState:Object, aList:BSCollapsingList) : *
+      public function loadSelected(param1:Object, param2:BSCollapsingList) : *
       {
-         var child:* = undefined;
-         if(aState.hasOwnProperty("Selected"))
+         var _loc3_:* = undefined;
+         if(param1.hasOwnProperty("Selected"))
          {
-            this.applySelected(aState["Selected"] as String,aList);
+            this.applySelected(param1["Selected"] as String,param2);
          }
          else
          {
-            for each(child in this.m_Children)
+            for each(_loc3_ in this.m_Children)
             {
-               if(child is BSCollapsingListNode)
+               if(_loc3_ is BSCollapsingListNode)
                {
-                  if(aState.hasOwnProperty("_" + child.id))
+                  if(param1.hasOwnProperty("_" + _loc3_.id))
                   {
-                     child.loadSelected(aState["_" + child.id],aList);
+                     _loc3_.loadSelected(param1["_" + _loc3_.id],param2);
                   }
                }
             }
          }
       }
       
-      private function applySelected(aSelectedId:String, aList:BSCollapsingList) : *
+      private function applySelected(param1:String, param2:BSCollapsingList) : *
       {
-         var child:* = undefined;
-         var id:String = null;
-         for each(child in this.m_Children)
+         var _loc3_:* = undefined;
+         var _loc4_:String = null;
+         for each(_loc3_ in this.m_Children)
          {
-            id = child.id;
-            if(id != null && id == aSelectedId)
+            _loc4_ = _loc3_.id;
+            if(_loc4_ != null && _loc4_ == param1)
             {
-               aList.selectedIndex = child.itemIndex;
+               param2.selectedIndex = _loc3_.itemIndex;
                break;
             }
          }

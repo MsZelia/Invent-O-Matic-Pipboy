@@ -76,10 +76,10 @@ package Shared.AS3
          }
       }
       
-      final private function onSetPlatformEvent(event:Event) : *
+      final private function onSetPlatformEvent(param1:Event) : *
       {
-         var e:PlatformChangeEvent = event as PlatformChangeEvent;
-         this.SetPlatform(e.uiPlatform,e.bIsGen9,e.uiController,e.uiKeyboard);
+         var _loc2_:PlatformChangeEvent = param1 as PlatformChangeEvent;
+         this.SetPlatform(_loc2_.uiPlatform,_loc2_.bIsGen9,_loc2_.uiController,_loc2_.uiKeyboard);
       }
       
       override public function onAddedToStage() : void
@@ -103,14 +103,14 @@ package Shared.AS3
       {
       }
       
-      public function SetPlatform(auiPlatform:uint, abIsGen9:Boolean, auiController:uint, auiKeyboard:uint) : void
+      public function SetPlatform(param1:uint, param2:Boolean, param3:uint, param4:uint) : void
       {
-         if(this._uiPlatform != auiPlatform || this._bIsGen9 != abIsGen9 || this._uiController != auiController || this._uiKeyboard != auiKeyboard)
+         if(this._uiPlatform != param1 || this._bIsGen9 != param2 || this._uiController != param3 || this._uiKeyboard != param4)
          {
-            this._uiPlatform = auiPlatform;
-            this._bIsGen9 = abIsGen9;
-            this._uiController = auiController;
-            this._uiKeyboard = auiKeyboard;
+            this._uiPlatform = param1;
+            this._bIsGen9 = param2;
+            this._uiController = param3;
+            this._uiKeyboard = param4;
             SetIsDirty();
          }
       }

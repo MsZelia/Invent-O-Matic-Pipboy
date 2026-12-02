@@ -188,7 +188,7 @@ package Shared.AS3
          return CompanionAppMode.isOn;
       }
       
-      public function onComponentInit(event:Event) : *
+      public function onComponentInit(param1:Event) : *
       {
          if(this.needMobileScrollList)
          {
@@ -208,7 +208,7 @@ package Shared.AS3
          }
       }
       
-      protected function onStageInit(event:Event) : *
+      protected function onStageInit(param1:Event) : *
       {
          stage.addEventListener(PlatformChangeEvent.PLATFORM_CHANGE,this.onSetPlatform);
          if(!this.bInitialized)
@@ -226,9 +226,9 @@ package Shared.AS3
          removeEventListener(Event.ADDED_TO_STAGE,this.onStageInit);
       }
       
-      protected function onStageDestruct(event:Event) : *
+      protected function onStageDestruct(param1:Event) : *
       {
-         var curClip:BSScrollingListEntry = null;
+         var _loc3_:BSScrollingListEntry = null;
          if(stage)
          {
             stage.removeEventListener(PlatformChangeEvent.PLATFORM_CHANGE,this.onSetPlatform);
@@ -250,11 +250,13 @@ package Shared.AS3
          {
             this.ScrollDown.removeEventListener(MouseEvent.CLICK,this.onScrollArrowClick);
          }
-         for(var i:uint = 0; i < this.EntryHolder_mc.numChildren; i++)
+         var _loc2_:uint = 0;
+         while(_loc2_ < this.EntryHolder_mc.numChildren)
          {
-            curClip = this.GetClipByIndex(i);
-            curClip.removeEventListener(MouseEvent.MOUSE_OVER,this.onEntryRollover);
-            curClip.removeEventListener(MouseEvent.CLICK,this.onEntryPress);
+            _loc3_ = this.GetClipByIndex(_loc2_);
+            _loc3_.removeEventListener(MouseEvent.MOUSE_OVER,this.onEntryRollover);
+            _loc3_.removeEventListener(MouseEvent.CLICK,this.onEntryPress);
+            _loc2_++;
          }
          if(this.needMobileScrollList)
          {
@@ -262,7 +264,7 @@ package Shared.AS3
          }
       }
       
-      protected function onRender(event:Event) : *
+      protected function onRender(param1:Event) : *
       {
          if(!this.bInitialized)
          {
@@ -271,33 +273,33 @@ package Shared.AS3
          removeEventListener(Event.RENDER,this.onRender);
       }
       
-      public function onScrollArrowClick(event:Event) : *
+      public function onScrollArrowClick(param1:Event) : *
       {
          if(!this.bDisableInput && (!this.bDisableSelection || this.bAllowSelectionDisabledListNav))
          {
             this.doSetSelectedIndex(-1);
-            if(event.target == this.ScrollUp || event.target.parent == this.ScrollUp)
+            if(param1.target == this.ScrollUp || param1.target.parent == this.ScrollUp)
             {
                --this.scrollPosition;
             }
-            else if(event.target == this.ScrollDown || event.target.parent == this.ScrollDown)
+            else if(param1.target == this.ScrollDown || param1.target.parent == this.ScrollDown)
             {
                this.scrollPosition += 1;
             }
-            event.stopPropagation();
+            param1.stopPropagation();
          }
       }
       
-      public function onEntryRollover(event:Event) : *
+      public function onEntryRollover(param1:Event) : *
       {
-         var prevSelection:* = undefined;
+         var _loc2_:* = undefined;
          if(this.m_AllowMouseOver && this.bMouseDrivenNav && this.uiPlatform == PlatformChangeEvent.PLATFORM_PC_KB_MOUSE)
          {
             if(!this.bDisableInput && !this.bDisableSelection)
             {
-               prevSelection = this.iSelectedIndex;
-               this.doSetSelectedIndex((event.currentTarget as BSScrollingListEntry).itemIndex);
-               if(prevSelection != this.iSelectedIndex)
+               _loc2_ = this.iSelectedIndex;
+               this.doSetSelectedIndex((param1.currentTarget as BSScrollingListEntry).itemIndex);
+               if(_loc2_ != this.iSelectedIndex)
                {
                   dispatchEvent(new Event(PLAY_FOCUS_SOUND,true,true));
                }
@@ -305,9 +307,9 @@ package Shared.AS3
          }
       }
       
-      public function onEntryPress(event:MouseEvent) : *
+      public function onEntryPress(param1:MouseEvent) : *
       {
-         event.stopPropagation();
+         param1.stopPropagation();
          this.bMouseDrivenNav = true;
          this.onItemPress();
       }
@@ -317,113 +319,115 @@ package Shared.AS3
          this.EntriesA.splice(0,this.EntriesA.length);
       }
       
-      public function GetClipByIndex(auiIndex:uint) : BSScrollingListEntry
+      public function GetClipByIndex(param1:uint) : BSScrollingListEntry
       {
-         return auiIndex < this.EntryHolder_mc.numChildren ? this.EntryHolder_mc.getChildAt(auiIndex) as BSScrollingListEntry : null;
+         return param1 < this.EntryHolder_mc.numChildren ? this.EntryHolder_mc.getChildAt(param1) as BSScrollingListEntry : null;
       }
       
-      public function FindClipForEntry(aEntryIndex:int) : BSScrollingListEntry
+      public function FindClipForEntry(param1:int) : BSScrollingListEntry
       {
-         var e:* = undefined;
-         var curClip:BSScrollingListEntry = null;
+         var _loc4_:* = undefined;
+         var _loc5_:BSScrollingListEntry = null;
          if(!this.bUpdated)
          {
             trace("WARNING: FindClipForEntry will always fail to find a clip before Update() has been called at least once");
-            e = new Error();
-            trace(e.getStackTrace());
+            _loc4_ = new Error();
+            trace(_loc4_.getStackTrace());
          }
-         if(aEntryIndex == -1 || aEntryIndex == int.MAX_VALUE || aEntryIndex >= this.EntriesA.length)
+         if(param1 == -1 || param1 == int.MAX_VALUE || param1 >= this.EntriesA.length)
          {
             return null;
          }
-         var clip:BSScrollingListEntry = null;
-         for(var i:uint = 0; i < this.EntryHolder_mc.numChildren; i++)
+         var _loc2_:BSScrollingListEntry = null;
+         var _loc3_:uint = 0;
+         while(_loc3_ < this.EntryHolder_mc.numChildren)
          {
-            curClip = this.GetClipByIndex(i);
-            if(curClip.visible == true && curClip.itemIndex == aEntryIndex)
+            _loc5_ = this.GetClipByIndex(_loc3_);
+            if(_loc5_.visible == true && _loc5_.itemIndex == param1)
             {
-               clip = curClip;
+               _loc2_ = _loc5_;
                break;
             }
+            _loc3_++;
          }
-         return clip;
+         return _loc2_;
       }
       
-      public function GetEntryFromClipIndex(aiClipIndex:uint) : int
+      public function GetEntryFromClipIndex(param1:uint) : int
       {
-         var clip:BSScrollingListEntry = this.GetClipByIndex(aiClipIndex);
-         return clip ? int(clip.itemIndex) : -1;
+         var _loc2_:BSScrollingListEntry = this.GetClipByIndex(param1);
+         return _loc2_ ? int(_loc2_.itemIndex) : -1;
       }
       
-      public function onKeyDown(event:KeyboardEvent) : *
+      public function onKeyDown(param1:KeyboardEvent) : *
       {
          if(!this.bDisableInput)
          {
-            if(event.keyCode == Keyboard.UP)
+            if(param1.keyCode == Keyboard.UP)
             {
                this.m_NavChangeFromInput = true;
                this.moveSelectionUp();
-               event.stopPropagation();
+               param1.stopPropagation();
             }
-            else if(event.keyCode == Keyboard.DOWN)
+            else if(param1.keyCode == Keyboard.DOWN)
             {
                this.m_NavChangeFromInput = true;
                this.moveSelectionDown();
-               event.stopPropagation();
+               param1.stopPropagation();
             }
          }
       }
       
-      public function onKeyUp(event:KeyboardEvent) : *
+      public function onKeyUp(param1:KeyboardEvent) : *
       {
-         if(!this.bDisableInput && !this.bDisableSelection && event.keyCode == Keyboard.ENTER)
+         if(!this.bDisableInput && !this.bDisableSelection && param1.keyCode == Keyboard.ENTER)
          {
             this.onItemPress();
-            event.stopPropagation();
+            param1.stopPropagation();
          }
       }
       
-      public function onMouseMove(event:MouseEvent) : *
+      public function onMouseMove(param1:MouseEvent) : *
       {
          this.bMouseDrivenNav = true;
       }
       
-      public function onMouseWheel(event:MouseEvent) : *
+      public function onMouseWheel(param1:MouseEvent) : *
       {
-         var scrollDistance:uint = 0;
-         var prevScrollPos:* = undefined;
-         var newScrollPos:* = undefined;
+         var _loc2_:uint = 0;
+         var _loc3_:* = undefined;
+         var _loc4_:* = undefined;
          if(!this.bDisableInput && (!this.bDisableSelection || this.bAllowSelectionDisabledListNav) && this.iMaxScrollPosition > 0)
          {
             this.m_NavChangeFromInput = true;
             this.bMouseDrivenNav = true;
-            scrollDistance = MOUSEWHEEL_SCROLL_DISTANCE_BASE;
-            if(event.ctrlKey && event.shiftKey)
+            _loc2_ = MOUSEWHEEL_SCROLL_DISTANCE_BASE;
+            if(param1.ctrlKey && param1.shiftKey)
             {
-               scrollDistance = Math.min(MOUSEWHEEL_SCROLL_DISTANCE_CTRLSHIFT,this.numListItems_Inspectable);
+               _loc2_ = Math.min(MOUSEWHEEL_SCROLL_DISTANCE_CTRLSHIFT,this.numListItems_Inspectable);
             }
-            else if(event.ctrlKey)
+            else if(param1.ctrlKey)
             {
-               scrollDistance = Math.min(MOUSEWHEEL_SCROLL_DISTANCE_CTRL,this.numListItems_Inspectable);
+               _loc2_ = Math.min(MOUSEWHEEL_SCROLL_DISTANCE_CTRL,this.numListItems_Inspectable);
             }
-            else if(event.shiftKey)
+            else if(param1.shiftKey)
             {
-               scrollDistance = Math.min(MOUSEWHEEL_SCROLL_DISTANCE_SHIFT,this.numListItems_Inspectable);
+               _loc2_ = Math.min(MOUSEWHEEL_SCROLL_DISTANCE_SHIFT,this.numListItems_Inspectable);
             }
-            prevScrollPos = this.scrollPosition;
-            newScrollPos = prevScrollPos;
-            if(event.delta < 0)
+            _loc3_ = this.scrollPosition;
+            _loc4_ = _loc3_;
+            if(param1.delta < 0)
             {
-               newScrollPos = this.scrollPosition + scrollDistance;
+               _loc4_ = this.scrollPosition + _loc2_;
             }
-            else if(event.delta > 0)
+            else if(param1.delta > 0)
             {
-               newScrollPos = this.scrollPosition - scrollDistance;
+               _loc4_ = this.scrollPosition - _loc2_;
             }
-            this.scrollPosition = GlobalFunc.Clamp(newScrollPos,0,this.iMaxScrollPosition);
+            this.scrollPosition = GlobalFunc.Clamp(_loc4_,0,this.iMaxScrollPosition);
             this.SetFocusUnderMouse();
-            event.stopPropagation();
-            if(prevScrollPos != this.scrollPosition)
+            param1.stopPropagation();
+            if(_loc3_ != this.scrollPosition)
             {
                dispatchEvent(new Event(PLAY_FOCUS_SOUND,true,true));
             }
@@ -432,18 +436,20 @@ package Shared.AS3
       
       protected function SetFocusUnderMouse() : *
       {
-         var objectListEntry:BSScrollingListEntry = null;
-         var borderObject:MovieClip = null;
-         var testPoint:Point = null;
-         for(var ientryCt:int = 0; ientryCt < this.iListItemsShown; ientryCt++)
+         var _loc2_:BSScrollingListEntry = null;
+         var _loc3_:MovieClip = null;
+         var _loc4_:Point = null;
+         var _loc1_:int = 0;
+         while(_loc1_ < this.iListItemsShown)
          {
-            objectListEntry = this.GetClipByIndex(ientryCt);
-            borderObject = objectListEntry.border;
-            testPoint = localToGlobal(new Point(mouseX,mouseY));
-            if(objectListEntry.hitTestPoint(testPoint.x,testPoint.y,false))
+            _loc2_ = this.GetClipByIndex(_loc1_);
+            _loc3_ = _loc2_.border;
+            _loc4_ = localToGlobal(new Point(mouseX,mouseY));
+            if(_loc2_.hitTestPoint(_loc4_.x,_loc4_.y,false))
             {
-               this.selectedIndex = objectListEntry.itemIndex;
+               this.selectedIndex = _loc2_.itemIndex;
             }
+            _loc1_++;
          }
       }
       
@@ -462,9 +468,9 @@ package Shared.AS3
          return this.bMouseDrivenNav;
       }
       
-      public function set mouseDrivenNav(aMouseNav:Boolean) : void
+      public function set mouseDrivenNav(param1:Boolean) : void
       {
-         this.bMouseDrivenNav = aMouseNav;
+         this.bMouseDrivenNav = param1;
       }
       
       public function get filterer() : ListFilterer
@@ -487,25 +493,25 @@ package Shared.AS3
          return this.iSelectedIndex;
       }
       
-      public function set selectedIndex(aiNewIndex:int) : *
+      public function set selectedIndex(param1:int) : *
       {
-         this.doSetSelectedIndex(aiNewIndex);
+         this.doSetSelectedIndex(param1);
       }
       
       public function get selectedClipIndex() : int
       {
-         var selectedClip:BSScrollingListEntry = this.FindClipForEntry(this.iSelectedIndex);
-         return selectedClip != null ? int(selectedClip.clipIndex) : -1;
+         var _loc1_:BSScrollingListEntry = this.FindClipForEntry(this.iSelectedIndex);
+         return _loc1_ != null ? int(_loc1_.clipIndex) : -1;
       }
       
-      public function set selectedClipIndex(aiNewIndex:int) : *
+      public function set selectedClipIndex(param1:int) : *
       {
-         this.doSetSelectedIndex(this.GetEntryFromClipIndex(aiNewIndex));
+         this.doSetSelectedIndex(this.GetEntryFromClipIndex(param1));
       }
       
-      public function set filterer(newFilter:ListFilterer) : *
+      public function set filterer(param1:ListFilterer) : *
       {
-         this._filterer = newFilter;
+         this._filterer = param1;
       }
       
       public function get shownItemsHeight() : Number
@@ -518,9 +524,9 @@ package Shared.AS3
          return this.bEnableScrollWrap;
       }
       
-      public function set enableScrollWrap(aVal:Boolean) : *
+      public function set enableScrollWrap(param1:Boolean) : *
       {
-         this.bEnableScrollWrap = aVal;
+         this.bEnableScrollWrap = param1;
       }
       
       public function get silentSelectionMode() : Boolean
@@ -528,59 +534,61 @@ package Shared.AS3
          return this.bSilentSelectionMode;
       }
       
-      public function setSilentSelectionMode(value:Boolean) : void
+      public function setSilentSelectionMode(param1:Boolean) : void
       {
-         if(this.bSilentSelectionMode != value)
+         if(this.bSilentSelectionMode != param1)
          {
-            this.bSilentSelectionMode = value;
+            this.bSilentSelectionMode = param1;
             this.refreshAllEntries();
          }
       }
       
       protected function refreshAllEntries() : void
       {
-         var clip:BSScrollingListEntry = null;
-         for(var i:uint = 0; i < this.EntriesA.length; i++)
+         var _loc2_:BSScrollingListEntry = null;
+         var _loc1_:uint = 0;
+         while(_loc1_ < this.EntriesA.length)
          {
-            clip = this.FindClipForEntry(i);
-            if(clip == null)
+            _loc2_ = this.FindClipForEntry(_loc1_);
+            if(_loc2_ == null)
             {
                this.InvalidateData();
-               clip = this.FindClipForEntry(i);
+               _loc2_ = this.FindClipForEntry(_loc1_);
             }
-            if(clip != null)
+            if(_loc2_ != null)
             {
-               this.SetEntry(clip,this.EntriesA[i]);
+               this.SetEntry(_loc2_,this.EntriesA[_loc1_]);
             }
+            _loc1_++;
          }
       }
       
-      protected function doSetSelectedIndex(aiNewIndex:int) : *
+      protected function doSetSelectedIndex(param1:int) : *
       {
-         var ioldSelection:int = 0;
-         var oldClip:BSScrollingListEntry = null;
-         var currTopIndex:int = 0;
-         var currBottomIndex:int = 0;
-         var currIndex:int = 0;
-         var ioffset:int = 0;
-         var loopIndex:uint = 0;
-         var index:int = 0;
-         var i:uint = 0;
-         var selectedClip:BSScrollingListEntry = null;
-         if(!this.bDisableSelection && aiNewIndex != this.iSelectedIndex)
+         var _loc3_:int = 0;
+         var _loc4_:BSScrollingListEntry = null;
+         var _loc5_:int = 0;
+         var _loc6_:int = 0;
+         var _loc7_:int = 0;
+         var _loc8_:int = 0;
+         var _loc9_:uint = 0;
+         var _loc10_:int = 0;
+         var _loc11_:uint = 0;
+         var _loc2_:BSScrollingListEntry = null;
+         if(!this.bDisableSelection && param1 != this.iSelectedIndex)
          {
-            ioldSelection = this.iSelectedIndex;
-            this.iSelectedIndex = aiNewIndex;
+            _loc3_ = this.iSelectedIndex;
+            this.iSelectedIndex = param1;
             if(this.EntriesA.length == 0)
             {
                this.iSelectedIndex = -1;
             }
-            if(ioldSelection != -1 && ioldSelection < this.EntriesA.length)
+            if(_loc3_ != -1 && _loc3_ < this.EntriesA.length)
             {
-               oldClip = this.FindClipForEntry(ioldSelection);
-               if(oldClip != null)
+               _loc4_ = this.FindClipForEntry(_loc3_);
+               if(_loc4_ != null)
                {
-                  this.SetEntry(oldClip,this.EntriesA[ioldSelection]);
+                  this.SetEntry(_loc4_,this.EntriesA[_loc3_]);
                }
             }
             if(this.iSelectedIndex != -1)
@@ -593,65 +601,65 @@ package Shared.AS3
             }
             if(this.iSelectedIndex != -1)
             {
-               selectedClip = this.FindClipForEntry(this.iSelectedIndex);
-               if(selectedClip == null)
+               _loc2_ = this.FindClipForEntry(this.iSelectedIndex);
+               if(_loc2_ == null)
                {
                   this.InvalidateData();
-                  selectedClip = this.FindClipForEntry(this.iSelectedIndex);
+                  _loc2_ = this.FindClipForEntry(this.iSelectedIndex);
                }
-               if(this.iSelectedIndex != -1 && ioldSelection != this.iSelectedIndex)
+               if(this.iSelectedIndex != -1 && _loc3_ != this.iSelectedIndex)
                {
-                  if(selectedClip != null)
+                  if(_loc2_ != null)
                   {
-                     this.SetEntry(selectedClip,this.EntriesA[this.iSelectedIndex]);
+                     this.SetEntry(_loc2_,this.EntriesA[this.iSelectedIndex]);
                   }
                   else if(this.iListItemsShown > 0)
                   {
-                     currTopIndex = this.GetEntryFromClipIndex(0);
-                     currBottomIndex = this.GetEntryFromClipIndex(this.iListItemsShown - 1);
-                     ioffset = 0;
-                     if(this.iSelectedIndex < currTopIndex)
+                     _loc5_ = this.GetEntryFromClipIndex(0);
+                     _loc6_ = this.GetEntryFromClipIndex(this.iListItemsShown - 1);
+                     _loc8_ = 0;
+                     if(this.iSelectedIndex < _loc5_)
                      {
-                        currIndex = currTopIndex;
+                        _loc7_ = _loc5_;
                         do
                         {
-                           currIndex = this._filterer.GetPrevFilterMatch(currIndex);
-                           ioffset--;
+                           _loc7_ = this._filterer.GetPrevFilterMatch(_loc7_);
+                           _loc8_--;
                         }
-                        while(currIndex != this.iSelectedIndex && currIndex != -1 && currIndex != int.MAX_VALUE);
+                        while(_loc7_ != this.iSelectedIndex && _loc7_ != -1 && _loc7_ != int.MAX_VALUE);
                         
                      }
-                     else if(this.iSelectedIndex > currBottomIndex)
+                     else if(this.iSelectedIndex > _loc6_)
                      {
-                        currIndex = currBottomIndex;
+                        _loc7_ = _loc6_;
                         do
                         {
-                           currIndex = this._filterer.GetNextFilterMatch(currIndex);
-                           ioffset++;
+                           _loc7_ = this._filterer.GetNextFilterMatch(_loc7_);
+                           _loc8_++;
                         }
-                        while(currIndex != this.iSelectedIndex && currIndex != -1 && currIndex != int.MAX_VALUE);
+                        while(_loc7_ != this.iSelectedIndex && _loc7_ != -1 && _loc7_ != int.MAX_VALUE);
                         
                      }
-                     this.scrollPosition += ioffset;
+                     this.scrollPosition += _loc8_;
                   }
                   if(this.textOption_Inspectable == TEXT_OPTION_MULTILINE)
                   {
-                     loopIndex = 0;
-                     selectedClip = this.FindClipForEntry(this.iSelectedIndex);
-                     while(loopIndex < this.uiNumListItems && selectedClip != null && selectedClip.y + selectedClip.height > this.fListHeight)
+                     _loc9_ = 0;
+                     _loc2_ = this.FindClipForEntry(this.iSelectedIndex);
+                     while(_loc9_ < this.uiNumListItems && _loc2_ != null && _loc2_.y + _loc2_.height > this.fListHeight)
                      {
                         this.scrollPosition += 1;
-                        selectedClip = this.FindClipForEntry(this.iSelectedIndex);
-                        loopIndex++;
+                        _loc2_ = this.FindClipForEntry(this.iSelectedIndex);
+                        _loc9_++;
                      }
-                     if(loopIndex > this.uiNumListItems)
+                     if(_loc9_ > this.uiNumListItems)
                      {
                         throw new Error("Force-exited list selection loop before the selected entry could be fully scrolled on-screen.  Shouldn\'t be possible!");
                      }
                   }
                }
             }
-            if(ioldSelection != this.iSelectedIndex)
+            if(_loc3_ != this.iSelectedIndex)
             {
                dispatchEvent(new CustomEvent(SELECTION_CHANGE,{"navFromInput":this.m_NavChangeFromInput},true,true));
                this.m_NavChangeFromInput = false;
@@ -662,16 +670,18 @@ package Shared.AS3
                {
                   if(this.iSelectedIndex != -1)
                   {
-                     index = this.selectedClipIndex;
-                     for(i = 0; i < this.scrollList.data.length; i++)
+                     _loc10_ = this.selectedClipIndex;
+                     _loc11_ = 0;
+                     while(_loc11_ < this.scrollList.data.length)
                      {
-                        if(this.EntriesA[this.iSelectedIndex] == this.scrollList.data[i])
+                        if(this.EntriesA[this.iSelectedIndex] == this.scrollList.data[_loc11_])
                         {
-                           index = int(i);
+                           _loc10_ = int(_loc11_);
                            break;
                         }
+                        _loc11_++;
                      }
-                     this.scrollList.selectedIndex = index;
+                     this.scrollList.selectedIndex = _loc10_;
                   }
                   else
                   {
@@ -692,17 +702,17 @@ package Shared.AS3
          return this.iMaxScrollPosition;
       }
       
-      public function set scrollPosition(aiNewPosition:uint) : *
+      public function set scrollPosition(param1:uint) : *
       {
-         if(aiNewPosition != this.iScrollPosition && aiNewPosition >= 0 && aiNewPosition <= this.iMaxScrollPosition)
+         if(param1 != this.iScrollPosition && param1 >= 0 && param1 <= this.iMaxScrollPosition)
          {
-            this.updateScrollPosition(aiNewPosition);
+            this.updateScrollPosition(param1);
          }
       }
       
-      protected function updateScrollPosition(aiPosition:uint) : *
+      protected function updateScrollPosition(param1:uint) : *
       {
-         this.iScrollPosition = aiPosition;
+         this.iScrollPosition = param1;
          this.UpdateList();
       }
       
@@ -716,9 +726,9 @@ package Shared.AS3
          return this.EntriesA;
       }
       
-      public function set entryList(anewArray:Array) : *
+      public function set entryList(param1:Array) : *
       {
-         this.EntriesA = anewArray;
+         this.EntriesA = param1;
          if(this.EntriesA == null)
          {
             this.EntriesA = new Array();
@@ -730,9 +740,9 @@ package Shared.AS3
          return this.bDisableInput;
       }
       
-      public function set disableInput_Inspectable(abFlag:Boolean) : *
+      public function set disableInput_Inspectable(param1:Boolean) : *
       {
-         this.bDisableInput = abFlag;
+         this.bDisableInput = param1;
       }
       
       public function get textOption_Inspectable() : String
@@ -740,9 +750,9 @@ package Shared.AS3
          return this.strTextOption;
       }
       
-      public function set textOption_Inspectable(strNewOption:String) : *
+      public function set textOption_Inspectable(param1:String) : *
       {
-         this.strTextOption = strNewOption;
+         this.strTextOption = param1;
          if(this.strTextOption == TEXT_OPTION_MULTILINE && this.Mask_mc == null)
          {
             this.Mask_mc = new MovieClip();
@@ -765,9 +775,9 @@ package Shared.AS3
          return this.fVerticalSpacing;
       }
       
-      public function set verticalSpacing_Inspectable(afSpacing:Number) : *
+      public function set verticalSpacing_Inspectable(param1:Number) : *
       {
-         this.fVerticalSpacing = afSpacing;
+         this.fVerticalSpacing = param1;
       }
       
       public function get numListItems_Inspectable() : uint
@@ -775,9 +785,9 @@ package Shared.AS3
          return this.uiNumListItems;
       }
       
-      public function set numListItems_Inspectable(auiNumItems:uint) : *
+      public function set numListItems_Inspectable(param1:uint) : *
       {
-         this.uiNumListItems = auiNumItems;
+         this.uiNumListItems = param1;
       }
       
       public function get listEntryClass_Inspectable() : String
@@ -785,10 +795,10 @@ package Shared.AS3
          return this._itemRendererClassName;
       }
       
-      public function set listEntryClass_Inspectable(strClass:String) : *
+      public function set listEntryClass_Inspectable(param1:String) : *
       {
-         this.ListEntryClass = getDefinitionByName(strClass) as Class;
-         this._itemRendererClassName = strClass;
+         this.ListEntryClass = getDefinitionByName(param1) as Class;
+         this._itemRendererClassName = param1;
       }
       
       public function get restoreListIndex_Inspectable() : Boolean
@@ -796,9 +806,9 @@ package Shared.AS3
          return this.bRestoreListIndex;
       }
       
-      public function set restoreListIndex_Inspectable(abFlag:Boolean) : *
+      public function set restoreListIndex_Inspectable(param1:Boolean) : *
       {
-         this.bRestoreListIndex = abFlag;
+         this.bRestoreListIndex = param1;
       }
       
       public function get disableSelection_Inspectable() : Boolean
@@ -806,19 +816,19 @@ package Shared.AS3
          return this.bDisableSelection;
       }
       
-      public function set disableSelection_Inspectable(abFlag:Boolean) : *
+      public function set disableSelection_Inspectable(param1:Boolean) : *
       {
-         this.bDisableSelection = abFlag;
+         this.bDisableSelection = param1;
       }
       
-      public function set allowWheelScrollNoSelectionChange(abFlag:Boolean) : *
+      public function set allowWheelScrollNoSelectionChange(param1:Boolean) : *
       {
-         this.bAllowSelectionDisabledListNav = abFlag;
+         this.bAllowSelectionDisabledListNav = param1;
       }
       
-      public function set allowMouseOver(aAllow:Boolean) : void
+      public function set allowMouseOver(param1:Boolean) : void
       {
-         this.m_AllowMouseOver = aAllow;
+         this.m_AllowMouseOver = param1;
       }
       
       public function get reverseOrder() : Boolean
@@ -826,14 +836,14 @@ package Shared.AS3
          return this.bReverseOrder;
       }
       
-      public function set reverseOrder(abFlag:Boolean) : *
+      public function set reverseOrder(param1:Boolean) : *
       {
-         this.bReverseOrder = abFlag;
+         this.bReverseOrder = param1;
       }
       
-      public function set AnimatedArrows(aAnimated:Boolean) : void
+      public function set AnimatedArrows(param1:Boolean) : void
       {
-         this.m_AnimatedArrows = aAnimated;
+         this.m_AnimatedArrows = param1;
       }
       
       public function get AnimatedArrows() : Boolean
@@ -841,34 +851,36 @@ package Shared.AS3
          return this.m_AnimatedArrows;
       }
       
-      public function SetNumListItems(auiNumItems:uint) : *
+      public function SetNumListItems(param1:uint) : *
       {
-         var i:uint = 0;
-         var newClip:MovieClip = null;
-         if(auiNumItems != this._DisplayNumListItems)
+         var _loc2_:uint = 0;
+         var _loc3_:MovieClip = null;
+         if(param1 != this._DisplayNumListItems)
          {
-            this._DisplayNumListItems = auiNumItems;
-            if(this.ListEntryClass != null && auiNumItems > 0)
+            this._DisplayNumListItems = param1;
+            if(this.ListEntryClass != null && param1 > 0)
             {
                while(this.EntryHolder_mc.numChildren > 0)
                {
                   this.EntryHolder_mc.removeChildAt(0);
                }
-               for(i = 0; i < auiNumItems; i++)
+               _loc2_ = 0;
+               while(_loc2_ < param1)
                {
-                  newClip = this.GetNewListEntry(i);
-                  if(newClip != null)
+                  _loc3_ = this.GetNewListEntry(_loc2_);
+                  if(_loc3_ != null)
                   {
-                     newClip.clipIndex = i;
-                     newClip.name = this._itemRendererClassName + i.toString();
-                     newClip.addEventListener(MouseEvent.MOUSE_OVER,this.onEntryRollover);
-                     newClip.addEventListener(MouseEvent.CLICK,this.onEntryPress);
-                     this.EntryHolder_mc.addChild(newClip);
+                     _loc3_.clipIndex = _loc2_;
+                     _loc3_.name = this._itemRendererClassName + _loc2_.toString();
+                     _loc3_.addEventListener(MouseEvent.MOUSE_OVER,this.onEntryRollover);
+                     _loc3_.addEventListener(MouseEvent.CLICK,this.onEntryPress);
+                     this.EntryHolder_mc.addChild(_loc3_);
                   }
                   else
                   {
                      trace("BSScrollingList::SetNumListItems -- List Entry Class " + this._itemRendererClassName + " is invalid or does not derive from BSScrollingListEntry.");
                   }
+                  _loc2_++;
                }
                this.bInitialized = true;
                dispatchEvent(new Event(LIST_ITEMS_CREATED,true,true));
@@ -876,9 +888,9 @@ package Shared.AS3
          }
       }
       
-      public function ToggleActiveState(aActive:Boolean) : void
+      public function ToggleActiveState(param1:Boolean) : void
       {
-         this.m_Active = aActive;
+         this.m_Active = param1;
          if(Boolean(this.ScrollUp) && Boolean(this.ScrollDown))
          {
             if(this.m_AnimatedArrows)
@@ -915,73 +927,75 @@ package Shared.AS3
          }
       }
       
-      protected function GetNewListEntry(auiClipIndex:uint) : BSScrollingListEntry
+      protected function GetNewListEntry(param1:uint) : BSScrollingListEntry
       {
          return new this.ListEntryClass() as BSScrollingListEntry;
       }
       
       public function UpdateList() : *
       {
-         var curClip:BSScrollingListEntry = null;
-         var currEntry:BSScrollingListEntry = null;
-         var faccumHeight:Number = 0;
-         var iupdateIndex:Number = this._filterer.FindArrayIndexOfFilteredPosition(this.iScrollPosition);
-         var iupdateMobileIndex:Number = iupdateIndex;
-         for(var uiclip:uint = 0; uiclip < this.uiNumListItems; uiclip++)
+         var _loc6_:BSScrollingListEntry = null;
+         var _loc7_:BSScrollingListEntry = null;
+         var _loc1_:Number = 0;
+         var _loc2_:Number = this._filterer.FindArrayIndexOfFilteredPosition(this.iScrollPosition);
+         var _loc3_:Number = _loc2_;
+         var _loc4_:uint = 0;
+         while(_loc4_ < this.uiNumListItems)
          {
-            curClip = this.GetClipByIndex(uiclip);
-            if(curClip)
+            _loc6_ = this.GetClipByIndex(_loc4_);
+            if(_loc6_)
             {
-               curClip.visible = false;
-               curClip.itemIndex = int.MAX_VALUE;
+               _loc6_.visible = false;
+               _loc6_.itemIndex = int.MAX_VALUE;
             }
+            _loc4_++;
          }
-         var fileteredData:Vector.<Object> = new Vector.<Object>();
+         var _loc5_:Vector.<Object> = new Vector.<Object>();
          this.iListItemsShown = 0;
          if(this.needMobileScrollList)
          {
-            while(iupdateMobileIndex != int.MAX_VALUE && iupdateMobileIndex != -1 && iupdateMobileIndex < this.EntriesA.length && faccumHeight <= this.fListHeight)
+            while(_loc3_ != int.MAX_VALUE && _loc3_ != -1 && _loc3_ < this.EntriesA.length && _loc1_ <= this.fListHeight)
             {
-               fileteredData.push(this.EntriesA[iupdateMobileIndex]);
-               iupdateMobileIndex = this._filterer.GetNextFilterMatch(iupdateMobileIndex);
+               _loc5_.push(this.EntriesA[_loc3_]);
+               _loc3_ = this._filterer.GetNextFilterMatch(_loc3_);
             }
          }
-         while(iupdateIndex != int.MAX_VALUE && iupdateIndex != -1 && iupdateIndex < this.EntriesA.length && this.iListItemsShown < this.uiNumListItems && faccumHeight <= this.fListHeight)
+         while(_loc2_ != int.MAX_VALUE && _loc2_ != -1 && _loc2_ < this.EntriesA.length && this.iListItemsShown < this.uiNumListItems && _loc1_ <= this.fListHeight)
          {
-            currEntry = this.GetClipByIndex(this.iListItemsShown);
-            if(currEntry)
+            _loc7_ = this.GetClipByIndex(this.iListItemsShown);
+            if(_loc7_)
             {
-               this.SetEntry(currEntry,this.EntriesA[iupdateIndex]);
-               currEntry.itemIndex = iupdateIndex;
-               currEntry.visible = !this.needMobileScrollList;
-               if(currEntry.Sizer_mc)
+               this.SetEntry(_loc7_,this.EntriesA[_loc2_]);
+               _loc7_.itemIndex = _loc2_;
+               _loc7_.visible = !this.needMobileScrollList;
+               if(_loc7_.Sizer_mc)
                {
-                  faccumHeight += currEntry.Sizer_mc.height;
+                  _loc1_ += _loc7_.Sizer_mc.height;
                }
                else
                {
-                  faccumHeight += currEntry.height;
+                  _loc1_ += _loc7_.height;
                }
-               if(faccumHeight <= this.fListHeight && this.iListItemsShown < this.uiNumListItems)
+               if(_loc1_ <= this.fListHeight && this.iListItemsShown < this.uiNumListItems)
                {
-                  faccumHeight += this.fVerticalSpacing;
+                  _loc1_ += this.fVerticalSpacing;
                   ++this.iListItemsShown;
                }
                else if(this.textOption_Inspectable != TEXT_OPTION_MULTILINE)
                {
-                  currEntry.itemIndex = int.MAX_VALUE;
-                  currEntry.visible = false;
+                  _loc7_.itemIndex = int.MAX_VALUE;
+                  _loc7_.visible = false;
                }
                else
                {
                   ++this.iListItemsShown;
                }
             }
-            iupdateIndex = this._filterer.GetNextFilterMatch(iupdateIndex);
+            _loc2_ = this._filterer.GetNextFilterMatch(_loc2_);
          }
          if(this.needMobileScrollList)
          {
-            this.setMobileScrollingListData(fileteredData);
+            this.setMobileScrollingListData(_loc5_);
          }
          this.PositionEntries();
          if(Boolean(this.ScrollUp) && Boolean(this.ScrollDown))
@@ -1001,70 +1015,72 @@ package Shared.AS3
       
       protected function PositionEntries() : *
       {
-         var clip:BSScrollingListEntry = null;
-         var ientryCt:int = 0;
-         var faccumHeight:Number = 0;
-         var forigY:Number = this.border.y;
-         var direction:Number = 1;
+         var _loc3_:BSScrollingListEntry = null;
+         var _loc5_:int = 0;
+         var _loc1_:Number = 0;
+         var _loc2_:Number = this.border.y;
+         var _loc4_:Number = 1;
          if(this.reverseOrder)
          {
-            direction = -1;
+            _loc4_ = -1;
          }
          if(this.iListItemsShown > 0)
          {
             if(this.reverseOrder)
             {
-               forigY = this.fBorderHeight;
-               clip = this.GetClipByIndex(ientryCt);
-               if(clip.Sizer_mc)
+               _loc2_ = this.fBorderHeight;
+               _loc3_ = this.GetClipByIndex(_loc5_);
+               if(_loc3_.Sizer_mc)
                {
-                  forigY -= clip.Sizer_mc.height;
+                  _loc2_ -= _loc3_.Sizer_mc.height;
                }
                else
                {
-                  forigY -= clip.height;
+                  _loc2_ -= _loc3_.height;
                }
             }
-            for(ientryCt = 0; ientryCt < this.iListItemsShown; ientryCt++)
+            _loc5_ = 0;
+            while(_loc5_ < this.iListItemsShown)
             {
-               clip = this.GetClipByIndex(ientryCt);
-               clip.y = forigY + faccumHeight * direction;
-               if(clip.Sizer_mc)
+               _loc3_ = this.GetClipByIndex(_loc5_);
+               _loc3_.y = _loc2_ + _loc1_ * _loc4_;
+               if(_loc3_.Sizer_mc)
                {
-                  faccumHeight += clip.Sizer_mc.height + this.fVerticalSpacing;
+                  _loc1_ += _loc3_.Sizer_mc.height + this.fVerticalSpacing;
                }
                else
                {
-                  faccumHeight += clip.height + this.fVerticalSpacing;
+                  _loc1_ += _loc3_.height + this.fVerticalSpacing;
                }
+               _loc5_++;
             }
          }
-         this.fShownItemsHeight = faccumHeight;
+         this.fShownItemsHeight = _loc1_;
       }
       
       public function InvalidateData() : *
       {
-         var iprevFilteredItem:int = 0;
-         var prevSelectedClipIndex:int = this.bUpdated ? this.selectedClipIndex : -1;
-         var btriggerSelectionChangeEvent:Boolean = false;
+         var _loc7_:int = 0;
+         var _loc1_:int = this.bUpdated ? this.selectedClipIndex : -1;
+         var _loc2_:Boolean = false;
          this._filterer.filterArray = this.EntriesA;
-         var borderBounds:Object = this.border.getBounds(this);
-         var borderPointStart:Point = new Point(borderBounds.x,borderBounds.y);
-         var borderPointEnd:Point = new Point(borderBounds.x + borderBounds.width,borderBounds.y + borderBounds.height);
-         this.localToGlobal(borderPointStart);
-         this.localToGlobal(borderPointEnd);
-         this.fListHeight = borderPointEnd.y - borderPointStart.y;
+         var _loc3_:Object = this.border.getBounds(this);
+         var _loc4_:Point = new Point(_loc3_.x,_loc3_.y);
+         var _loc5_:Point = new Point(_loc3_.x + _loc3_.width,_loc3_.y + _loc3_.height);
+         this.localToGlobal(_loc4_);
+         this.localToGlobal(_loc5_);
+         this.fListHeight = _loc5_.y - _loc4_.y;
          this.CalculateMaxScrollPosition();
          if(this.iSelectedIndex >= this.EntriesA.length)
          {
             this.iSelectedIndex = this.EntriesA.length - 1;
-            btriggerSelectionChangeEvent = true;
+            _loc2_ = true;
          }
-         var bFilteredItem:* = false;
+         var _loc6_:* = false;
          if(!this._filterer.IsValidIndex(this.iSelectedIndex))
          {
-            iprevFilteredItem = this._filterer.GetPrevFilterMatch(this.iSelectedIndex);
-            if(iprevFilteredItem == int.MAX_VALUE)
+            _loc7_ = this._filterer.GetPrevFilterMatch(this.iSelectedIndex);
+            if(_loc7_ == int.MAX_VALUE)
             {
                if(this._filterer.GetNextFilterMatch(this.iSelectedIndex) == int.MAX_VALUE)
                {
@@ -1073,9 +1089,9 @@ package Shared.AS3
             }
             else
             {
-               this.iSelectedIndex = iprevFilteredItem;
-               btriggerSelectionChangeEvent = true;
-               bFilteredItem = true;
+               this.iSelectedIndex = _loc7_;
+               _loc2_ = true;
+               _loc6_ = true;
             }
          }
          if(this.iScrollPosition > this.iMaxScrollPosition)
@@ -1083,11 +1099,11 @@ package Shared.AS3
             this.iScrollPosition = this.iMaxScrollPosition;
          }
          this.UpdateList();
-         if(prevSelectedClipIndex != -1 && this.restoreListIndex_Inspectable && !this.needMobileScrollList && !bFilteredItem)
+         if(_loc1_ != -1 && this.restoreListIndex_Inspectable && !this.needMobileScrollList && !_loc6_)
          {
-            this.selectedClipIndex = prevSelectedClipIndex;
+            this.selectedClipIndex = _loc1_;
          }
-         else if(btriggerSelectionChangeEvent)
+         else if(_loc2_)
          {
             dispatchEvent(new CustomEvent(SELECTION_CHANGE,{"navFromInput":false},true,true));
          }
@@ -1095,22 +1111,22 @@ package Shared.AS3
       
       public function UpdateSelectedEntry() : *
       {
-         var selectedClip:BSScrollingListEntry = null;
+         var _loc1_:BSScrollingListEntry = null;
          if(this.iSelectedIndex != -1)
          {
-            selectedClip = this.FindClipForEntry(this.iSelectedIndex);
-            if(selectedClip != null)
+            _loc1_ = this.FindClipForEntry(this.iSelectedIndex);
+            if(_loc1_ != null)
             {
-               this.SetEntry(selectedClip,this.EntriesA[this.iSelectedIndex]);
+               this.SetEntry(_loc1_,this.EntriesA[this.iSelectedIndex]);
             }
          }
       }
       
-      public function UpdateEntry(aEntryIndex:int) : *
+      public function UpdateEntry(param1:int) : *
       {
-         var entry:Object = this.EntriesA[aEntryIndex];
-         var clip:BSScrollingListEntry = this.FindClipForEntry(aEntryIndex);
-         this.SetEntry(clip,entry);
+         var _loc2_:Object = this.EntriesA[param1];
+         var _loc3_:BSScrollingListEntry = this.FindClipForEntry(param1);
+         this.SetEntry(_loc3_,_loc2_);
       }
       
       public function onFilterChange() : *
@@ -1121,100 +1137,100 @@ package Shared.AS3
       
       protected function CalculateMaxScrollPosition() : *
       {
-         var faccumHeight:Number = NaN;
-         var iLastPageTopIndex:int = 0;
-         var inumItemsShown:int = 0;
-         var prevTopIndex:int = 0;
-         var ioffset:int = 0;
-         var iprevInFilterIndex:int = 0;
-         var imaxIndex:int = this._filterer.EntryMatchesFilter(this.EntriesA[this.EntriesA.length - 1]) ? int(this.EntriesA.length - 1) : this._filterer.GetPrevFilterMatch(this.EntriesA.length - 1);
-         if(imaxIndex == int.MAX_VALUE)
+         var _loc2_:Number = NaN;
+         var _loc3_:int = 0;
+         var _loc4_:int = 0;
+         var _loc5_:int = 0;
+         var _loc6_:int = 0;
+         var _loc7_:int = 0;
+         var _loc1_:int = this._filterer.EntryMatchesFilter(this.EntriesA[this.EntriesA.length - 1]) ? int(this.EntriesA.length - 1) : this._filterer.GetPrevFilterMatch(this.EntriesA.length - 1);
+         if(_loc1_ == int.MAX_VALUE)
          {
             this.iMaxScrollPosition = 0;
          }
          else
          {
-            faccumHeight = this.GetEntryHeight(imaxIndex);
-            iLastPageTopIndex = imaxIndex;
-            inumItemsShown = 1;
-            while(iLastPageTopIndex != int.MAX_VALUE && faccumHeight < this.fListHeight && inumItemsShown < this.uiNumListItems)
+            _loc2_ = this.GetEntryHeight(_loc1_);
+            _loc3_ = _loc1_;
+            _loc4_ = 1;
+            while(_loc3_ != int.MAX_VALUE && _loc2_ < this.fListHeight && _loc4_ < this.uiNumListItems)
             {
-               prevTopIndex = iLastPageTopIndex;
-               iLastPageTopIndex = this._filterer.GetPrevFilterMatch(iLastPageTopIndex);
-               if(iLastPageTopIndex != int.MAX_VALUE)
+               _loc5_ = _loc3_;
+               _loc3_ = this._filterer.GetPrevFilterMatch(_loc3_);
+               if(_loc3_ != int.MAX_VALUE)
                {
-                  faccumHeight += this.GetEntryHeight(iLastPageTopIndex) + this.fVerticalSpacing;
-                  if(faccumHeight < this.fListHeight)
+                  _loc2_ += this.GetEntryHeight(_loc3_) + this.fVerticalSpacing;
+                  if(_loc2_ < this.fListHeight)
                   {
-                     inumItemsShown++;
+                     _loc4_++;
                   }
                   else
                   {
-                     iLastPageTopIndex = prevTopIndex;
+                     _loc3_ = _loc5_;
                   }
                }
             }
-            if(iLastPageTopIndex == int.MAX_VALUE)
+            if(_loc3_ == int.MAX_VALUE)
             {
                this.iMaxScrollPosition = 0;
             }
             else
             {
-               ioffset = 0;
-               iprevInFilterIndex = this._filterer.GetPrevFilterMatch(iLastPageTopIndex);
-               while(iprevInFilterIndex != int.MAX_VALUE)
+               _loc6_ = 0;
+               _loc7_ = this._filterer.GetPrevFilterMatch(_loc3_);
+               while(_loc7_ != int.MAX_VALUE)
                {
-                  ioffset++;
-                  iprevInFilterIndex = this._filterer.GetPrevFilterMatch(iprevInFilterIndex);
+                  _loc6_++;
+                  _loc7_ = this._filterer.GetPrevFilterMatch(_loc7_);
                }
-               this.iMaxScrollPosition = ioffset;
+               this.iMaxScrollPosition = _loc6_;
             }
          }
       }
       
-      protected function GetEntryHeight(aiEntryIndex:Number) : Number
+      protected function GetEntryHeight(param1:Number) : Number
       {
-         var tempClip:BSScrollingListEntry = this.GetClipByIndex(0);
-         var returnHeight:Number = 0;
-         if(tempClip != null)
+         var _loc2_:BSScrollingListEntry = this.GetClipByIndex(0);
+         var _loc3_:Number = 0;
+         if(_loc2_ != null)
          {
-            if(tempClip.hasDynamicHeight || this.textOption_Inspectable == TEXT_OPTION_MULTILINE)
+            if(_loc2_.hasDynamicHeight || this.textOption_Inspectable == TEXT_OPTION_MULTILINE)
             {
-               this.SetEntry(tempClip,this.EntriesA[aiEntryIndex]);
-               if(tempClip.Sizer_mc)
+               this.SetEntry(_loc2_,this.EntriesA[param1]);
+               if(_loc2_.Sizer_mc)
                {
-                  returnHeight = tempClip.Sizer_mc.height;
+                  _loc3_ = _loc2_.Sizer_mc.height;
                }
                else
                {
-                  returnHeight = tempClip.height;
+                  _loc3_ = _loc2_.height;
                }
             }
             else
             {
-               returnHeight = tempClip.Sizer_mc ? tempClip.Sizer_mc.height : tempClip.defaultHeight;
+               _loc3_ = _loc2_.Sizer_mc ? _loc2_.Sizer_mc.height : _loc2_.defaultHeight;
             }
          }
-         return returnHeight;
+         return _loc3_;
       }
       
       public function moveSelectionUp() : *
       {
-         var iprevFilterMatch:Number = NaN;
-         var prevScrollPos:* = undefined;
+         var _loc1_:Number = NaN;
+         var _loc2_:* = undefined;
          if(!this.bDisableSelection)
          {
-            iprevFilterMatch = int.MAX_VALUE;
+            _loc1_ = int.MAX_VALUE;
             if(this.selectedIndex > 0)
             {
-               iprevFilterMatch = this._filterer.GetPrevFilterMatch(this.selectedIndex);
-               if(this.bEnableScrollWrap && iprevFilterMatch == int.MAX_VALUE)
+               _loc1_ = this._filterer.GetPrevFilterMatch(this.selectedIndex);
+               if(this.bEnableScrollWrap && _loc1_ == int.MAX_VALUE)
                {
-                  iprevFilterMatch = this._filterer.GetPrevFilterMatch(this.EntriesA.length);
+                  _loc1_ = this._filterer.GetPrevFilterMatch(this.EntriesA.length);
                }
-               if(iprevFilterMatch != int.MAX_VALUE)
+               if(_loc1_ != int.MAX_VALUE)
                {
-                  this.selectedIndex = iprevFilterMatch;
+                  this.selectedIndex = _loc1_;
                   this.bMouseDrivenNav = false;
                   this.m_LastNavDirection = Keyboard.UP;
                   dispatchEvent(new Event(PLAY_FOCUS_SOUND,true,true));
@@ -1222,10 +1238,10 @@ package Shared.AS3
             }
             else if(this.bEnableScrollWrap)
             {
-               iprevFilterMatch = this._filterer.GetPrevFilterMatch(this.EntriesA.length);
-               if(iprevFilterMatch != int.MAX_VALUE)
+               _loc1_ = this._filterer.GetPrevFilterMatch(this.EntriesA.length);
+               if(_loc1_ != int.MAX_VALUE)
                {
-                  this.selectedIndex = iprevFilterMatch;
+                  this.selectedIndex = _loc1_;
                   this.bMouseDrivenNav = false;
                   this.m_LastNavDirection = Keyboard.UP;
                   dispatchEvent(new Event(PLAY_FOCUS_SOUND,true,true));
@@ -1238,9 +1254,9 @@ package Shared.AS3
          }
          else if(this.bAllowSelectionDisabledListNav)
          {
-            prevScrollPos = this.scrollPosition;
+            _loc2_ = this.scrollPosition;
             --this.scrollPosition;
-            if(prevScrollPos != this.scrollPosition)
+            if(_loc2_ != this.scrollPosition)
             {
                dispatchEvent(new Event(PLAY_FOCUS_SOUND,true,true));
             }
@@ -1249,21 +1265,21 @@ package Shared.AS3
       
       public function moveSelectionDown() : *
       {
-         var inextFilterMatch:Number = NaN;
-         var prevScrollPos:* = undefined;
+         var _loc1_:Number = NaN;
+         var _loc2_:* = undefined;
          if(!this.bDisableSelection)
          {
-            inextFilterMatch = int.MAX_VALUE;
+            _loc1_ = int.MAX_VALUE;
             if(this.selectedIndex < this.EntriesA.length - 1)
             {
-               inextFilterMatch = this._filterer.GetNextFilterMatch(this.selectedIndex);
-               if(this.bEnableScrollWrap && inextFilterMatch == int.MAX_VALUE)
+               _loc1_ = this._filterer.GetNextFilterMatch(this.selectedIndex);
+               if(this.bEnableScrollWrap && _loc1_ == int.MAX_VALUE)
                {
-                  inextFilterMatch = this._filterer.GetNextFilterMatch(-1);
+                  _loc1_ = this._filterer.GetNextFilterMatch(-1);
                }
-               if(inextFilterMatch != int.MAX_VALUE)
+               if(_loc1_ != int.MAX_VALUE)
                {
-                  this.selectedIndex = inextFilterMatch;
+                  this.selectedIndex = _loc1_;
                   this.bMouseDrivenNav = false;
                   this.m_LastNavDirection = Keyboard.DOWN;
                   dispatchEvent(new Event(PLAY_FOCUS_SOUND,true,true));
@@ -1271,10 +1287,10 @@ package Shared.AS3
             }
             else if(this.bEnableScrollWrap)
             {
-               inextFilterMatch = this._filterer.GetNextFilterMatch(-1);
-               if(inextFilterMatch != int.MAX_VALUE)
+               _loc1_ = this._filterer.GetNextFilterMatch(-1);
+               if(_loc1_ != int.MAX_VALUE)
                {
-                  this.selectedIndex = inextFilterMatch;
+                  this.selectedIndex = _loc1_;
                   this.bMouseDrivenNav = false;
                   this.m_LastNavDirection = Keyboard.DOWN;
                   dispatchEvent(new Event(PLAY_FOCUS_SOUND,true,true));
@@ -1287,9 +1303,9 @@ package Shared.AS3
          }
          else if(this.bAllowSelectionDisabledListNav)
          {
-            prevScrollPos = this.scrollPosition;
+            _loc2_ = this.scrollPosition;
             this.scrollPosition += 1;
-            if(prevScrollPos != this.scrollPosition)
+            if(_loc2_ != this.scrollPosition)
             {
                dispatchEvent(new Event(PLAY_FOCUS_SOUND,true,true));
             }
@@ -1308,8 +1324,10 @@ package Shared.AS3
          }
       }
       
-      protected function SetEntry(aEntryClip:BSScrollingListEntry, aEntryObject:Object) : *
+      protected function SetEntry(param1:BSScrollingListEntry, param2:Object) : *
       {
+         var aEntryClip:BSScrollingListEntry = param1;
+         var aEntryObject:Object = param2;
          if(aEntryClip != null)
          {
             aEntryClip.selected = this.bSilentSelectionMode ? false : aEntryObject == this.selectedEntry;
@@ -1324,40 +1342,40 @@ package Shared.AS3
          }
       }
       
-      protected function onSetPlatform(event:Event) : *
+      protected function onSetPlatform(param1:Event) : *
       {
-         var e:PlatformChangeEvent = event as PlatformChangeEvent;
-         this.SetPlatform(e.uiPlatform,e.bPS3Switch,e.uiController,e.uiKeyboard);
+         var _loc2_:PlatformChangeEvent = param1 as PlatformChangeEvent;
+         this.SetPlatform(_loc2_.uiPlatform,_loc2_.bPS3Switch,_loc2_.uiController,_loc2_.uiKeyboard);
       }
       
-      public function SetPlatform(auiPlatform:uint, abPS3Switch:Boolean, auiController:uint, auiKeyboard:uint) : *
+      public function SetPlatform(param1:uint, param2:Boolean, param3:uint, param4:uint) : *
       {
-         this.uiPlatform = auiPlatform;
+         this.uiPlatform = param1;
          this.uiController = this.uiController;
          this.bMouseDrivenNav = this.uiController == 0 ? true : false;
       }
       
       protected function createMobileScrollingList() : void
       {
-         var maskDimension:Number = NaN;
-         var spaceBetweenButtons:Number = NaN;
-         var scrollDirection:Number = NaN;
-         var linkageId:String = null;
-         var clickable:Boolean = false;
-         var reversed:Boolean = false;
+         var _loc1_:Number = NaN;
+         var _loc2_:Number = NaN;
+         var _loc3_:Number = NaN;
+         var _loc4_:String = null;
+         var _loc5_:Boolean = false;
+         var _loc6_:Boolean = false;
          if(this._itemRendererClassName != null)
          {
-            maskDimension = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).maskDimension;
-            spaceBetweenButtons = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).spaceBetweenButtons;
-            scrollDirection = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).scrollDirection;
-            linkageId = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).linkageId;
-            clickable = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).clickable;
-            reversed = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).reversed;
-            this.scrollList = new MobileScrollList(maskDimension,spaceBetweenButtons,scrollDirection);
-            this.scrollList.itemRendererLinkageId = linkageId;
+            _loc1_ = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).maskDimension;
+            _loc2_ = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).spaceBetweenButtons;
+            _loc3_ = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).scrollDirection;
+            _loc4_ = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).linkageId;
+            _loc5_ = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).clickable;
+            _loc6_ = BSScrollingListInterface.GetMobileScrollListProperties(this._itemRendererClassName).reversed;
+            this.scrollList = new MobileScrollList(_loc1_,_loc2_,_loc3_);
+            this.scrollList.itemRendererLinkageId = _loc4_;
             this.scrollList.noScrollShortList = true;
-            this.scrollList.clickable = clickable;
-            this.scrollList.endListAlign = reversed;
+            this.scrollList.clickable = _loc5_;
+            this.scrollList.endListAlign = _loc6_;
             this.scrollList.textOption = this.strTextOption;
             this.scrollList.setScrollIndicators(this.ScrollUp,this.ScrollDown);
             this.scrollList.x = 0;
@@ -1377,27 +1395,29 @@ package Shared.AS3
          }
       }
       
-      protected function onMobileScrollListItemSelected(e:EventWithParams) : void
+      protected function onMobileScrollListItemSelected(param1:EventWithParams) : void
       {
-         var renderer:MobileListItemRenderer = e.params.renderer as MobileListItemRenderer;
-         if(renderer.data == null)
+         var _loc2_:MobileListItemRenderer = param1.params.renderer as MobileListItemRenderer;
+         if(_loc2_.data == null)
          {
             return;
          }
-         var rendererId:int = int(renderer.data.id);
-         var ioldSelection:* = this.iSelectedIndex;
-         this.iSelectedIndex = this.GetEntryFromClipIndex(rendererId);
-         for(var i:uint = 0; i < this.EntriesA.length; i++)
+         var _loc3_:int = int(_loc2_.data.id);
+         var _loc4_:* = this.iSelectedIndex;
+         this.iSelectedIndex = this.GetEntryFromClipIndex(_loc3_);
+         var _loc5_:uint = 0;
+         while(_loc5_ < this.EntriesA.length)
          {
-            if(this.EntriesA[i] == renderer.data)
+            if(this.EntriesA[_loc5_] == _loc2_.data)
             {
-               this.iSelectedIndex = i;
+               this.iSelectedIndex = _loc5_;
                break;
             }
+            _loc5_++;
          }
          if(!this.EntriesA[this.iSelectedIndex].isDivider)
          {
-            if(ioldSelection != this.iSelectedIndex)
+            if(_loc4_ != this.iSelectedIndex)
             {
                dispatchEvent(new CustomEvent(SELECTION_CHANGE,{"navFromInput":true},true,true));
                if(this.scrollList.itemRendererLinkageId == BSScrollingListInterface.PIPBOY_MESSAGE_RENDERER_LINKAGE_ID)
@@ -1413,13 +1433,13 @@ package Shared.AS3
          }
       }
       
-      protected function setMobileScrollingListData(data:Vector.<Object>) : void
+      protected function setMobileScrollingListData(param1:Vector.<Object>) : void
       {
-         if(data != null)
+         if(param1 != null)
          {
-            if(data.length > 0)
+            if(param1.length > 0)
             {
-               this.scrollList.setData(data);
+               this.scrollList.setData(param1);
             }
             else
             {

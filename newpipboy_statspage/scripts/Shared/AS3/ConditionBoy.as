@@ -7,7 +7,7 @@ package Shared.AS3
    import flash.net.URLRequest;
    import flash.utils.setTimeout;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol250")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol256")]
    public dynamic class ConditionBoy extends BSUIComponent
    {
       
@@ -77,41 +77,41 @@ package Shared.AS3
          this.LoadHead();
       }
       
-      public function set isMenuInstance(aIsMenuInstance:Boolean) : *
+      public function set isMenuInstance(param1:Boolean) : *
       {
-         this.IsMenuInstance = aIsMenuInstance;
+         this.IsMenuInstance = param1;
       }
       
       public function PreloadConditions() : *
       {
-         var id:* = undefined;
-         var cachedBodyLoader:Loader = null;
-         var bodyLoadRequest:URLRequest = null;
+         var _loc1_:* = undefined;
+         var _loc2_:Loader = null;
+         var _loc3_:URLRequest = null;
          if(!this.PreloadedBodyClips)
          {
             this.PreloadedBodyClips = new Vector.<Loader>(NUM_BODY_CLIPS,true);
-            for(id in this.PreloadedBodyClips)
+            for(_loc1_ in this.PreloadedBodyClips)
             {
-               cachedBodyLoader = new Loader();
-               this.PreloadedBodyClips[id] = cachedBodyLoader;
-               bodyLoadRequest = new URLRequest(this.GetPathForCondition(id));
-               cachedBodyLoader.load(bodyLoadRequest);
+               _loc2_ = new Loader();
+               this.PreloadedBodyClips[_loc1_] = _loc2_;
+               _loc3_ = new URLRequest(this.GetPathForCondition(_loc1_));
+               _loc2_.load(_loc3_);
             }
          }
       }
       
-      private function GetPathForCondition(aBodyId:int) : *
+      private function GetPathForCondition(param1:int) : *
       {
-         return CLIP_BODY_TEMPLATE_PATH + this.ColorFileText + aBodyId + ".swf";
+         return CLIP_BODY_TEMPLATE_PATH + this.ColorFileText + param1 + ".swf";
       }
       
-      public function SetData(data:Object) : *
+      public function SetData(param1:Object) : *
       {
-         this.m_IsGhoul = data.isGhoul;
-         this.UpdatePrimaryCondition(data);
+         this.m_IsGhoul = param1.isGhoul;
+         this.UpdatePrimaryCondition(param1);
          if(!this.IsMenuInstance)
          {
-            this.UpdateSecondaryConditions(data);
+            this.UpdateSecondaryConditions(param1);
          }
          if(this.IsReadyForNextCondition)
          {
@@ -119,103 +119,103 @@ package Shared.AS3
          }
       }
       
-      private function UpdatePrimaryCondition(data:Object) : *
+      private function UpdatePrimaryCondition(param1:Object) : *
       {
-         var isHeadDamaged:Boolean = Boolean(data.isHeadDamaged);
-         var headFrame:String = "Normal";
+         var _loc2_:Boolean = Boolean(param1.isHeadDamaged);
+         var _loc3_:String = "Normal";
          if(this.m_IsGhoul)
          {
-            headFrame = isHeadDamaged ? "GhoulDamaged" : "Ghoul";
+            _loc3_ = _loc2_ ? "GhoulDamaged" : "Ghoul";
          }
-         else if(data.isIrradiated)
+         else if(param1.isIrradiated)
          {
-            headFrame = isHeadDamaged ? "IrradiatedDamaged" : "Irradiated";
+            _loc3_ = _loc2_ ? "IrradiatedDamaged" : "Irradiated";
          }
-         else if(data.isDrugged)
+         else if(param1.isDrugged)
          {
-            headFrame = isHeadDamaged ? "DruggedDamaged" : "Drugged";
+            _loc3_ = _loc2_ ? "DruggedDamaged" : "Drugged";
          }
-         else if(data.isAddicted || isHeadDamaged || data.bodyFlags != 0)
+         else if(param1.isAddicted || _loc2_ || param1.bodyFlags != 0)
          {
-            headFrame = isHeadDamaged ? "NegativeDamaged" : "Negative";
+            _loc3_ = _loc2_ ? "NegativeDamaged" : "Negative";
          }
-         this.PrimaryCondition.isPersistent = isHeadDamaged || data.bodyFlags != 0;
-         if(this.PrimaryCondition.headFrame != headFrame || this.PrimaryCondition.bodyId != data.bodyFlags)
+         this.PrimaryCondition.isPersistent = _loc2_ || param1.bodyFlags != 0;
+         if(this.PrimaryCondition.headFrame != _loc3_ || this.PrimaryCondition.bodyId != param1.bodyFlags)
          {
-            this.PrimaryCondition.headFrame = headFrame;
-            this.PrimaryCondition.bodyId = data.bodyFlags;
+            this.PrimaryCondition.headFrame = _loc3_;
+            this.PrimaryCondition.bodyId = param1.bodyFlags;
             this.PrimaryConditionChanged = true;
          }
       }
       
-      private function UpdateSecondaryConditions(data:Object) : *
+      private function UpdateSecondaryConditions(param1:Object) : *
       {
-         var isHeadDamaged:Boolean = Boolean(data.isHeadDamaged);
-         if(!this.IsMutated && Boolean(data.isMutated))
+         var _loc2_:Boolean = Boolean(param1.isHeadDamaged);
+         if(!this.IsMutated && Boolean(param1.isMutated))
          {
             this.SecondaryConditions.push({
-               "headFrame":(this.m_IsGhoul ? "Ghoul" : ("" + isHeadDamaged ? "MutatedDamaged" : "Mutated")),
+               "headFrame":(this.m_IsGhoul ? "Ghoul" : ("" + _loc2_ ? "MutatedDamaged" : "Mutated")),
                "bodyId":CLIP_BODY_MUTATION_ID
             });
          }
-         this.IsMutated = data.isMutated;
-         if(!this.IsDiseased && Boolean(data.isDiseased))
+         this.IsMutated = param1.isMutated;
+         if(!this.IsDiseased && Boolean(param1.isDiseased))
          {
             this.SecondaryConditions.push({
-               "headFrame":(isHeadDamaged ? "DiseasedDamaged" : "Diseased"),
+               "headFrame":(_loc2_ ? "DiseasedDamaged" : "Diseased"),
                "bodyId":CLIP_BODY_DISEASE_ID
             });
          }
-         this.IsDiseased = data.isDiseased;
-         if(Boolean(data.isThirstStateNegative) && !this.IsThirstStateNegative)
+         this.IsDiseased = param1.isDiseased;
+         if(Boolean(param1.isThirstStateNegative) && !this.IsThirstStateNegative)
          {
             this.SecondaryConditions.push({
                "headFrame":HEAD_THIRST_FRAME,
                "bodyId":CLIP_BODY_THIRST_ID
             });
          }
-         this.IsThirstStateNegative = data.isThirstStateNegative;
-         if(Boolean(data.isHungerStateNegative) && !this.IsHungerStateNegative)
+         this.IsThirstStateNegative = param1.isThirstStateNegative;
+         if(Boolean(param1.isHungerStateNegative) && !this.IsHungerStateNegative)
          {
             this.SecondaryConditions.push({
                "headFrame":HEAD_HUNGER_FRAME,
                "bodyId":CLIP_BODY_HUNGER_ID
             });
          }
-         this.IsHungerStateNegative = data.isHungerStateNegative;
-         if(Boolean(data.isFeralStateNegative) && !this.IsFeralStateNegative)
+         this.IsHungerStateNegative = param1.isHungerStateNegative;
+         if(Boolean(param1.isFeralStateNegative) && !this.IsFeralStateNegative)
          {
             this.SecondaryConditions.push({
                "headFrame":HEAD_FERAL_FRAME,
                "bodyId":CLIP_BODY_FERAL_ID
             });
          }
-         this.IsFeralStateNegative = data.isFeralStateNegative;
+         this.IsFeralStateNegative = param1.isFeralStateNegative;
       }
       
       private function ShowNextCondition() : *
       {
-         var showingPersistentCondition:Boolean = false;
-         var bodyLoadRequest:URLRequest = null;
-         var conditionData:Object = null;
+         var _loc2_:Boolean = false;
+         var _loc3_:URLRequest = null;
+         var _loc1_:Object = null;
          if(this.SecondaryConditions.length > 0)
          {
-            conditionData = this.SecondaryConditions.pop();
+            _loc1_ = this.SecondaryConditions.pop();
          }
          else if(this.PrimaryConditionChanged || Boolean(this.PrimaryCondition.isPersistent))
          {
-            conditionData = this.PrimaryCondition;
+            _loc1_ = this.PrimaryCondition;
             this.PrimaryConditionChanged = false;
          }
-         if(conditionData)
+         if(_loc1_)
          {
-            showingPersistentCondition = this.IsShowingCondition(conditionData) && Boolean(conditionData.isPersistent);
-            if(!showingPersistentCondition)
+            _loc2_ = this.IsShowingCondition(_loc1_) && Boolean(_loc1_.isPersistent);
+            if(!_loc2_)
             {
                this.UnloadBody();
                this.LoadHead();
-               this.CurrentlyShownCondition.headFrame = conditionData.headFrame;
-               this.CurrentlyShownCondition.bodyId = conditionData.bodyId;
+               this.CurrentlyShownCondition.headFrame = _loc1_.headFrame;
+               this.CurrentlyShownCondition.bodyId = _loc1_.bodyId;
                if(this.PreloadedBodyClips != null)
                {
                   this.onConditionBodyLoadComplete(null);
@@ -225,8 +225,8 @@ package Shared.AS3
                   this.BodyLoader = new Loader();
                   this.BodyLoader.contentLoaderInfo.addEventListener(Event.COMPLETE,this.onConditionBodyLoadComplete);
                   this.BodyLoader.contentLoaderInfo.addEventListener(IOErrorEvent.IO_ERROR,this.onConditionBodyLoadFailed);
-                  bodyLoadRequest = new URLRequest(this.GetPathForCondition(conditionData.bodyId));
-                  this.BodyLoader.load(bodyLoadRequest);
+                  _loc3_ = new URLRequest(this.GetPathForCondition(_loc1_.bodyId));
+                  this.BodyLoader.load(_loc3_);
                }
             }
          }
@@ -237,9 +237,9 @@ package Shared.AS3
          }
       }
       
-      private function IsShowingCondition(conditionData:Object) : *
+      private function IsShowingCondition(param1:Object) : *
       {
-         return conditionData && this.CurrentlyShownCondition && conditionData.headFrame == this.CurrentlyShownCondition.headFrame && conditionData.bodyId == this.CurrentlyShownCondition.bodyId;
+         return param1 && this.CurrentlyShownCondition && param1.headFrame == this.CurrentlyShownCondition.headFrame && param1.bodyId == this.CurrentlyShownCondition.bodyId;
       }
       
       private function LoadHead() : *
@@ -249,9 +249,9 @@ package Shared.AS3
             this.HeadLoader.unloadAndStop();
          }
          this.HeadLoader = new Loader();
-         var loadRequest:URLRequest = new URLRequest("Components/ConditionClips/Condition_Head.swf");
+         var _loc1_:URLRequest = new URLRequest("Components/ConditionClips/Condition_Head.swf");
          this.HeadLoader.contentLoaderInfo.addEventListener(Event.COMPLETE,this.onConditionHeadLoadComplete);
-         this.HeadLoader.load(loadRequest);
+         this.HeadLoader.load(_loc1_);
       }
       
       private function UnloadBody() : *
@@ -305,12 +305,12 @@ package Shared.AS3
          }
       }
       
-      private function onConditionBodyLoadComplete(loadCompleteEvent:Event) : *
+      private function onConditionBodyLoadComplete(param1:Event) : *
       {
          if(this.BodyLoader)
          {
-            loadCompleteEvent.target.removeEventListener(Event.COMPLETE,this.onConditionBodyLoadComplete);
-            loadCompleteEvent.target.removeEventListener(IOErrorEvent.IO_ERROR,this.onConditionBodyLoadFailed);
+            param1.target.removeEventListener(Event.COMPLETE,this.onConditionBodyLoadComplete);
+            param1.target.removeEventListener(IOErrorEvent.IO_ERROR,this.onConditionBodyLoadFailed);
             this.BodyClip = this.BodyLoader.contentLoaderInfo.content as MovieClip;
          }
          else
@@ -325,19 +325,19 @@ package Shared.AS3
          SetIsDirty();
       }
       
-      private function onConditionBodyLoadFailed(event:IOErrorEvent) : *
+      private function onConditionBodyLoadFailed(param1:IOErrorEvent) : *
       {
-         event.target.removeEventListener(Event.COMPLETE,this.onConditionBodyLoadComplete);
-         event.target.removeEventListener(IOErrorEvent.IO_ERROR,this.onConditionBodyLoadFailed);
+         param1.target.removeEventListener(Event.COMPLETE,this.onConditionBodyLoadComplete);
+         param1.target.removeEventListener(IOErrorEvent.IO_ERROR,this.onConditionBodyLoadFailed);
          trace("failed to load body: " + this.GetPathForCondition(this.CurrentlyShownCondition.bodyId));
          this.UnloadBody();
       }
       
-      private function onConditionHeadLoadComplete(loadCompleteEvent:Event) : *
+      private function onConditionHeadLoadComplete(param1:Event) : *
       {
          if(this.HeadLoader)
          {
-            loadCompleteEvent.target.removeEventListener(Event.COMPLETE,this.onConditionHeadLoadComplete);
+            param1.target.removeEventListener(Event.COMPLETE,this.onConditionHeadLoadComplete);
             this.HeadClip = this.HeadLoader.contentLoaderInfo.content as MovieClip;
             this.HeadLoader = null;
          }

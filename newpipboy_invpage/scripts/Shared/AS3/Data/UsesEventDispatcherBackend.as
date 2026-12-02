@@ -25,9 +25,9 @@ package Shared.AS3.Data
          return this._eventDispatcherBackend;
       }
       
-      protected function set eventDispatcherBackend(value:BSUIEventDispatcherBackend) : void
+      protected function set eventDispatcherBackend(param1:BSUIEventDispatcherBackend) : void
       {
-         this._eventDispatcherBackend = value;
+         this._eventDispatcherBackend = param1;
          this.SendCachedEvents();
       }
       
@@ -39,38 +39,38 @@ package Shared.AS3.Data
          }
       }
       
-      public function addEventListener(type:String, listener:Function, useCapture:Boolean = false, priority:int = 0, useWeakReference:Boolean = false) : void
+      public function addEventListener(param1:String, param2:Function, param3:Boolean = false, param4:int = 0, param5:Boolean = false) : void
       {
-         this.m_Dispatcher.addEventListener(type,listener,useCapture,priority,useWeakReference);
+         this.m_Dispatcher.addEventListener(param1,param2,param3,param4,param5);
       }
       
-      public function removeEventListener(type:String, listener:Function, useCapture:Boolean = false) : void
+      public function removeEventListener(param1:String, param2:Function, param3:Boolean = false) : void
       {
-         this.m_Dispatcher.removeEventListener(type,listener,useCapture);
+         this.m_Dispatcher.removeEventListener(param1,param2,param3);
       }
       
-      public function dispatchEvent(event:Event) : Boolean
+      public function dispatchEvent(param1:Event) : Boolean
       {
-         var success:Boolean = false;
+         var _loc2_:Boolean = false;
          if(this.eventDispatcherBackend is BSUIEventDispatcherBackend)
          {
-            this.eventDispatcherBackend.DispatchEventToGame(event);
+            this.eventDispatcherBackend.DispatchEventToGame(param1);
          }
          else
          {
-            this._cachedEvents.push(event.clone());
+            this._cachedEvents.push(param1.clone());
          }
-         return this.m_Dispatcher.dispatchEvent(event);
+         return this.m_Dispatcher.dispatchEvent(param1);
       }
       
-      public function hasEventListener(type:String) : Boolean
+      public function hasEventListener(param1:String) : Boolean
       {
-         return this.m_Dispatcher.hasEventListener(type);
+         return this.m_Dispatcher.hasEventListener(param1);
       }
       
-      public function willTrigger(type:String) : Boolean
+      public function willTrigger(param1:String) : Boolean
       {
-         return this.m_Dispatcher.willTrigger(type);
+         return this.m_Dispatcher.willTrigger(param1);
       }
    }
 }

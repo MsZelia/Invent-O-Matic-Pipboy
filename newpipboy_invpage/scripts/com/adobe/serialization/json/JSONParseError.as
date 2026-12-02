@@ -7,12 +7,12 @@ package com.adobe.serialization.json
       
       private var _text:String;
       
-      public function JSONParseError(message:String = "", location:int = 0, text:String = "")
+      public function JSONParseError(param1:String = "", param2:int = 0, param3:String = "")
       {
-         super(message);
+         super(param1);
          name = "JSONParseError";
-         this._location = location;
-         this._text = text;
+         this._location = param2;
+         this._text = param3;
       }
       
       public function get location() : int

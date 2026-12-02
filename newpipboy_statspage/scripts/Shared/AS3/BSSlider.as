@@ -79,7 +79,7 @@ package Shared.AS3
       
       public function BSSlider()
       {
-         var frameLabel:FrameLabel = null;
+         var _loc5_:FrameLabel = null;
          super();
          this._fillBaseSizePos = new Rectangle(this.Fill_mc.x,this.Fill_mc.y,this.Fill_mc.width,this.Fill_mc.height);
          this._MarkerBaseSizePos = new Rectangle(this.Marker_mc.x,this.Marker_mc.y,this.Marker_mc.width,this.Marker_mc.height);
@@ -94,38 +94,40 @@ package Shared.AS3
          this.Marker_mc.addEventListener(MouseEvent.MOUSE_OVER,this.onMarkerMouseOver);
          this.Marker_mc.addEventListener(MouseEvent.MOUSE_OUT,this.onMarkerMouseOut);
          this.Marker_mc.buttonMode = true;
-         var labels:Array = this.Marker_mc.currentLabels;
-         var hasHoverAnim:Boolean = false;
-         var hasDefaultAnim:Boolean = false;
-         for(var i:int = 0; i < labels.length; i++)
+         var _loc1_:Array = this.Marker_mc.currentLabels;
+         var _loc2_:Boolean = false;
+         var _loc3_:Boolean = false;
+         var _loc4_:int = 0;
+         while(_loc4_ < _loc1_.length)
          {
-            frameLabel = labels[i];
-            if(frameLabel.name == HOVER_ANIMATION)
+            _loc5_ = _loc1_[_loc4_];
+            if(_loc5_.name == HOVER_ANIMATION)
             {
-               hasHoverAnim = true;
+               _loc2_ = true;
             }
-            else if(frameLabel.name == DEFAULT_ANIMATION)
+            else if(_loc5_.name == DEFAULT_ANIMATION)
             {
-               hasDefaultAnim = true;
+               _loc3_ = true;
             }
+            _loc4_++;
          }
-         this.m_bHasHoverAnimation = hasHoverAnim && hasDefaultAnim;
+         this.m_bHasHoverAnimation = _loc2_ && _loc3_;
       }
       
-      public function set defaultScrollValueJump(aVal:uint) : void
+      public function set defaultScrollValueJump(param1:uint) : void
       {
-         this.m_DefaultScrollValueJump = aVal;
+         this.m_DefaultScrollValueJump = param1;
       }
       
-      public function set handleSizeViaContents(aValue:Boolean) : void
+      public function set handleSizeViaContents(param1:Boolean) : void
       {
-         this._bHandleSizeViaContents = aValue;
+         this._bHandleSizeViaContents = param1;
          SetIsDirty();
       }
       
-      public function set dispatchOnValueChange(aVal:Boolean) : void
+      public function set dispatchOnValueChange(param1:Boolean) : void
       {
-         this._bDispatchOnValueChange = aVal;
+         this._bDispatchOnValueChange = param1;
       }
       
       public function get dispatchOnValueChange() : Boolean
@@ -154,30 +156,30 @@ package Shared.AS3
          this._fFillLength = this._fMaxPosition - this._fMinPosition;
       }
       
-      public function set bVertical(aVertical:Boolean) : void
+      public function set bVertical(param1:Boolean) : void
       {
-         this._bVertical = aVertical;
+         this._bVertical = param1;
          this.updateConstraints();
       }
       
       private function updateHandleSize() : void
       {
-         var valueDelta:Number = NaN;
-         var valueRangePercent:Number = NaN;
-         var valueRangePercentClamped:Number = NaN;
+         var _loc1_:Number = NaN;
+         var _loc2_:Number = NaN;
+         var _loc3_:Number = NaN;
          if(this._bHandleSizeViaContents)
          {
-            valueDelta = this._iMaxValue - this._iMinValue;
-            valueRangePercent = HANDLE_SIZE_VALUE_DELTA_MAX / valueDelta;
-            valueRangePercentClamped = GlobalFunc.Clamp(valueRangePercent,HANDLE_SIZE_MIN_PERCENT,HANDLE_SIZE_MAX_PERCENT);
+            _loc1_ = this._iMaxValue - this._iMinValue;
+            _loc2_ = HANDLE_SIZE_VALUE_DELTA_MAX / _loc1_;
+            _loc3_ = GlobalFunc.Clamp(_loc2_,HANDLE_SIZE_MIN_PERCENT,HANDLE_SIZE_MAX_PERCENT);
             if(this._bVertical)
             {
                this.Marker_mc.width = this._MarkerBaseSizePos.width;
-               this.Marker_mc.height = this._fFillLength * valueRangePercentClamped;
+               this.Marker_mc.height = this._fFillLength * _loc3_;
             }
             else
             {
-               this.Marker_mc.width = this._fFillLength * valueRangePercentClamped;
+               this.Marker_mc.width = this._fFillLength * _loc3_;
                this.Marker_mc.height = this._MarkerBaseSizePos.height;
             }
             this._fHandleSize = this._bVertical ? this.Marker_mc.height : this.Marker_mc.width;
@@ -203,9 +205,9 @@ package Shared.AS3
          return this._iMinValue;
       }
       
-      public function set minValue(aVal:uint) : *
+      public function set minValue(param1:uint) : *
       {
-         this._iMinValue = Math.min(aVal,this._iMaxValue);
+         this._iMinValue = Math.min(param1,this._iMaxValue);
          if(this._iValue < this._iMinValue)
          {
             this.value = this._iMinValue;
@@ -218,14 +220,14 @@ package Shared.AS3
          return this._iValue;
       }
       
-      public function set value(aVal:uint) : *
+      public function set value(param1:uint) : *
       {
-         this.doSetValue(aVal);
+         this.doSetValue(param1);
       }
       
-      public function doSetValue(aVal:uint, aDispatch:Boolean = true) : void
+      public function doSetValue(param1:uint, param2:Boolean = true) : void
       {
-         this._iValue = Math.min(Math.max(aVal,this._iMinValue),this._iMaxValue);
+         this._iValue = Math.min(Math.max(param1,this._iMinValue),this._iMaxValue);
          if(this._bVertical)
          {
             this.Marker_mc.y = this.markerPosition;
@@ -234,22 +236,22 @@ package Shared.AS3
          {
             this.Marker_mc.x = this.markerPosition;
          }
-         if(aDispatch && this._bDispatchOnValueChange)
+         if(param2 && this._bDispatchOnValueChange)
          {
             dispatchEvent(new CustomEvent(VALUE_CHANGED,this.value,true,true));
          }
          SetIsDirty();
       }
       
-      public function valueJump(aDelta:int) : *
+      public function valueJump(param1:int) : *
       {
-         if(aDelta < 0 && -aDelta > this._iValue)
+         if(param1 < 0 && -param1 > this._iValue)
          {
             this.value = 1;
          }
          else
          {
-            this.value = Math.min(Math.max(this._iValue + aDelta,this._iMinValue),this._iMaxValue);
+            this.value = Math.min(Math.max(this._iValue + param1,this._iMinValue),this._iMaxValue);
          }
       }
       
@@ -258,9 +260,9 @@ package Shared.AS3
          return this._iMaxValue;
       }
       
-      public function set maxValue(aVal:uint) : *
+      public function set maxValue(param1:uint) : *
       {
-         this._iMaxValue = Math.max(aVal,1);
+         this._iMaxValue = Math.max(param1,1);
          if(this._iValue > this._iMaxValue)
          {
             this.value = this._iMaxValue;
@@ -270,8 +272,8 @@ package Shared.AS3
       
       public function get markerPosition() : Number
       {
-         var finterp:Number = this._iValue / this._iMaxValue;
-         return this._fMinPosition + finterp * this.sliderLength;
+         var _loc1_:Number = this._iValue / this._iMaxValue;
+         return this._fMinPosition + _loc1_ * this.sliderLength;
       }
       
       public function get controllerBumberJumpSize() : uint
@@ -279,9 +281,9 @@ package Shared.AS3
          return this._iControllerBumperJumpSize;
       }
       
-      public function set controllerBumberJumpSize(aVal:uint) : *
+      public function set controllerBumberJumpSize(param1:uint) : *
       {
-         this._iControllerBumperJumpSize = aVal;
+         this._iControllerBumperJumpSize = param1;
       }
       
       public function get controllerTriggerJumpSize() : uint
@@ -289,12 +291,12 @@ package Shared.AS3
          return this._iControllerTriggerJumpSize;
       }
       
-      public function set controllerTriggerJumpSize(aVal:uint) : *
+      public function set controllerTriggerJumpSize(param1:uint) : *
       {
-         this._iControllerTriggerJumpSize = aVal;
+         this._iControllerTriggerJumpSize = param1;
       }
       
-      private function onBeginDrag(aEvent:MouseEvent) : *
+      private function onBeginDrag(param1:MouseEvent) : *
       {
          this._bIsDragging = true;
          this._HandleDragStartPosOffset = this._bVertical ? mouseY - this.Marker_mc.y : mouseX - this.Marker_mc.x;
@@ -302,7 +304,7 @@ package Shared.AS3
          stage.addEventListener(Event.ENTER_FRAME,this.onValueDrag);
       }
       
-      private function onReleaseDrag(aEvent:MouseEvent) : *
+      private function onReleaseDrag(param1:MouseEvent) : *
       {
          if(this._bIsDragging)
          {
@@ -313,12 +315,12 @@ package Shared.AS3
          }
       }
       
-      private function onValueDrag(e:Event) : *
+      private function onValueDrag(param1:Event) : *
       {
-         var markerPos:Number = NaN;
-         var markerMin:Number = NaN;
-         var markerMax:Number = NaN;
-         var lerpValue:Number = NaN;
+         var _loc2_:Number = NaN;
+         var _loc3_:Number = NaN;
+         var _loc4_:Number = NaN;
+         var _loc5_:Number = NaN;
          if(this._bIsDragging)
          {
             if(this._bVertical)
@@ -329,72 +331,72 @@ package Shared.AS3
             {
                this.Marker_mc.x = GlobalFunc.Clamp(mouseX - this._HandleDragStartPosOffset,this._SliderMarkerBoundBox.x,this._SliderMarkerBoundBox.x + this.sliderLength);
             }
-            markerPos = this._bVertical ? this.Marker_mc.y : this.Marker_mc.x;
-            markerMin = this._bVertical ? this._SliderMarkerBoundBox.y : this._SliderMarkerBoundBox.x;
-            markerMax = this._bVertical ? this._SliderMarkerBoundBox.y + this.sliderLength : this._SliderMarkerBoundBox.x + this.sliderLength;
-            lerpValue = (markerPos - markerMin) / (markerMax - markerMin);
-            this.value = this._iMinValue + Math.round(lerpValue * (this._iMaxValue - this._iMinValue));
+            _loc2_ = this._bVertical ? this.Marker_mc.y : this.Marker_mc.x;
+            _loc3_ = this._bVertical ? this._SliderMarkerBoundBox.y : this._SliderMarkerBoundBox.x;
+            _loc4_ = this._bVertical ? this._SliderMarkerBoundBox.y + this.sliderLength : this._SliderMarkerBoundBox.x + this.sliderLength;
+            _loc5_ = (_loc2_ - _loc3_) / (_loc4_ - _loc3_);
+            this.value = this._iMinValue + Math.round(_loc5_ * (this._iMaxValue - this._iMinValue));
          }
       }
       
-      private function onKeyDownHandler(event:KeyboardEvent) : *
+      private function onKeyDownHandler(param1:KeyboardEvent) : *
       {
-         if(event.keyCode == Keyboard.LEFT)
+         if(param1.keyCode == Keyboard.LEFT)
          {
             this.valueJump(-1);
-            event.stopPropagation();
+            param1.stopPropagation();
          }
-         else if(event.keyCode == Keyboard.RIGHT)
+         else if(param1.keyCode == Keyboard.RIGHT)
          {
             this.valueJump(1);
-            event.stopPropagation();
+            param1.stopPropagation();
          }
-         else if(event.keyCode == Keyboard.UP)
+         else if(param1.keyCode == Keyboard.UP)
          {
             this.valueJump(this.m_DefaultScrollValueJump * -1);
-            event.stopPropagation();
+            param1.stopPropagation();
          }
-         else if(event.keyCode == Keyboard.DOWN)
+         else if(param1.keyCode == Keyboard.DOWN)
          {
             this.valueJump(this.m_DefaultScrollValueJump);
-            event.stopPropagation();
+            param1.stopPropagation();
          }
       }
       
-      private function onMouseWheelHandler(event:MouseEvent) : *
+      private function onMouseWheelHandler(param1:MouseEvent) : *
       {
-         if(event.delta < 0)
+         if(param1.delta < 0)
          {
             this.valueJump(-1);
          }
-         else if(event.delta > 0)
+         else if(param1.delta > 0)
          {
             this.valueJump(1);
          }
-         event.stopPropagation();
+         param1.stopPropagation();
       }
       
-      public function onArrowClickHandler(event:MouseEvent) : *
+      public function onArrowClickHandler(param1:MouseEvent) : *
       {
-         var Movie:MovieClip = event.target as MovieClip;
-         if(event.target == this.LeftArrow_mc)
+         var _loc2_:MovieClip = param1.target as MovieClip;
+         if(param1.target == this.LeftArrow_mc)
          {
             this.valueJump(-this._iControllerBumperJumpSize);
          }
-         else if(event.target == this.RightArrow_mc)
+         else if(param1.target == this.RightArrow_mc)
          {
             this.valueJump(this._iControllerBumperJumpSize);
          }
       }
       
-      public function onSliderBarMouseClickHandler(event:MouseEvent) : *
+      public function onSliderBarMouseClickHandler(param1:MouseEvent) : *
       {
-         var clickPos:Number = this._bVertical ? mouseY : mouseX;
-         var newValue:uint = clickPos / this.sliderLength * (this._iMaxValue - this._iMinValue);
-         this.value = newValue;
+         var _loc2_:Number = this._bVertical ? mouseY : mouseX;
+         var _loc3_:uint = _loc2_ / this.sliderLength * (this._iMaxValue - this._iMinValue);
+         this.value = _loc3_;
       }
       
-      private function onMarkerMouseOver(event:MouseEvent) : *
+      private function onMarkerMouseOver(param1:MouseEvent) : *
       {
          if(this.m_bHasHoverAnimation)
          {
@@ -402,7 +404,7 @@ package Shared.AS3
          }
       }
       
-      private function onMarkerMouseOut(event:MouseEvent) : *
+      private function onMarkerMouseOut(param1:MouseEvent) : *
       {
          if(this.m_bHasHoverAnimation)
          {
@@ -410,33 +412,33 @@ package Shared.AS3
          }
       }
       
-      public function ProcessUserEvent(strEventName:String, abPressed:Boolean) : Boolean
+      public function ProcessUserEvent(param1:String, param2:Boolean) : Boolean
       {
-         var bhandled:* = false;
-         if(!abPressed)
+         var _loc3_:* = false;
+         if(!param2)
          {
-            if(strEventName == "LShoulder")
+            if(param1 == "LShoulder")
             {
                this.valueJump(-this._iControllerBumperJumpSize);
-               bhandled = true;
+               _loc3_ = true;
             }
-            else if(strEventName == "RShoulder")
+            else if(param1 == "RShoulder")
             {
                this.valueJump(this._iControllerBumperJumpSize);
-               bhandled = true;
+               _loc3_ = true;
             }
-            else if(strEventName == "LTrigger")
+            else if(param1 == "LTrigger")
             {
                this.valueJump(-this._iControllerTriggerJumpSize);
-               bhandled = true;
+               _loc3_ = true;
             }
-            else if(strEventName == "RTrigger")
+            else if(param1 == "RTrigger")
             {
                this.valueJump(this._iControllerTriggerJumpSize);
-               bhandled = true;
+               _loc3_ = true;
             }
          }
-         return bhandled;
+         return _loc3_;
       }
       
       public function addParentScrollEvents() : void
@@ -483,16 +485,16 @@ package Shared.AS3
       {
          super.redrawUIComponent();
          this.updateHandleSize();
-         var markerPos:Number = this.markerPosition;
+         var _loc1_:Number = this.markerPosition;
          if(this._bVertical)
          {
-            this.Marker_mc.y = markerPos;
-            this.Fill_mc.height = markerPos - this.Fill_mc.y;
+            this.Marker_mc.y = _loc1_;
+            this.Fill_mc.height = _loc1_ - this.Fill_mc.y;
          }
          else
          {
-            this.Marker_mc.x = markerPos;
-            this.Fill_mc.width = markerPos - this.Fill_mc.x;
+            this.Marker_mc.x = _loc1_;
+            this.Fill_mc.width = _loc1_ - this.Fill_mc.x;
          }
       }
    }

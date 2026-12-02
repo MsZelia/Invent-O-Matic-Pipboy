@@ -37,23 +37,23 @@ package Shared
       
       private var _init:Boolean = false;
       
-      public function QuantityMenuNEW(aVal:uint)
+      public function QuantityMenuNEW(param1:uint)
       {
          super();
          Extensions.enabled = true;
          TextFieldEx.setTextAutoSize(this.Header_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
          TextFieldEx.setTextAutoSize(this.Count_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
          this.Count_tf.addEventListener(MouseEvent.CLICK,this.onValueClicked);
-         this._MaxCount = aVal;
+         this._MaxCount = param1;
          if(this.Slider_mc != null)
          {
             this.Slider_mc.maxValue = this._MaxCount;
             this.Slider_mc.minValue = 1;
             this.Slider_mc.value = this._MaxCount;
-            this.Slider_mc.controllerBumberJumpSize = Math.max(aVal / 20,1);
-            this.Slider_mc.controllerTriggerJumpSize = Math.max(aVal / 4,1);
+            this.Slider_mc.controllerBumberJumpSize = Math.max(param1 / 20,1);
+            this.Slider_mc.controllerTriggerJumpSize = Math.max(param1 / 4,1);
          }
-         this.count = aVal;
+         this.count = param1;
          addEventListener(BSSlider.VALUE_CHANGED,this.onSliderValueChanged,false,0,true);
          this.Slider_mc.addParentScrollEvents();
          this.visible = false;
@@ -135,53 +135,53 @@ package Shared
          return this._CurrCount;
       }
       
-      public function set count(aVal:uint) : *
+      public function set count(param1:uint) : *
       {
-         this._CurrCount = aVal;
+         this._CurrCount = param1;
          SetIsDirty();
       }
       
       override public function redrawUIComponent() : void
       {
-         var headerTextBounds:Point = null;
-         var initialOffset:int = 0;
-         var line:Shape = null;
-         var line2:Shape = null;
+         var _loc1_:Point = null;
+         var _loc2_:int = 0;
+         var _loc3_:Shape = null;
+         var _loc4_:Shape = null;
          super.redrawUIComponent();
          if(this.TopBracketHolder_mc.numChildren == 0)
          {
-            headerTextBounds = new Point();
-            initialOffset = this.Header_tf.x + this.Header_tf.getLineMetrics(0).x;
-            headerTextBounds.x = initialOffset + this.Header_tf.getCharBoundaries(0).x;
-            headerTextBounds.y = initialOffset + this.Header_tf.getCharBoundaries(this.Header_tf.text.length - 1).right;
-            line = new Shape();
-            line.graphics.lineStyle(2,16777215,1,true,LineScaleMode.NONE);
-            line.graphics.moveTo(0,0);
-            line.graphics.lineTo(this.Header_tf.getCharBoundaries(0).x + 12.5,0);
-            this.TopBracketHolder_mc.addChild(line);
-            line2 = new Shape();
-            line2.graphics.lineStyle(2,16777215,1,true,LineScaleMode.NONE);
-            line2.graphics.moveTo(this.Header_tf.getCharBoundaries(this.Header_tf.text.length - 1).right + 25,0);
-            line2.graphics.lineTo(this.Background_mc.x + this.Background_mc.width - this.TopBracketHolder_mc.x - 4,0);
-            this.TopBracketHolder_mc.addChild(line2);
+            _loc1_ = new Point();
+            _loc2_ = this.Header_tf.x + this.Header_tf.getLineMetrics(0).x;
+            _loc1_.x = _loc2_ + this.Header_tf.getCharBoundaries(0).x;
+            _loc1_.y = _loc2_ + this.Header_tf.getCharBoundaries(this.Header_tf.text.length - 1).right;
+            _loc3_ = new Shape();
+            _loc3_.graphics.lineStyle(2,16777215,1,true,LineScaleMode.NONE);
+            _loc3_.graphics.moveTo(0,0);
+            _loc3_.graphics.lineTo(this.Header_tf.getCharBoundaries(0).x + 12.5,0);
+            this.TopBracketHolder_mc.addChild(_loc3_);
+            _loc4_ = new Shape();
+            _loc4_.graphics.lineStyle(2,16777215,1,true,LineScaleMode.NONE);
+            _loc4_.graphics.moveTo(this.Header_tf.getCharBoundaries(this.Header_tf.text.length - 1).right + 25,0);
+            _loc4_.graphics.lineTo(this.Background_mc.x + this.Background_mc.width - this.TopBracketHolder_mc.x - 4,0);
+            this.TopBracketHolder_mc.addChild(_loc4_);
          }
          GlobalFunc.SetText(this.Count_tf,this.count.toString(),false);
          this.visible = true;
       }
       
-      public function onSliderValueChanged(aEvent:CustomEvent) : *
+      public function onSliderValueChanged(param1:CustomEvent) : *
       {
-         var inewValue:uint = aEvent.params as uint;
-         if(this.count != inewValue)
+         var _loc2_:uint = param1.params as uint;
+         if(this.count != _loc2_)
          {
-            this.count = inewValue;
-            dispatchEvent(new CustomEvent(QUANTITY_CHANGED,inewValue,true));
+            this.count = _loc2_;
+            dispatchEvent(new CustomEvent(QUANTITY_CHANGED,_loc2_,true));
          }
       }
       
-      public function ProcessUserEvent(strEventName:String, abPressed:Boolean) : Boolean
+      public function ProcessUserEvent(param1:String, param2:Boolean) : Boolean
       {
-         return this.Slider_mc.ProcessUserEvent(strEventName,abPressed);
+         return this.Slider_mc.ProcessUserEvent(param1,param2);
       }
    }
 }

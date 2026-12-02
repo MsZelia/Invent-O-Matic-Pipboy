@@ -14,9 +14,9 @@ package
          TextFieldEx.setTextAutoSize(textField,TextFieldEx.TEXTAUTOSZ_SHRINK);
       }
       
-      override public function SetEntryText(aEntryObject:Object, astrTextOption:String) : *
+      override public function SetEntryText(param1:Object, param2:String) : *
       {
-         textField.text = aEntryObject.toString();
+         textField.text = param1.toString();
       }
       
       internal function frame1() : *

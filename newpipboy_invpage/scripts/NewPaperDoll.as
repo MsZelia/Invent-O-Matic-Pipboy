@@ -81,27 +81,27 @@ package
          return this.m_Slots;
       }
       
-      public function set slots(aSlots:Array) : void
+      public function set slots(param1:Array) : void
       {
-         this.m_Slots = aSlots;
+         this.m_Slots = param1;
       }
       
-      public function set underwearType(aVal:uint) : *
+      public function set underwearType(param1:uint) : *
       {
-         this.m_UnderwearType = aVal;
+         this.m_UnderwearType = param1;
       }
       
-      public function set slotResists(aVal:Array) : *
+      public function set slotResists(param1:Array) : *
       {
-         this.m_SlotResists = aVal;
+         this.m_SlotResists = param1;
       }
       
       public function onDataChange() : *
       {
-         var totalUnderwearResist:Number = NaN;
-         var perPieceUnderwearResist:int = 0;
-         var underwearResistRemainder:Number = NaN;
-         var currResistVal:Number = NaN;
+         var _loc1_:Number = NaN;
+         var _loc2_:int = 0;
+         var _loc3_:Number = NaN;
+         var _loc4_:Number = NaN;
          if(this.m_Slots.length > 0 && this.m_SlotResists != null)
          {
             gotoAndStop(this.m_UnderwearType + 1);
@@ -177,31 +177,31 @@ package
                this.GasMask_mc.gotoAndStop("Shown");
             }
             this.GasMask_mc.visible = Boolean(this.m_Slots[this.IDX_GAS_MASK]) || Boolean(this.m_SlotResists[this.IDX_GAS_MASK].HasTypeValue);
-            totalUnderwearResist = this.getSlotResist(this.IDX_UNDERWEAR);
-            perPieceUnderwearResist = totalUnderwearResist / 5;
-            underwearResistRemainder = totalUnderwearResist % 5;
-            currResistVal = 0;
-            currResistVal = this.getSlotResist(this.IDX_HELMET);
-            currResistVal += this.getSlotResist(this.IDX_GOGGLES);
-            currResistVal += this.getSlotResist(this.IDX_GAS_MASK);
-            this.HeadResist_mc.setData(this.m_DisplayedDamageType,currResistVal);
-            currResistVal = this.getSlotResist(this.IDX_TORSO);
-            currResistVal += perPieceUnderwearResist;
-            currResistVal += underwearResistRemainder;
-            this.TorsoResist_mc.setData(this.m_DisplayedDamageType,currResistVal);
-            currResistVal = this.getSlotResist(this.IDX_LEFT_ARM);
-            currResistVal += perPieceUnderwearResist;
-            this.LArmResist_mc.setData(this.m_DisplayedDamageType,currResistVal);
-            currResistVal = this.getSlotResist(this.IDX_RIGHT_ARM);
-            currResistVal += perPieceUnderwearResist;
-            GlobalFunc.TraceFunction(false,currResistVal);
-            this.RArmResist_mc.setData(this.m_DisplayedDamageType,currResistVal);
-            currResistVal = this.getSlotResist(this.IDX_LEFT_LEG);
-            currResistVal += perPieceUnderwearResist;
-            this.LLegResist_mc.setData(this.m_DisplayedDamageType,currResistVal);
-            currResistVal = this.getSlotResist(this.IDX_RIGHT_LEG);
-            currResistVal += perPieceUnderwearResist;
-            this.RLegResist_mc.setData(this.m_DisplayedDamageType,currResistVal);
+            _loc1_ = this.getSlotResist(this.IDX_UNDERWEAR);
+            _loc2_ = _loc1_ / 5;
+            _loc3_ = _loc1_ % 5;
+            _loc4_ = 0;
+            _loc4_ = this.getSlotResist(this.IDX_HELMET);
+            _loc4_ = _loc4_ + this.getSlotResist(this.IDX_GOGGLES);
+            _loc4_ = _loc4_ + this.getSlotResist(this.IDX_GAS_MASK);
+            this.HeadResist_mc.setData(this.m_DisplayedDamageType,_loc4_);
+            _loc4_ = this.getSlotResist(this.IDX_TORSO);
+            _loc4_ = _loc4_ + _loc2_;
+            _loc4_ = _loc4_ + _loc3_;
+            this.TorsoResist_mc.setData(this.m_DisplayedDamageType,_loc4_);
+            _loc4_ = this.getSlotResist(this.IDX_LEFT_ARM);
+            _loc4_ = _loc4_ + _loc2_;
+            this.LArmResist_mc.setData(this.m_DisplayedDamageType,_loc4_);
+            _loc4_ = this.getSlotResist(this.IDX_RIGHT_ARM);
+            _loc4_ = _loc4_ + _loc2_;
+            GlobalFunc.TraceFunction(false,_loc4_);
+            this.RArmResist_mc.setData(this.m_DisplayedDamageType,_loc4_);
+            _loc4_ = this.getSlotResist(this.IDX_LEFT_LEG);
+            _loc4_ = _loc4_ + _loc2_;
+            this.LLegResist_mc.setData(this.m_DisplayedDamageType,_loc4_);
+            _loc4_ = this.getSlotResist(this.IDX_RIGHT_LEG);
+            _loc4_ = _loc4_ + _loc2_;
+            this.RLegResist_mc.setData(this.m_DisplayedDamageType,_loc4_);
             visible = true;
          }
          else
@@ -210,18 +210,18 @@ package
          }
       }
       
-      private function getSlotResist(aSlotIndex:uint) : Number
+      private function getSlotResist(param1:uint) : Number
       {
-         var info:Object = null;
-         var retVal:Number = 0;
-         for each(info in this.m_SlotResists[aSlotIndex].DamageTypes)
+         var _loc3_:Object = null;
+         var _loc2_:Number = 0;
+         for each(_loc3_ in this.m_SlotResists[param1].DamageTypes)
          {
-            if(info.Type == this.m_DisplayedDamageType)
+            if(_loc3_.Type == this.m_DisplayedDamageType)
             {
-               retVal = Number(info.Value);
+               _loc2_ = Number(_loc3_.Value);
             }
          }
-         return retVal;
+         return _loc2_;
       }
       
       internal function frame1() : *

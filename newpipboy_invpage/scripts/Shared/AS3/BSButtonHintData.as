@@ -74,24 +74,24 @@ package Shared.AS3
       
       public var onSecondaryButtonClick:Function;
       
-      public function BSButtonHintData(astrButtonText:String, astrPCKey:String, astrPSNButton:String, astrXenonButton:String, auiJustification:uint, aFunction:Function, aDispatchEvent:String = "", aUserEvent:String = "")
+      public function BSButtonHintData(param1:String, param2:String, param3:String, param4:String, param5:uint, param6:Function, param7:String = "", param8:String = "")
       {
          this.onAnnounceDataChange = this.onAnnounceDataChange_Impl;
          this.onTextClickDisabled = this.onTextClickDisabled_Impl;
          this.onTextClick = this.onTextClick_Impl;
          this.onSecondaryButtonClick = this.onSecondaryButtonClick_Impl;
          super();
-         this._strPCKey = astrPCKey;
-         this._strButtonText = astrButtonText;
-         this._strXenonButton = astrXenonButton;
-         this._strPSNButton = astrPSNButton;
-         this._uiJustification = auiJustification;
-         this._callbackFunction = aFunction;
+         this._strPCKey = param2;
+         this._strButtonText = param1;
+         this._strXenonButton = param4;
+         this._strPSNButton = param3;
+         this._uiJustification = param5;
+         this._callbackFunction = param6;
          this._bButtonDisabled = false;
          this._bButtonVisible = true;
          this._bButtonFlashing = false;
-         this.m_DispatchEvent = aDispatchEvent;
-         this.m_UserEvent = aUserEvent;
+         this.m_DispatchEvent = param7;
+         this.m_UserEvent = param8;
          this._hasSecondaryButton = false;
          this._strSecondaryPCKey = "";
          this._strSecondaryPSNButton = "";
@@ -127,9 +127,9 @@ package Shared.AS3
          return this.m_DispatchEvent;
       }
       
-      public function set DispatchEvent(aString:String) : void
+      public function set DispatchEvent(param1:String) : void
       {
-         this.m_DispatchEvent = aString;
+         this.m_DispatchEvent = param1;
       }
       
       public function get UserEvent() : String
@@ -142,9 +142,9 @@ package Shared.AS3
          return this.m_DispatchDataID;
       }
       
-      public function set DispatchDataID(aID:uint) : void
+      public function set DispatchDataID(param1:uint) : void
       {
-         this.m_DispatchDataID = aID;
+         this.m_DispatchDataID = param1;
       }
       
       public function get SecondaryPCKey() : String
@@ -167,11 +167,11 @@ package Shared.AS3
          return this._strDynamicMovieClipName;
       }
       
-      public function set DynamicMovieClipName(aDynamicMovieClipName:String) : void
+      public function set DynamicMovieClipName(param1:String) : void
       {
-         if(this._strDynamicMovieClipName != aDynamicMovieClipName)
+         if(this._strDynamicMovieClipName != param1)
          {
-            this._strDynamicMovieClipName = aDynamicMovieClipName;
+            this._strDynamicMovieClipName = param1;
             this.AnnounceDataChange();
          }
       }
@@ -181,11 +181,11 @@ package Shared.AS3
          return this.m_CanHold;
       }
       
-      public function set canHold(aHold:Boolean) : void
+      public function set canHold(param1:Boolean) : void
       {
-         if(this.m_CanHold != aHold)
+         if(this.m_CanHold != param1)
          {
-            this.m_CanHold = aHold;
+            this.m_CanHold = param1;
             this.AnnounceDataChange();
          }
       }
@@ -195,11 +195,11 @@ package Shared.AS3
          return this.m_HoldPercent;
       }
       
-      public function set holdPercent(aPercent:Number) : void
+      public function set holdPercent(param1:Number) : void
       {
-         if(this.m_HoldPercent != aPercent)
+         if(this.m_HoldPercent != param1)
          {
-            this.m_HoldPercent = aPercent;
+            this.m_HoldPercent = param1;
             this.AnnounceDataChange();
          }
       }
@@ -209,11 +209,11 @@ package Shared.AS3
          return this.m_bIgnorePCKeyMapping;
       }
       
-      public function set ignorePCKeyMapping(aBool:Boolean) : void
+      public function set ignorePCKeyMapping(param1:Boolean) : void
       {
-         if(this.m_bIgnorePCKeyMapping != aBool)
+         if(this.m_bIgnorePCKeyMapping != param1)
          {
-            this.m_bIgnorePCKeyMapping = aBool;
+            this.m_bIgnorePCKeyMapping = param1;
             this.AnnounceDataChange();
          }
       }
@@ -223,11 +223,11 @@ package Shared.AS3
          return this.m_bForceUppercase;
       }
       
-      public function set forceUppercase(aBool:Boolean) : void
+      public function set forceUppercase(param1:Boolean) : void
       {
-         if(this.m_bForceUppercase != aBool)
+         if(this.m_bForceUppercase != param1)
          {
-            this.m_bForceUppercase = aBool;
+            this.m_bForceUppercase = param1;
             this.AnnounceDataChange();
          }
       }
@@ -237,12 +237,12 @@ package Shared.AS3
          return this.m_UserEventMapping;
       }
       
-      public function set userEventMapping(aString:String) : void
+      public function set userEventMapping(param1:String) : void
       {
-         var controlMapData:UIDataFromClient = null;
-         if(this.m_UserEventMapping != aString)
+         var _loc2_:UIDataFromClient = null;
+         if(this.m_UserEventMapping != param1)
          {
-            this.m_UserEventMapping = aString;
+            this.m_UserEventMapping = param1;
             if(this.m_UserEventMapping == "")
             {
                BSUIDataManager.Unsubscribe(EVENT_CONTROL_MAP_DATA,this.onControlMapData);
@@ -250,10 +250,10 @@ package Shared.AS3
             else
             {
                BSUIDataManager.Subscribe(EVENT_CONTROL_MAP_DATA,this.onControlMapData);
-               controlMapData = BSUIDataManager.GetDataFromClient(EVENT_CONTROL_MAP_DATA);
-               if(controlMapData && controlMapData.data && Boolean(controlMapData.data.buttonMappings) && controlMapData.data.uiController != null)
+               _loc2_ = BSUIDataManager.GetDataFromClient(EVENT_CONTROL_MAP_DATA);
+               if(_loc2_ && _loc2_.data && Boolean(_loc2_.data.buttonMappings) && _loc2_.data.uiController != null)
                {
-                  this.updateButtonsFromMapping(controlMapData.data.uiController,controlMapData.data.buttonMappings);
+                  this.updateButtonsFromMapping(_loc2_.data.uiController,_loc2_.data.buttonMappings);
                }
             }
             this.AnnounceDataChange();
@@ -265,11 +265,11 @@ package Shared.AS3
          return this._bButtonDisabled;
       }
       
-      public function set ButtonDisabled(abButtonDisabled:Boolean) : *
+      public function set ButtonDisabled(param1:Boolean) : *
       {
-         if(this._bButtonDisabled != abButtonDisabled)
+         if(this._bButtonDisabled != param1)
          {
-            this._bButtonDisabled = abButtonDisabled;
+            this._bButtonDisabled = param1;
             this.AnnounceDataChange();
          }
       }
@@ -279,9 +279,9 @@ package Shared.AS3
          return !this.ButtonDisabled;
       }
       
-      public function set ButtonEnabled(abButtonEnabled:Boolean) : void
+      public function set ButtonEnabled(param1:Boolean) : void
       {
-         this.ButtonDisabled = !abButtonEnabled;
+         this.ButtonDisabled = !param1;
       }
       
       public function get SecondaryButtonDisabled() : Boolean
@@ -289,11 +289,11 @@ package Shared.AS3
          return this._bSecondaryButtonDisabled;
       }
       
-      public function set SecondaryButtonDisabled(abSecondaryButtonDisabled:Boolean) : *
+      public function set SecondaryButtonDisabled(param1:Boolean) : *
       {
-         if(this._bSecondaryButtonDisabled != abSecondaryButtonDisabled)
+         if(this._bSecondaryButtonDisabled != param1)
          {
-            this._bSecondaryButtonDisabled = abSecondaryButtonDisabled;
+            this._bSecondaryButtonDisabled = param1;
             this.AnnounceDataChange();
          }
       }
@@ -303,9 +303,9 @@ package Shared.AS3
          return !this.SecondaryButtonDisabled;
       }
       
-      public function set SecondaryButtonEnabled(abSecondaryButtonEnabled:Boolean) : void
+      public function set SecondaryButtonEnabled(param1:Boolean) : void
       {
-         this.SecondaryButtonDisabled = !abSecondaryButtonEnabled;
+         this.SecondaryButtonDisabled = !param1;
       }
       
       public function get ButtonText() : String
@@ -313,11 +313,11 @@ package Shared.AS3
          return this._strButtonText;
       }
       
-      public function set ButtonText(astrButtonText:String) : void
+      public function set ButtonText(param1:String) : void
       {
-         if(this._strButtonText != astrButtonText)
+         if(this._strButtonText != param1)
          {
-            this._strButtonText = astrButtonText;
+            this._strButtonText = param1;
             this.AnnounceDataChange();
          }
       }
@@ -327,11 +327,11 @@ package Shared.AS3
          return this._bButtonVisible;
       }
       
-      public function set ButtonVisible(abButtonVisible:Boolean) : void
+      public function set ButtonVisible(param1:Boolean) : void
       {
-         if(this._bButtonVisible != abButtonVisible)
+         if(this._bButtonVisible != param1)
          {
-            this._bButtonVisible = abButtonVisible;
+            this._bButtonVisible = param1;
             this.AnnounceDataChange();
          }
       }
@@ -341,11 +341,11 @@ package Shared.AS3
          return this._bButtonFlashing;
       }
       
-      public function set ButtonFlashing(abButtonFlashing:Boolean) : void
+      public function set ButtonFlashing(param1:Boolean) : void
       {
-         if(this._bButtonFlashing != abButtonFlashing)
+         if(this._bButtonFlashing != param1)
          {
-            this._bButtonFlashing = abButtonFlashing;
+            this._bButtonFlashing = param1;
             this.AnnounceDataChange();
          }
       }
@@ -360,11 +360,11 @@ package Shared.AS3
          return this._isWarning;
       }
       
-      public function set IsWarning(abIsWarning:Boolean) : void
+      public function set IsWarning(param1:Boolean) : void
       {
-         if(this._isWarning != abIsWarning)
+         if(this._isWarning != param1)
          {
-            this._isWarning = abIsWarning;
+            this._isWarning = param1;
             this.AnnounceDataChange();
          }
       }
@@ -382,58 +382,58 @@ package Shared.AS3
       {
       }
       
-      public function SetButtons(astrPCKey:String, astrPSNButton:String, astrXenonButton:String) : *
+      public function SetButtons(param1:String, param2:String, param3:String) : *
       {
-         var buttonChange:Boolean = false;
-         if(this._strPCKey != astrPCKey)
+         var _loc4_:Boolean = false;
+         if(this._strPCKey != param1)
          {
-            this._strPCKey = astrPCKey;
-            buttonChange = true;
+            this._strPCKey = param1;
+            _loc4_ = true;
          }
-         if(this._strPSNButton != astrPSNButton)
+         if(this._strPSNButton != param2)
          {
-            this._strPSNButton = astrPSNButton;
-            buttonChange = true;
+            this._strPSNButton = param2;
+            _loc4_ = true;
          }
-         if(this._strXenonButton != astrXenonButton)
+         if(this._strXenonButton != param3)
          {
-            this._strXenonButton = astrXenonButton;
-            buttonChange = true;
+            this._strXenonButton = param3;
+            _loc4_ = true;
          }
-         if(buttonChange)
+         if(_loc4_)
          {
             this.AnnounceDataChange();
          }
       }
       
-      public function SetSecondaryButtons(astrSecondaryPCKey:String, astrSecondaryPSNButton:String, astrSecondaryXenonButton:String) : *
+      public function SetSecondaryButtons(param1:String, param2:String, param3:String) : *
       {
          this._hasSecondaryButton = true;
-         var buttonChange:Boolean = false;
-         if(this._strSecondaryPCKey != astrSecondaryPCKey)
+         var _loc4_:Boolean = false;
+         if(this._strSecondaryPCKey != param1)
          {
-            this._strSecondaryPCKey = astrSecondaryPCKey;
-            buttonChange = true;
+            this._strSecondaryPCKey = param1;
+            _loc4_ = true;
          }
-         if(this._strSecondaryPSNButton != astrSecondaryPSNButton)
+         if(this._strSecondaryPSNButton != param2)
          {
-            this._strSecondaryPSNButton = astrSecondaryPSNButton;
-            buttonChange = true;
+            this._strSecondaryPSNButton = param2;
+            _loc4_ = true;
          }
-         if(this._strSecondaryXenonButton != astrSecondaryXenonButton)
+         if(this._strSecondaryXenonButton != param3)
          {
-            this._strSecondaryXenonButton = astrSecondaryXenonButton;
-            buttonChange = true;
+            this._strSecondaryXenonButton = param3;
+            _loc4_ = true;
          }
-         if(buttonChange)
+         if(_loc4_)
          {
             this.AnnounceDataChange();
          }
       }
       
-      public function set secondaryButtonCallback(aSecondaryFunction:Function) : *
+      public function set secondaryButtonCallback(param1:Function) : *
       {
-         this._secondaryButtonCallback = aSecondaryFunction;
+         this._secondaryButtonCallback = param1;
       }
       
       public function get disabledButtonCallback() : Function
@@ -441,9 +441,9 @@ package Shared.AS3
          return this.m_DisabledButtonCallback;
       }
       
-      public function set disabledButtonCallback(aDisabledFunction:Function) : *
+      public function set disabledButtonCallback(param1:Function) : *
       {
-         this.m_DisabledButtonCallback = aDisabledFunction;
+         this.m_DisabledButtonCallback = param1;
       }
       
       private function onTextClickDisabled_Impl() : void
@@ -477,42 +477,44 @@ package Shared.AS3
          }
       }
       
-      private function onControlMapData(aEvent:FromClientDataEvent) : void
+      private function onControlMapData(param1:FromClientDataEvent) : void
       {
-         if(this.userEventMapping != "" && aEvent && aEvent.data && Boolean(aEvent.data.buttonMappings) && aEvent.data.uiController != null)
+         if(this.userEventMapping != "" && param1 && param1.data && Boolean(param1.data.buttonMappings) && param1.data.uiController != null)
          {
-            this.updateButtonsFromMapping(aEvent.data.uiController,aEvent.data.buttonMappings);
+            this.updateButtonsFromMapping(param1.data.uiController,param1.data.buttonMappings);
          }
       }
       
-      private function updateButtonsFromMapping(aUIController:uint, aButtonMappings:Array) : void
+      private function updateButtonsFromMapping(param1:uint, param2:Array) : void
       {
-         var buttonName:String = null;
-         var i:uint = 0;
-         if(aUIController != PlatformChangeEvent.PLATFORM_INVALID && this.userEventMapping != "" && (!this.ignorePCKeyMapping || aUIController != PlatformChangeEvent.PLATFORM_PC_KB_MOUSE))
+         var _loc3_:String = null;
+         var _loc4_:uint = 0;
+         if(param1 != PlatformChangeEvent.PLATFORM_INVALID && this.userEventMapping != "" && (!this.ignorePCKeyMapping || param1 != PlatformChangeEvent.PLATFORM_PC_KB_MOUSE))
          {
-            buttonName = "";
-            for(i = 0; i < aButtonMappings.length; i++)
+            _loc3_ = "";
+            _loc4_ = 0;
+            while(_loc4_ < param2.length)
             {
-               if(aButtonMappings[i].userEventName == this.userEventMapping)
+               if(param2[_loc4_].userEventName == this.userEventMapping)
                {
-                  buttonName = aButtonMappings[i].buttonName;
+                  _loc3_ = param2[_loc4_].buttonName;
                   break;
                }
+               _loc4_++;
             }
-            if(buttonName != "")
+            if(_loc3_ != "")
             {
-               switch(aUIController)
+               switch(param1)
                {
                   case PlatformChangeEvent.PLATFORM_PC_KB_MOUSE:
-                     this.SetButtons(buttonName,this.PSNButton,this.XenonButton);
+                     this.SetButtons(_loc3_,this.PSNButton,this.XenonButton);
                      break;
                   case PlatformChangeEvent.PLATFORM_PS4:
-                     this.SetButtons(this.PCKey,buttonName,this.XenonButton);
+                     this.SetButtons(this.PCKey,_loc3_,this.XenonButton);
                      break;
                   case PlatformChangeEvent.PLATFORM_PC_GAMEPAD:
                   case PlatformChangeEvent.PLATFORM_XB1:
-                     this.SetButtons(this.PCKey,this.PSNButton,buttonName);
+                     this.SetButtons(this.PCKey,this.PSNButton,_loc3_);
                }
             }
          }

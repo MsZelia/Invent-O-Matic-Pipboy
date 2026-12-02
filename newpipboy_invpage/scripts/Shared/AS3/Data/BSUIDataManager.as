@@ -33,139 +33,141 @@ package Shared.AS3.Data
          return _instance;
       }
       
-      public static function ConnectDataShuttleConnector(aDataShuttleConnector:UIDataShuttleConnector) : UIDataShuttleConnector
+      public static function ConnectDataShuttleConnector(param1:UIDataShuttleConnector) : UIDataShuttleConnector
       {
-         var fromClient:UIDataFromClient = null;
-         var key:String = null;
-         var dispatchChanges:Array = null;
-         var inst:BSUIDataManager = GetInstance();
-         if(inst.m_DataShuttleConnector == null)
+         var _loc3_:UIDataFromClient = null;
+         var _loc4_:String = null;
+         var _loc5_:Array = null;
+         var _loc2_:BSUIDataManager = GetInstance();
+         if(_loc2_.m_DataShuttleConnector == null)
          {
-            inst.m_DataShuttleConnector = aDataShuttleConnector;
-            fromClient = null;
-            dispatchChanges = new Array();
-            for(key in inst.m_Providers)
+            _loc2_.m_DataShuttleConnector = param1;
+            _loc3_ = null;
+            _loc5_ = new Array();
+            for(_loc4_ in _loc2_.m_Providers)
             {
-               fromClient = inst.m_Providers[key];
-               aDataShuttleConnector.Watch(key,false,fromClient);
+               _loc3_ = _loc2_.m_Providers[_loc4_];
+               param1.Watch(_loc4_,false,_loc3_);
             }
-            for(key in inst.m_Providers)
+            for(_loc4_ in _loc2_.m_Providers)
             {
-               fromClient = inst.m_Providers[key];
-               if(!fromClient.isTest)
+               _loc3_ = _loc2_.m_Providers[_loc4_];
+               if(!_loc3_.isTest)
                {
-                  fromClient.DispatchChange();
+                  _loc3_.DispatchChange();
                }
             }
          }
-         return inst.m_DataShuttleConnector;
+         return _loc2_.m_DataShuttleConnector;
       }
       
-      public static function InitDataManager(aEventDispatcherBackend:BSUIEventDispatcherBackend) : void
+      public static function InitDataManager(param1:BSUIEventDispatcherBackend) : void
       {
-         GetInstance().eventDispatcherBackend = aEventDispatcherBackend;
+         GetInstance().eventDispatcherBackend = param1;
       }
       
-      public static function Subscribe(aProviderName:String, aCallback:Function, aLoadTestProviders:Boolean = false) : Function
+      public static function Subscribe(param1:String, param2:Function, param3:Boolean = false) : Function
       {
-         var fromClient:UIDataFromClient = BSUIDataManager.GetDataFromClient(aProviderName,true,aLoadTestProviders);
-         if(fromClient != null)
+         var _loc4_:UIDataFromClient = BSUIDataManager.GetDataFromClient(param1,true,param3);
+         if(_loc4_ != null)
          {
-            fromClient.addEventListener(Event.CHANGE,aCallback);
-            return aCallback;
+            _loc4_.addEventListener(Event.CHANGE,param2);
+            return param2;
          }
-         throw Error("Couldn\'t subscribe to data provider: " + aProviderName);
+         throw Error("Couldn\'t subscribe to data provider: " + param1);
       }
       
-      public static function Flush(providerList:Array) : *
+      public static function Flush(param1:Array) : *
       {
-         var dataFromClient:UIDataFromClient = null;
-         var len:Number = providerList.length;
-         var instance:BSUIDataManager = GetInstance();
-         for(var i:uint = 0; i < len; i++)
+         var _loc5_:UIDataFromClient = null;
+         var _loc2_:Number = param1.length;
+         var _loc3_:BSUIDataManager = GetInstance();
+         var _loc4_:uint = 0;
+         while(_loc4_ < _loc2_)
          {
-            dataFromClient = instance.m_Providers[providerList[i]];
-            dataFromClient.DispatchChange();
-         }
-      }
-      
-      public static function Unsubscribe(aProviderName:String, aCallback:Function, aLoadTestProviders:Boolean = false) : void
-      {
-         var fromClient:UIDataFromClient = BSUIDataManager.GetDataFromClient(aProviderName,true,aLoadTestProviders);
-         if(fromClient != null)
-         {
-            fromClient.removeEventListener(Event.CHANGE,aCallback);
+            _loc5_ = _loc3_.m_Providers[param1[_loc4_]];
+            _loc5_.DispatchChange();
+            _loc4_++;
          }
       }
       
-      public static function GetDataFromClient(aProviderName:String, aCreateIfNone:Boolean = true, aLoadTestProviders:Boolean = false) : UIDataFromClient
+      public static function Unsubscribe(param1:String, param2:Function, param3:Boolean = false) : void
       {
-         var dataConnection:UIDataShuttleConnector = null;
-         var testConnection:UIDataShuttleTestConnector = null;
-         var dataFromClient:UIDataFromClient = null;
-         var inst:BSUIDataManager = GetInstance();
-         if(inst.m_Providers[aProviderName] == null && aCreateIfNone)
+         var _loc4_:UIDataFromClient = BSUIDataManager.GetDataFromClient(param1,true,param3);
+         if(_loc4_ != null)
          {
-            dataConnection = inst.m_DataShuttleConnector;
-            testConnection = inst.m_TestConnector;
-            dataFromClient = null;
-            if(dataConnection)
+            _loc4_.removeEventListener(Event.CHANGE,param2);
+         }
+      }
+      
+      public static function GetDataFromClient(param1:String, param2:Boolean = true, param3:Boolean = false) : UIDataFromClient
+      {
+         var _loc5_:UIDataShuttleConnector = null;
+         var _loc6_:UIDataShuttleTestConnector = null;
+         var _loc7_:UIDataFromClient = null;
+         var _loc4_:BSUIDataManager = GetInstance();
+         if(_loc4_.m_Providers[param1] == null && param2)
+         {
+            _loc5_ = _loc4_.m_DataShuttleConnector;
+            _loc6_ = _loc4_.m_TestConnector;
+            _loc7_ = null;
+            if(_loc5_)
             {
-               dataFromClient = dataConnection.Watch(aProviderName,true);
+               _loc7_ = _loc5_.Watch(param1,true);
             }
-            if(!dataFromClient)
+            if(!_loc7_)
             {
-               if(aLoadTestProviders)
+               if(param3)
                {
-                  dataFromClient = testConnection.Watch(aProviderName,true);
+                  _loc7_ = _loc6_.Watch(param1,true);
                }
                else
                {
-                  dataFromClient = new UIDataFromClient(new Object());
-                  dataFromClient.isTest = true;
+                  _loc7_ = new UIDataFromClient(new Object());
+                  _loc7_.isTest = true;
                }
             }
-            inst.m_Providers[aProviderName] = dataFromClient;
+            _loc4_.m_Providers[param1] = _loc7_;
          }
-         return inst.m_Providers[aProviderName];
+         return _loc4_.m_Providers[param1];
       }
       
-      public static function RemoveWatchFromDataConnector(aProviderName:String) : Boolean
+      public static function RemoveWatchFromDataConnector(param1:String) : Boolean
       {
-         var success:Boolean = false;
-         var inst:BSUIDataManager = GetInstance();
-         if(inst.m_Providers[aProviderName] != null)
+         var _loc2_:Boolean = false;
+         var _loc3_:BSUIDataManager = GetInstance();
+         if(_loc3_.m_Providers[param1] != null)
          {
-            inst.m_DataShuttleConnector._RemoveWatch(aProviderName);
-            delete inst.m_Providers[aProviderName];
-            success = true;
+            _loc3_.m_DataShuttleConnector._RemoveWatch(param1);
+            delete _loc3_.m_Providers[param1];
+            _loc2_ = true;
          }
-         return success;
+         return _loc2_;
       }
       
-      public static function addEventListener(type:String, listener:Function, useCapture:Boolean = false, priority:int = 0, useWeakReference:Boolean = false) : void
+      public static function addEventListener(param1:String, param2:Function, param3:Boolean = false, param4:int = 0, param5:Boolean = false) : void
       {
-         GetInstance().addEventListener(type,listener,useCapture,priority,useWeakReference);
+         GetInstance().addEventListener(param1,param2,param3,param4,param5);
       }
       
-      public static function removeEventListener(type:String, listener:Function, useCapture:Boolean = false) : void
+      public static function removeEventListener(param1:String, param2:Function, param3:Boolean = false) : void
       {
-         GetInstance().removeEventListener(type,listener,useCapture);
+         GetInstance().removeEventListener(param1,param2,param3);
       }
       
-      public static function dispatchEvent(event:Event) : Boolean
+      public static function dispatchEvent(param1:Event) : Boolean
       {
-         return GetInstance().dispatchEvent(event);
+         return GetInstance().dispatchEvent(param1);
       }
       
-      public static function hasEventListener(type:String) : Boolean
+      public static function hasEventListener(param1:String) : Boolean
       {
-         return GetInstance().hasEventListener(type);
+         return GetInstance().hasEventListener(param1);
       }
       
-      public static function willTrigger(type:String) : Boolean
+      public static function willTrigger(param1:String) : Boolean
       {
-         return GetInstance().willTrigger(type);
+         return GetInstance().willTrigger(param1);
       }
    }
 }

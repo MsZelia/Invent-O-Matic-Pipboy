@@ -33,29 +33,31 @@ package
          Extensions.enabled = true;
       }
       
-      public static function ShouldShowDifference(aInfoObj:Object) : Boolean
+      public static function ShouldShowDifference(param1:Object) : Boolean
       {
-         var precision:uint = aInfoObj.precision != undefined ? uint(aInfoObj.precision) : 0;
-         var smallestStep:Number = 1;
-         for(var radix:uint = 0; radix < precision; radix++)
+         var _loc2_:uint = param1.precision != undefined ? uint(param1.precision) : 0;
+         var _loc3_:Number = 1;
+         var _loc4_:uint = 0;
+         while(_loc4_ < _loc2_)
          {
-            smallestStep /= 10;
+            _loc3_ /= 10;
+            _loc4_++;
          }
-         return Math.abs(aInfoObj.difference) >= smallestStep;
+         return Math.abs(param1.difference) >= _loc3_;
       }
       
-      public function PopulateText(aText:String) : *
+      public function PopulateText(param1:String) : *
       {
          if(this.Label_tf != null)
          {
-            GlobalFunc.SetText(this.Label_tf,aText,false);
+            GlobalFunc.SetText(this.Label_tf,param1,false);
             TextFieldEx.setTextAutoSize(this.Label_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
          }
       }
       
-      public function PopulateEntry(aInfoObj:Object) : *
+      public function PopulateEntry(param1:Object) : *
       {
-         var valueText:* = null;
+         var _loc2_:* = null;
          if(this.Label_tf != null)
          {
             TextFieldEx.setTextAutoSize(this.Label_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
@@ -64,120 +66,120 @@ package
          {
             TextFieldEx.setTextAutoSize(this.Value_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
          }
-         this.PopulateDifferenceValue(aInfoObj);
-         this.PopulateText(aInfoObj.text);
+         this.PopulateDifferenceValue(param1);
+         this.PopulateText(param1.text);
          if(this.Value_tf != null)
          {
-            if(aInfoObj.value is String)
+            if(param1.value is String)
             {
-               valueText = aInfoObj.value;
+               _loc2_ = param1.value;
             }
             else
             {
-               valueText = this.getValueTextWithPrecision(aInfoObj.value,aInfoObj.precision,aInfoObj.scaleWithDuration,aInfoObj.duration);
-               if(aInfoObj.showAsPercent)
+               _loc2_ = this.getValueTextWithPrecision(param1.value,param1.precision,param1.scaleWithDuration,param1.duration);
+               if(param1.showAsPercent)
                {
-                  valueText += "%";
+                  _loc2_ += "%";
                }
             }
-            GlobalFunc.SetText(this.Value_tf,valueText,false);
+            GlobalFunc.SetText(this.Value_tf,_loc2_,false);
             this.setIconPosition();
          }
       }
       
-      public function getValueTextWithPrecision(aValue:Number, aPrecision:uint, aScaleWithDuration:Boolean, aDuration:uint) : String
+      public function getValueTextWithPrecision(param1:Number, param2:uint, param3:Boolean, param4:uint) : String
       {
-         var valueText:String = null;
-         var val:Number = aValue;
-         if(aScaleWithDuration)
+         var _loc5_:String = null;
+         var _loc6_:Number = param1;
+         if(param3)
          {
-            val *= aDuration;
+            _loc6_ *= param4;
          }
-         if(aPrecision)
+         if(param2)
          {
-            valueText = val.toFixed(aPrecision);
+            _loc5_ = _loc6_.toFixed(param2);
          }
          else
          {
-            valueText = Math.round(val).toString();
+            _loc5_ = Math.round(_loc6_).toString();
          }
-         if(val > 0 && parseFloat(valueText) < 0.001)
+         if(_loc6_ > 0 && parseFloat(_loc5_) < 0.001)
          {
-            valueText = "< 0.001";
+            _loc5_ = "< 0.001";
          }
-         return GlobalFunc.TrimZeros(valueText);
+         return GlobalFunc.TrimZeros(_loc5_);
       }
       
-      public function PopulateDifferenceValue(aInfoObj:Object) : *
+      public function PopulateDifferenceValue(param1:Object) : *
       {
-         var diffText:String = null;
-         var additionalString:String = null;
-         var value:Number = NaN;
-         var originalVal:Number = NaN;
-         var precision:uint = 0;
-         var diffVal:Number = NaN;
-         if(ShouldShowDifference(aInfoObj))
+         var _loc2_:String = null;
+         var _loc3_:String = null;
+         var _loc4_:Number = NaN;
+         var _loc5_:Number = NaN;
+         var _loc6_:uint = 0;
+         var _loc7_:Number = NaN;
+         if(ShouldShowDifference(param1))
          {
-            diffText = "";
-            additionalString = "";
-            value = Number(aInfoObj.value);
-            originalVal = Number(aInfoObj.originalValue);
-            precision = aInfoObj.precision ? uint(aInfoObj.precision) : 0;
-            if(!aInfoObj.precision)
+            _loc2_ = "";
+            _loc3_ = "";
+            _loc4_ = Number(param1.value);
+            _loc5_ = Number(param1.originalValue);
+            _loc6_ = param1.precision ? uint(param1.precision) : 0;
+            if(!param1.precision)
             {
-               value = Math.round(value);
-               originalVal = Math.round(originalVal);
+               _loc4_ = Math.round(_loc4_);
+               _loc5_ = Math.round(_loc5_);
             }
-            diffVal = value - originalVal;
+            _loc7_ = _loc4_ - _loc5_;
             if(Boolean(this.Difference_mc) && DynamicModDescEnable)
             {
                gotoAndStop(AdvanceModDescMode ? "numbers" : "symbols");
-               switch(aInfoObj.text)
+               switch(param1.text)
                {
                   case "$APCost":
                      if(AdvanceModDescMode)
                      {
-                        this.Difference_mc.gotoAndStop(diffVal < 0 ? "Good" : "Bad");
-                        additionalString = diffVal > 0 ? "+" : "";
+                        this.Difference_mc.gotoAndStop(_loc7_ < 0 ? "Good" : "Bad");
+                        _loc3_ = _loc7_ > 0 ? "+" : "";
                      }
                      else
                      {
-                        this.Difference_mc.gotoAndStop(diffVal < 0 ? "GoodDecrease" : "BadIncrease");
+                        this.Difference_mc.gotoAndStop(_loc7_ < 0 ? "GoodDecrease" : "BadIncrease");
                      }
                      break;
                   case "$wt":
-                     diffVal *= -1;
+                     _loc7_ *= -1;
                      if(AdvanceModDescMode)
                      {
-                        this.Difference_mc.gotoAndStop(diffVal < 0 ? "Good" : "Bad");
-                        additionalString = diffVal > 0 ? "+" : "";
+                        this.Difference_mc.gotoAndStop(_loc7_ < 0 ? "Good" : "Bad");
+                        _loc3_ = _loc7_ > 0 ? "+" : "";
                      }
                      else
                      {
-                        this.Difference_mc.gotoAndStop(diffVal < 0 ? "GoodDecrease" : "BadIncrease");
+                        this.Difference_mc.gotoAndStop(_loc7_ < 0 ? "GoodDecrease" : "BadIncrease");
                      }
                      break;
                   default:
                      if(AdvanceModDescMode)
                      {
-                        this.Difference_mc.gotoAndStop(diffVal < 0 ? "Bad" : "Good");
-                        additionalString = diffVal > 0 ? "+" : "";
+                        this.Difference_mc.gotoAndStop(_loc7_ < 0 ? "Bad" : "Good");
+                        _loc3_ = _loc7_ > 0 ? "+" : "";
                      }
                      else
                      {
-                        this.Difference_mc.gotoAndStop(diffVal < 0 ? "BadDecrease" : "GoodIncrease");
+                        this.Difference_mc.gotoAndStop(_loc7_ < 0 ? "BadDecrease" : "GoodIncrease");
                      }
                }
                if(this.Difference_mc.Difference_tf)
                {
                   TextFieldEx.setTextAutoSize(this.Difference_mc.Difference_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
-                  diffText = diffVal.toFixed(precision);
-                  this.Difference_mc.Difference_tf.text = additionalString + diffText;
+                  _loc2_ = _loc7_.toFixed(_loc6_);
+                  this.Difference_mc.Difference_tf.text = _loc3_ + _loc2_;
                }
             }
             else if(this.Comparison_mc != null)
             {
-               switch(aInfoObj.diffRating)
+               switch(param1.diffRating)
                {
                   case -3:
                      this.Comparison_mc.gotoAndStop("Worst");
@@ -212,21 +214,21 @@ package
          }
       }
       
-      public function populateStackWeight(aInfoObj:Object, aCount:uint) : void
+      public function populateStackWeight(param1:Object, param2:uint) : void
       {
-         var valueText:String = null;
+         var _loc4_:String = null;
          this.PopulateText("$StackWeight");
          TextFieldEx.setTextAutoSize(this.Label_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
-         var val:Number = aInfoObj.value * aCount;
-         if(val < 1)
+         var _loc3_:Number = param1.value * param2;
+         if(_loc3_ < 1)
          {
-            valueText = "< 1";
+            _loc4_ = "< 1";
          }
          else
          {
-            valueText = val.toFixed(0);
+            _loc4_ = _loc3_.toFixed(0);
          }
-         GlobalFunc.SetText(this.Value_tf,valueText,false);
+         GlobalFunc.SetText(this.Value_tf,_loc4_,false);
       }
    }
 }

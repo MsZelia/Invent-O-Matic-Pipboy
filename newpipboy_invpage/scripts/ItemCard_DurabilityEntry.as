@@ -15,9 +15,9 @@ package
          super();
       }
       
-      public static function IsEntryValid(aEntryObj:Object) : Boolean
+      public static function IsEntryValid(param1:Object) : Boolean
       {
-         return aEntryObj.itemLevel != null && aEntryObj.itemLevel > 0;
+         return param1.itemLevel != null && param1.itemLevel > 0;
       }
       
       public function ItemCard_TimedEntry() : *
@@ -25,10 +25,10 @@ package
          this.m_DurabilityFrames = this.Durability_mc.totalFrames;
       }
       
-      override public function PopulateEntry(aInfoObj:Object) : *
+      override public function PopulateEntry(param1:Object) : *
       {
-         Value_tf.text = "$$ItemLevel " + aInfoObj.itemLevel;
-         this.Durability_mc.gotoAndStop(Math.min(aInfoObj.legendaryMods + 1,this.m_DurabilityFrames));
+         Value_tf.text = "$$ItemLevel " + param1.itemLevel;
+         this.Durability_mc.gotoAndStop(Math.min(param1.legendaryMods + 1,this.m_DurabilityFrames));
       }
    }
 }

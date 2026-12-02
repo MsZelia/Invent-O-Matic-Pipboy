@@ -27,38 +27,38 @@ package
          TextFieldEx.setTextAutoSize(textField,TextFieldEx.TEXTAUTOSZ_SHRINK);
       }
       
-      override public function SetEntryText(aEntryObject:Object, astrTextOption:String) : *
+      override public function SetEntryText(param1:Object, param2:String) : *
       {
-         var frameSuffix:String = aEntryObject.canEquip ? "" : "CantEquip";
-         gotoAndStop(selected ? "selected" + frameSuffix : "unselected" + frameSuffix);
-         textField.text = aEntryObject.text;
-         var textFieldWidthDelta:* = 0;
-         var numIcons:* = 0;
+         var _loc3_:String = param1.canEquip ? "" : "CantEquip";
+         gotoAndStop(selected ? "selected" + _loc3_ : "unselected" + _loc3_);
+         textField.text = param1.text;
+         var _loc4_:* = 0;
+         var _loc5_:* = 0;
          if(this.SearchIcon_mc != null)
          {
             this.SearchIcon_mc.gotoAndStop(selected ? "selected" : "unselected");
-            this.SearchIcon_mc.visible = aEntryObject.taggedForSearch;
-            if(numIcons > 0)
+            this.SearchIcon_mc.visible = param1.taggedForSearch;
+            if(_loc5_ > 0)
             {
-               textFieldWidthDelta += this.SearchIcon_mc.width / 2 + ICON_OFFSET;
+               _loc4_ += this.SearchIcon_mc.width / 2 + ICON_OFFSET;
             }
          }
-         textField.width = this.m_BaseTextFieldWidth - textFieldWidthDelta;
+         textField.width = this.m_BaseTextFieldWidth - _loc4_;
          GlobalFunc.SetText(textField,textField.text,false,false,true);
-         if(aEntryObject.count != 1 || aEntryObject.componentFormID != null)
+         if(param1.count != 1 || param1.componentFormID != null)
          {
-            textField.appendText(" (" + aEntryObject.count + ")");
+            textField.appendText(" (" + param1.count + ")");
          }
          GlobalFunc.SetText(textField,textField.text,false);
-         var rightTextX:Number = this.textField.getLineMetrics(0).width + this.textField.x + TEXT_PADDING;
+         var _loc6_:Number = this.textField.getLineMetrics(0).width + this.textField.x + TEXT_PADDING;
          if(this.EquipIcon_mc != null)
          {
-            this.EquipIcon_mc.visible = aEntryObject.EquipState > 0;
+            this.EquipIcon_mc.visible = param1.EquipState > 0;
          }
          if(this.SearchIcon_mc != null && this.SearchIcon_mc.visible)
          {
-            this.SearchIcon_mc.x = rightTextX;
-            rightTextX += this.SearchIcon_mc.width / 2 + ICON_OFFSET;
+            this.SearchIcon_mc.x = _loc6_;
+            _loc6_ += this.SearchIcon_mc.width / 2 + ICON_OFFSET;
          }
       }
       

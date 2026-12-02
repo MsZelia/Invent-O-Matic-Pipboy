@@ -146,9 +146,11 @@ package
          stage.focus = this.m_ShowingQuantity ? this.m_QuantityMenu : (this.m_ComponentViewMode ? this.ComponentList_mc : this.List_mc);
       }
       
-      override public function processProvider(aData:Object, aType:uint = 0) : void
+      override public function processProvider(param1:Object, param2:uint = 0) : void
       {
          var selectedIndex:uint = 0;
+         var aData:Object = param1;
+         var aType:uint = param2;
          if(aData.AutoScrollItemCard)
          {
             this.ItemCardScrollable_mc.AllowAutoScroll = aData.AutoScrollItemCard;
@@ -166,11 +168,11 @@ package
                }
                stage.focus = this.m_ShowingQuantity ? this.m_QuantityMenu : (this.m_ComponentViewMode ? this.ComponentList_mc : this.List_mc);
                selectedIndex = Math.max(this.List_mc.selectedIndex,0);
-               this.m_InventoryList.forEach(function(item:Object, index:int, array:Array):void
+               this.m_InventoryList.forEach(function(param1:Object, param2:int, param3:Array):void
                {
-                  if(Boolean(item) && item.ItemHandle == aData.SelectedHandle)
+                  if(Boolean(param1) && param1.ItemHandle == aData.SelectedHandle)
                   {
-                     selectedIndex = index;
+                     selectedIndex = param2;
                   }
                });
                if(this.m_InventoryList.length <= 0)
@@ -218,7 +220,7 @@ package
          }
       }
       
-      override public function onAddedToStage(aEvent:Event) : void
+      override public function onAddedToStage(param1:Event) : void
       {
          this.List_mc.addEventListener(BSScrollingList.SELECTION_CHANGE,this.onListSelectionChange);
          this.List_mc.addEventListener(BSScrollingList.ITEM_PRESS,this.onItemPressed);
@@ -226,14 +228,14 @@ package
          this.ComponentList_mc.addEventListener(BSScrollingList.ITEM_PRESS,this.onItemPressed);
       }
       
-      override public function SetVisibility(aVisible:Boolean) : void
+      override public function SetVisibility(param1:Boolean) : void
       {
-         this.ItemCardScrollable_mc.DisableInput = !aVisible;
-         this.ItemCardScrollableMini_mc.DisableInput = !aVisible;
-         super.SetVisibility(aVisible);
+         this.ItemCardScrollable_mc.DisableInput = !param1;
+         this.ItemCardScrollableMini_mc.DisableInput = !param1;
+         super.SetVisibility(param1);
       }
       
-      private function onListSelectionChange(aEvent:Event) : void
+      private function onListSelectionChange(param1:Event) : void
       {
          if(this.List_mc.selectedEntry)
          {
@@ -252,7 +254,7 @@ package
          }
       }
       
-      private function onItemPressed(aEvent:Event) : void
+      private function onItemPressed(param1:Event) : void
       {
          this.selectItem();
       }
@@ -296,7 +298,7 @@ package
          BSUIDataManager.dispatchEvent(new CustomEvent(NewPipBoyShared.INV_TOGGLE_COMPONENT_VIEW,{"componentView":this.m_ComponentViewMode}));
       }
       
-      private function onComponentListSelectionChange(aEvent:Event) : void
+      private function onComponentListSelectionChange(param1:Event) : void
       {
          if(this.ComponentList_mc.selectedEntry)
          {
@@ -311,17 +313,17 @@ package
          this.ComponentOwnersList_mc.InvalidateData();
       }
       
-      private function showQuantity(aCount:uint) : *
+      private function showQuantity(param1:uint) : *
       {
-         var weightData:Object = null;
-         var overWeight:* = false;
+         var _loc2_:Object = null;
+         var _loc3_:* = false;
          if(!this.m_ShowingQuantity)
          {
-            this.m_QuantityMenu = new QuantityMenuNEW(aCount);
+            this.m_QuantityMenu = new QuantityMenuNEW(param1);
             addEventListener(QuantityMenuNEW.QUANTITY_CHANGED,this.onQuantityModified);
-            weightData = BSUIDataManager.GetDataFromClient("PipBoyINVFooterProvider").data;
-            overWeight = weightData.CurrentWeight >= weightData.AbsoluteWeightLimit;
-            this.m_QuantityMenu.Header_tf.text = overWeight && this.m_CanDestroyCurrentItem ? "$DESTROY" : "$DROP";
+            _loc2_ = BSUIDataManager.GetDataFromClient("PipBoyINVFooterProvider").data;
+            _loc3_ = _loc2_.CurrentWeight >= _loc2_.AbsoluteWeightLimit;
+            this.m_QuantityMenu.Header_tf.text = _loc3_ && this.m_CanDestroyCurrentItem ? "$DESTROY" : "$DROP";
             this.List_mc.disableInput_Inspectable = true;
             this.ComponentList_mc.disableInput_Inspectable = true;
             this.ItemCardScrollable_mc.DisableInput = true;
@@ -357,59 +359,60 @@ package
          }
       }
       
-      private function onQuantityModified(aEvent:Event) : *
+      private function onQuantityModified(param1:Event) : *
       {
          GlobalFunc.PlayMenuSound("UIMenuQuantity");
       }
       
-      override public function SetPlatform(auiPlatform:uint, abPS3Switch:Boolean, auiController:uint, auiKeyboard:uint) : void
+      override public function SetPlatform(param1:uint, param2:Boolean, param3:uint, param4:uint) : void
       {
-         this.List_mc.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
-         this.ComponentList_mc.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
-         this.ComponentOwnersList_mc.SetPlatform(auiPlatform,abPS3Switch,auiController,auiKeyboard);
+         this.List_mc.SetPlatform(param1,param2,param3,param4);
+         this.ComponentList_mc.SetPlatform(param1,param2,param3,param4);
+         this.ComponentOwnersList_mc.SetPlatform(param1,param2,param3,param4);
       }
       
-      override public function ProcessRightThumbstickInput(auiDirection:uint) : Boolean
+      override public function ProcessRightThumbstickInput(param1:uint) : Boolean
       {
          if(Boolean(this.ItemCardScrollable_mc) && this.ItemCardScrollable_mc.visible)
          {
-            this.ItemCardScrollable_mc.ProcessRightThumbstickInput(auiDirection);
+            this.ItemCardScrollable_mc.ProcessRightThumbstickInput(param1);
          }
          else if(Boolean(this.ItemCardScrollableMini_mc) && this.ItemCardScrollableMini_mc.visible)
          {
-            this.ItemCardScrollableMini_mc.ProcessRightThumbstickInput(auiDirection);
+            this.ItemCardScrollableMini_mc.ProcessRightThumbstickInput(param1);
          }
          return true;
       }
       
-      override public function ProcessUserEvent(strEventName:String) : Boolean
+      override public function ProcessUserEvent(param1:String) : Boolean
       {
          var bhandled:* = this.__betterInventoryLoader.content;
          if(bhandled)
          {
-            if(bhandled.ProcessUserEvent(strEventName,false))
+            if(bhandled.ProcessUserEvent(param1,false))
             {
                return true;
             }
          }
          bhandled = false;
-         var convertedString:String = null;
+         var _loc3_:String = null;
+         var _loc2_:Boolean = false;
          if(this.m_ShowingQuantity)
          {
-            convertedString = strEventName;
-            if(strEventName == "MoveCamp")
+            _loc3_ = param1;
+            if(param1 == "MoveCamp")
             {
-               convertedString = "LShoulder";
+               _loc3_ = "LShoulder";
             }
-            else if(strEventName == "ShowOnMap")
+            else if(param1 == "ShowOnMap")
             {
-               convertedString = "RShoulder";
+               _loc3_ = "RShoulder";
             }
-            bhandled = this.m_QuantityMenu.ProcessUserEvent(convertedString,false);
+            _loc2_ = this.m_QuantityMenu.ProcessUserEvent(_loc3_,false);
          }
-         if(!bhandled)
+         if(!_loc2_)
          {
-            switch(strEventName)
+            switch(param1)
             {
                case "Accept":
                   if(this.m_ShowingQuantity)
@@ -423,7 +426,7 @@ package
                      }
                      this.hideQuantity();
                   }
-                  bhandled = true;
+                  _loc2_ = true;
                   break;
                case "Drop":
                   if(!this.m_ComponentViewMode && this.List_mc.selectedEntry && (this.m_CanDestroyCurrentItem || this.m_CanDropCurrentItem))
@@ -447,14 +450,14 @@ package
                            }));
                         }
                      }
-                     bhandled = true;
+                     _loc2_ = true;
                   }
                   break;
                case "ShowOnMap":
                   if(CurrentTabIndex == NewPipBoyShared.INV_TAB_JUNK)
                   {
                      this.toggleComponentViewMode();
-                     bhandled = true;
+                     _loc2_ = true;
                   }
                   else
                   {
@@ -478,7 +481,7 @@ package
                   BSUIDataManager.dispatchEvent(new CustomEvent(NewPipBoyShared.INV_INSPECT_ITEM,{"ID":SelectedID}));
             }
          }
-         return bhandled;
+         return _loc2_;
       }
    }
 }

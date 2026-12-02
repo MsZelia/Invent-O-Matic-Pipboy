@@ -18,14 +18,14 @@ package
          super();
       }
       
-      public static function IsEntryValid(aEntryObj:Object) : Boolean
+      public static function IsEntryValid(param1:Object) : Boolean
       {
-         return aEntryObj.currentHealth != -1;
+         return param1.currentHealth != -1;
       }
       
-      override public function PopulateEntry(aInfoObj:Object) : *
+      override public function PopulateEntry(param1:Object) : *
       {
-         GlobalFunc.updateConditionMeter(this.ConditionMeter_mc,aInfoObj.currentHealth,aInfoObj.maximumHealth,aInfoObj.durability);
+         GlobalFunc.updateConditionMeter(this.ConditionMeter_mc,param1.currentHealth,param1.maximumHealth,param1.durability);
       }
    }
 }

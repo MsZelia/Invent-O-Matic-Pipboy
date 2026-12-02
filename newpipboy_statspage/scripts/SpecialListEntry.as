@@ -3,7 +3,7 @@ package
    import Shared.AS3.BSScrollingListEntry;
    import flash.text.TextField;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol234")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol237")]
    public class SpecialListEntry extends BSScrollingListEntry
    {
       
@@ -17,24 +17,24 @@ package
          addFrameScript(0,this.frame1,1,this.frame2);
       }
       
-      override public function SetEntryText(aEntryObject:Object, astrTextOption:String) : *
+      override public function SetEntryText(param1:Object, param2:String) : *
       {
          gotoAndStop(selected ? "selected" : "unselected");
-         this.Name_tf.text = aEntryObject.Type;
-         var valueText:* = "";
-         if(aEntryObject.isBonus != 0)
+         this.Name_tf.text = param1.Type;
+         var _loc3_:* = "";
+         if(param1.isBonus != 0)
          {
-            if(aEntryObject.isBonus < 0)
+            if(param1.isBonus < 0)
             {
-               valueText += "( - ) ";
+               _loc3_ += "( - ) ";
             }
-            else if(aEntryObject.isBonus > 0)
+            else if(param1.isBonus > 0)
             {
-               valueText += "( + ) ";
+               _loc3_ += "( + ) ";
             }
          }
-         valueText += aEntryObject.Score.toString();
-         this.Value_tf.text = valueText;
+         _loc3_ += param1.Score.toString();
+         this.Value_tf.text = _loc3_;
       }
       
       internal function frame1() : *

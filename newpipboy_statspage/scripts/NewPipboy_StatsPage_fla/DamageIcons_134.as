@@ -2,11 +2,11 @@ package NewPipboy_StatsPage_fla
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol209")]
-   public dynamic class HotkeyIcons_White_40 extends MovieClip
+   [Embed(source="/_assets/assets.swf", symbol="symbol46")]
+   public dynamic class DamageIcons_134 extends MovieClip
    {
       
-      public function HotkeyIcons_White_40()
+      public function DamageIcons_134()
       {
          super();
          addFrameScript(0,this.frame1);

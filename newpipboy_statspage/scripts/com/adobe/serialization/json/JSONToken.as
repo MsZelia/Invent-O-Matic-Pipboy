@@ -9,17 +9,17 @@ package com.adobe.serialization.json
       
       public var value:Object;
       
-      public function JSONToken(type:int = -1, value:Object = null)
+      public function JSONToken(param1:int = -1, param2:Object = null)
       {
          super();
-         this.type = type;
-         this.value = value;
+         this.type = param1;
+         this.value = param2;
       }
       
-      internal static function create(type:int = -1, value:Object = null) : JSONToken
+      internal static function create(param1:int = -1, param2:Object = null) : JSONToken
       {
-         token.type = type;
-         token.value = value;
+         token.type = param1;
+         token.value = param2;
          return token;
       }
    }

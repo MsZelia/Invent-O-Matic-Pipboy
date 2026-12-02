@@ -41,82 +41,82 @@ package Shared.AS3
          this.menuLoader = new Loader();
       }
       
-      private function getIconClip(aIcon:String, aPathPrefix:String = "", defaultIcon:String = null) : MovieClip
+      private function getIconClip(param1:String, param2:String = "", param3:String = null) : MovieClip
       {
-         var iconObject:Object = null;
-         var iconInstance:MovieClip = null;
-         if(defaultIcon != null && (aIcon == null || aIcon.length <= 0))
+         var _loc4_:Object = null;
+         var _loc5_:MovieClip = null;
+         if(param3 != null && (param1 == null || param1.length <= 0))
          {
-            aIcon = defaultIcon;
+            param1 = param3;
          }
-         if(aIcon != null && aIcon.length > 0)
+         if(param1 != null && param1.length > 0)
          {
             this.forceUnload();
-            if(ApplicationDomain.currentDomain.hasDefinition(aIcon))
+            if(ApplicationDomain.currentDomain.hasDefinition(param1))
             {
-               iconObject = getDefinitionByName(aIcon) as Class;
-               if(iconObject != null)
+               _loc4_ = getDefinitionByName(param1) as Class;
+               if(_loc4_ != null)
                {
-                  return new iconObject() as MovieClip;
+                  return new _loc4_() as MovieClip;
                }
             }
             else
             {
-               this.SWFLoad(aPathPrefix + aIcon);
+               this.SWFLoad(param2 + param1);
             }
          }
          return null;
       }
       
-      public function setContainerIconClip(aIcon:String, aPathPrefix:String = "", aDefaultIcon:String = null) : MovieClip
+      public function setContainerIconClip(param1:String, param2:String = "", param3:String = null) : MovieClip
       {
-         var iconInstance:MovieClip = this.getIconClip(aIcon,aPathPrefix,aDefaultIcon);
-         if(iconInstance != null)
+         var _loc4_:MovieClip = this.getIconClip(param1,param2,param3);
+         if(_loc4_ != null)
          {
-            addChild(iconInstance);
-            iconInstance.scaleX = this.ClipScale;
-            iconInstance.scaleY = this.ClipScale;
+            addChild(_loc4_);
+            _loc4_.scaleX = this.ClipScale;
+            _loc4_.scaleY = this.ClipScale;
             if(this.ClipWidth != 0)
             {
-               iconInstance.width = this.ClipWidth;
+               _loc4_.width = this.ClipWidth;
             }
             if(this.ClipHeight != 0)
             {
-               iconInstance.height = this.ClipHeight;
+               _loc4_.height = this.ClipHeight;
             }
-            iconInstance.x += this.ClipXOffset;
-            iconInstance.y += this.ClipYOffset;
+            _loc4_.x += this.ClipXOffset;
+            _loc4_.y += this.ClipYOffset;
          }
          else
          {
-            trace("Invalid Icon: Could not find image for path \'" + aIcon + "\'");
+            trace("Invalid Icon: Could not find image for path \'" + param1 + "\'");
          }
-         return iconInstance;
+         return _loc4_;
       }
       
-      public function set clipAlpha(aClipAlpha:Number) : *
+      public function set clipAlpha(param1:Number) : *
       {
-         this.ClipAlpha = aClipAlpha;
+         this.ClipAlpha = param1;
       }
       
-      public function set clipScale(aClipScale:Number) : *
+      public function set clipScale(param1:Number) : *
       {
-         this.ClipScale = aClipScale;
+         this.ClipScale = param1;
       }
       
-      public function set clipRotation(aClipRotation:Number) : *
+      public function set clipRotation(param1:Number) : *
       {
-         this.ClipRotation = aClipRotation;
+         this.ClipRotation = param1;
       }
       
-      public function set clipWidth(aClipWidth:Number) : *
+      public function set clipWidth(param1:Number) : *
       {
-         this.ClipWidth = aClipWidth;
+         this.ClipWidth = param1;
       }
       
-      public function set clipHeight(aClipHeight:Number) : *
+      public function set clipHeight(param1:Number) : *
       {
-         this.ClipHeight = aClipHeight;
+         this.ClipHeight = param1;
       }
       
       public function get clipWidth() : Number
@@ -134,9 +134,9 @@ package Shared.AS3
          return this.ClipScale;
       }
       
-      public function set clipYOffset(aOffset:Number) : *
+      public function set clipYOffset(param1:Number) : *
       {
-         this.ClipYOffset = aOffset;
+         this.ClipYOffset = param1;
       }
       
       public function get clipYOffset() : Number
@@ -144,9 +144,9 @@ package Shared.AS3
          return this.ClipYOffset;
       }
       
-      public function set clipXOffset(aOffset:Number) : *
+      public function set clipXOffset(param1:Number) : *
       {
-         this.ClipXOffset = aOffset;
+         this.ClipXOffset = param1;
       }
       
       public function get clipXOffset() : Number
@@ -154,9 +154,9 @@ package Shared.AS3
          return this.ClipXOffset;
       }
       
-      public function set centerClip(aCenterClip:Boolean) : *
+      public function set centerClip(param1:Boolean) : *
       {
-         this.CenterClip = aCenterClip;
+         this.CenterClip = param1;
       }
       
       public function get centerClip() : Boolean
@@ -172,7 +172,7 @@ package Shared.AS3
          }
       }
       
-      public function SWFLoad(astrMenuName:String) : void
+      public function SWFLoad(param1:String) : void
       {
          try
          {
@@ -185,19 +185,19 @@ package Shared.AS3
          {
             this.SWFUnload(this.SWF);
          }
-         var menuLoadRequest:URLRequest = new URLRequest(astrMenuName + ".swf");
+         var _loc2_:URLRequest = new URLRequest(param1 + ".swf");
          this.menuLoader.contentLoaderInfo.addEventListener(Event.COMPLETE,this.onMenuLoadComplete);
          this.menuLoader.contentLoaderInfo.addEventListener(IOErrorEvent.IO_ERROR,this._ioErrorEventHandler,false,0,true);
-         this.menuLoader.load(menuLoadRequest);
+         this.menuLoader.load(_loc2_);
       }
       
-      public function SWFLoadAlt(astrMenuName1:String, astrMenuName2:String) : *
+      public function SWFLoadAlt(param1:String, param2:String) : *
       {
-         this.AltMenuName = astrMenuName2;
-         this.SWFLoad(astrMenuName1);
+         this.AltMenuName = param2;
+         this.SWFLoad(param1);
       }
       
-      private function _ioErrorEventHandler(e:IOErrorEvent) : *
+      private function _ioErrorEventHandler(param1:IOErrorEvent) : *
       {
          if(this.AltMenuName.length > 0)
          {
@@ -209,9 +209,9 @@ package Shared.AS3
          }
       }
       
-      public function onMenuLoadComplete(loadCompleteEvent:Event) : void
+      public function onMenuLoadComplete(param1:Event) : void
       {
-         this.SWF = loadCompleteEvent.currentTarget.content;
+         this.SWF = param1.currentTarget.content;
          addChild(this.SWF);
          this.SWF.scaleX = this.ClipScale;
          this.SWF.scaleY = this.ClipScale;
@@ -233,10 +233,10 @@ package Shared.AS3
          this.SWF.y += this.ClipYOffset;
       }
       
-      public function SWFUnload(arUnloadObj:DisplayObject) : void
+      public function SWFUnload(param1:DisplayObject) : void
       {
-         removeChild(arUnloadObj);
-         arUnloadObj.loaderInfo.loader.unload();
+         removeChild(param1);
+         param1.loaderInfo.loader.unload();
          this.SWF = null;
       }
    }

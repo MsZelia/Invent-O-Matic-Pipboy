@@ -2,11 +2,11 @@ package NewPipboy_StatsPage_fla
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol64")]
-   public dynamic class DamageIcons_112 extends MovieClip
+   [Embed(source="/_assets/assets.swf", symbol="symbol250")]
+   public dynamic class WeaponArmorHolder_34 extends MovieClip
    {
       
-      public function DamageIcons_112()
+      public function WeaponArmorHolder_34()
       {
          super();
          addFrameScript(0,this.frame1);

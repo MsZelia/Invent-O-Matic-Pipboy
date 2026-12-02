@@ -5,7 +5,7 @@ package
    import flash.display.MovieClip;
    import flash.text.TextField;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol254")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol260")]
    public class StatsPage_StatusTab extends IPipBoyTab
    {
       
@@ -57,54 +57,59 @@ package
          this.ConditionBoy_mc.isMenuInstance = true;
       }
       
-      public function setSharedInfo(aData:*) : void
+      public function setSharedInfo(param1:*) : void
       {
-         this.Torso_Meter.SetMeter(aData.CurrentHP,0,aData.MaxHP);
+         this.Torso_Meter.SetMeter(param1.CurrentHP,0,param1.MaxHP);
       }
       
-      override public function processProvider(aData:Object, aType:uint) : void
+      override public function processProvider(param1:Object, param2:uint) : void
       {
-         this.m_Data = aData;
+         this.m_Data = param1;
          this.setDisplay();
+      }
+      
+      override public function OnEntry() : void
+      {
+         stage.focus = this;
       }
       
       private function setDisplay() : void
       {
-         var info:Object = null;
-         var damageTypes:Object = null;
-         var newWidget:NewActiveEffectsWidget = null;
+         var _loc2_:Object = null;
+         var _loc3_:Object = null;
+         var _loc6_:NewActiveEffectsWidget = null;
          this.setName(this.m_Data.baseName,this.m_Data.prefix,this.m_Data.suffix);
          while(this.ActiveEffects_mc.numChildren > 0)
          {
             this.ActiveEffects_mc.removeChildAt(0);
          }
          this.m_ShownEffectIconTypes = new Array();
-         var accumY:Number = 0;
-         for each(info in this.m_Data.ActiveEffects)
+         var _loc1_:Number = 0;
+         for each(_loc2_ in this.m_Data.ActiveEffects)
          {
-            if(this.m_ShownEffectIconTypes.indexOf(info.type) == -1 && this.ActiveEffects_mc.numChildren < MAX_SIMPLE_EFFECTS)
+            if(this.m_ShownEffectIconTypes.indexOf(_loc2_.type) == -1 && this.ActiveEffects_mc.numChildren < MAX_SIMPLE_EFFECTS)
             {
-               newWidget = new NewActiveEffectsWidget();
-               newWidget.showingEffects = false;
-               newWidget.showingTimer = info.hasDuration;
-               newWidget.percentage = info.percentage;
-               newWidget.EffectType = info.type;
-               newWidget.SetWidgetInfo(this.m_Data.ActiveEffects);
-               switch(info.plusMinus)
+               _loc6_ = new NewActiveEffectsWidget();
+               _loc6_.showingEffects = false;
+               _loc6_.showingTimer = _loc2_.hasDuration;
+               _loc6_.percentage = _loc2_.percentage;
+               _loc6_.EffectType = _loc2_.type;
+               _loc6_.SetWidgetInfo(this.m_Data.ActiveEffects);
+               switch(_loc2_.plusMinus)
                {
                   case -1:
-                     GlobalFunc.SetText(newWidget.PlusMinus_tf,"( - )",false);
+                     GlobalFunc.SetText(_loc6_.PlusMinus_tf,"( - )",false);
                      break;
                   case 1:
-                     GlobalFunc.SetText(newWidget.PlusMinus_tf,"( + )",false);
+                     GlobalFunc.SetText(_loc6_.PlusMinus_tf,"( + )",false);
                      break;
                   default:
-                     GlobalFunc.SetText(newWidget.PlusMinus_tf,"",false);
+                     GlobalFunc.SetText(_loc6_.PlusMinus_tf,"",false);
                }
-               this.m_ShownEffectIconTypes.push(info.type);
-               this.ActiveEffects_mc.addChild(newWidget);
-               newWidget.y = accumY;
-               accumY += newWidget.height + EFFECT_SPACING;
+               this.m_ShownEffectIconTypes.push(_loc2_.type);
+               this.ActiveEffects_mc.addChild(_loc6_);
+               _loc6_.y = _loc1_;
+               _loc1_ += _loc6_.height + EFFECT_SPACING;
             }
          }
          this.Head_Meter.SetMeter(this.m_Data.HeadHealthCurrent,0,100);
@@ -113,34 +118,34 @@ package
          this.LLeg_Meter.SetMeter(this.m_Data.LeftLegHealthCurrent,0,100);
          this.RLeg_Meter.SetMeter(this.m_Data.RightLegHealthCurrent,0,100);
          this.ConditionBoy_mc.SetData(this.m_Data.ConditionBoy);
-         damageTypes = this.m_Data.DamageTypes;
-         if(damageTypes)
+         _loc3_ = this.m_Data.DamageTypes;
+         if(_loc3_)
          {
-            this.DMGWidget_mc.redraw(true,[damageTypes.Physical,damageTypes.Poison,damageTypes.Fire,damageTypes.Energy,damageTypes.Frost,damageTypes.Rad,damageTypes.Bleed]);
+            this.DMGWidget_mc.redraw(true,[_loc3_.Physical,_loc3_.Poison,_loc3_.Fire,_loc3_.Energy,_loc3_.Frost,_loc3_.Rad,_loc3_.Bleed]);
          }
-         var resistTypes:Object = this.m_Data.ResistTypes;
-         if(resistTypes)
+         var _loc4_:Object = this.m_Data.ResistTypes;
+         if(_loc4_)
          {
-            this.DRWidget_mc.redraw(false,[resistTypes.Physical,resistTypes.Poison,resistTypes.Fire,resistTypes.Energy,resistTypes.Frost,resistTypes.Rad,resistTypes.Bleed]);
+            this.DRWidget_mc.redraw(false,[_loc4_.Physical,_loc4_.Poison,_loc4_.Fire,_loc4_.Energy,_loc4_.Frost,_loc4_.Rad,_loc4_.Bleed]);
          }
-         var widgetStartX:Number = (PIPBOY_WIDTH - (this.DMGWidget_mc.width + this.DRWidget_mc.width + INTERSTITIAL)) / 2;
-         this.DMGWidget_mc.x = widgetStartX;
+         var _loc5_:Number = (PIPBOY_WIDTH - (this.DMGWidget_mc.width + this.DRWidget_mc.width + INTERSTITIAL)) / 2;
+         this.DMGWidget_mc.x = _loc5_;
          this.DRWidget_mc.x = this.DMGWidget_mc.x + this.DMGWidget_mc.width + INTERSTITIAL;
       }
       
-      private function setName(aBase:String, aPrefix:String, aSuffix:String) : void
+      private function setName(param1:String, param2:String, param3:String) : void
       {
-         this.Name_tf.text = aBase;
-         if(aPrefix != "" || aSuffix != "")
+         this.Name_tf.text = param1;
+         if(param2 != "" || param3 != "")
          {
             this.Name_tf.appendText(GlobalFunc.CUSTOM_TITLE_DIVIDER);
-            if(aPrefix != "")
+            if(param2 != "")
             {
-               this.Name_tf.appendText(" " + aPrefix);
+               this.Name_tf.appendText(" " + param2);
             }
-            if(aSuffix != "")
+            if(param3 != "")
             {
-               this.Name_tf.appendText(" " + aSuffix);
+               this.Name_tf.appendText(" " + param3);
             }
          }
          GlobalFunc.TruncateSingleLineText(this.Name_tf);

@@ -2,7 +2,7 @@ package
 {
    import Shared.AS3.BSSlider;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol261")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol267")]
    public dynamic class VHSmallSlider extends BSSlider
    {
       

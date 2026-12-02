@@ -3,7 +3,7 @@ package
    import flash.display.MovieClip;
    import flash.text.TextField;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol215")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol216")]
    public class NewActiveEffectsWidget extends MovieClip
    {
       
@@ -45,53 +45,53 @@ package
          this.m_OriginalHeight = this.height;
       }
       
-      public function set EffectType(aVal:String) : void
+      public function set EffectType(param1:String) : void
       {
-         this.m_EffectType = aVal;
+         this.m_EffectType = param1;
       }
       
-      public function set showingEffects(aVal:Boolean) : *
+      public function set showingEffects(param1:Boolean) : *
       {
-         this.m_ShowingEffects = aVal;
+         this.m_ShowingEffects = param1;
       }
       
-      public function set showingTimer(aVal:Boolean) : *
+      public function set showingTimer(param1:Boolean) : *
       {
-         this.m_ShowingTimer = aVal;
+         this.m_ShowingTimer = param1;
       }
       
-      public function set percentage(aText:String) : *
+      public function set percentage(param1:String) : *
       {
-         this.IconText_tf.text = aText;
-         this.IconText_tf.visible = aText != "";
+         this.IconText_tf.text = param1;
+         this.IconText_tf.visible = param1 != "";
       }
       
-      public function SetWidgetInfo(aEffects:Array) : void
+      public function SetWidgetInfo(param1:Array) : void
       {
-         var sourceInfo:Object = null;
-         var newEntry:NewActiveEffectsEntry = null;
+         var _loc4_:Object = null;
+         var _loc5_:NewActiveEffectsEntry = null;
          this.m_EntryClips.splice(0,this.m_EntryClips.length);
          while(this.EntryHolder_mc.numChildren > 0)
          {
             this.EntryHolder_mc.removeChildAt(0);
          }
          this.m_ShowingTimer = false;
-         var name:String = "";
-         var accumY:Number = 0;
-         if(Boolean(aEffects) && this.m_ShowingEffects)
+         var _loc2_:String = "";
+         var _loc3_:Number = 0;
+         if(Boolean(param1) && this.m_ShowingEffects)
          {
-            for each(sourceInfo in aEffects)
+            for each(_loc4_ in param1)
             {
-               if(sourceInfo.IconType == this.m_EffectType)
+               if(_loc4_.IconType == this.m_EffectType)
                {
-                  newEntry = new NewActiveEffectsEntry();
-                  this.m_ShowingTimer = sourceInfo.TimeRemainingLabel != "";
-                  this.IconText_tf.visible = sourceInfo.IconLabel != "";
-                  this.IconText_tf.text = sourceInfo.IconLabel;
-                  newEntry.y = accumY;
-                  newEntry.SetEffects(sourceInfo.EffectEntriesA,sourceInfo.Name,sourceInfo.TimeRemainingLabel);
-                  this.EntryHolder_mc.addChild(newEntry);
-                  accumY += newEntry.height;
+                  _loc5_ = new NewActiveEffectsEntry();
+                  this.m_ShowingTimer = _loc4_.TimeRemainingLabel != "";
+                  this.IconText_tf.visible = _loc4_.IconLabel != "";
+                  this.IconText_tf.text = _loc4_.IconLabel;
+                  _loc5_.y = _loc3_;
+                  _loc5_.SetEffects(_loc4_.EffectEntriesA,_loc4_.Name,_loc4_.TimeRemainingLabel);
+                  this.EntryHolder_mc.addChild(_loc5_);
+                  _loc3_ += _loc5_.height;
                }
             }
             this.EffectsBackground_mc.height = this.EntryHolder_mc.height + this.EFFECT_BG_SPACING;

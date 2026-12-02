@@ -30,19 +30,19 @@ package Shared.AS3
          return this.m_RootNode;
       }
       
-      public function set allowMultipleExpandedCategories(newValue:Boolean) : *
+      public function set allowMultipleExpandedCategories(param1:Boolean) : *
       {
-         this.m_OverrideAllowMultipleExpandedCategories = newValue;
+         this.m_OverrideAllowMultipleExpandedCategories = param1;
       }
       
-      public function set collapseChildrenWhenCollapsingNode(newValue:Boolean) : *
+      public function set collapseChildrenWhenCollapsingNode(param1:Boolean) : *
       {
-         this.m_OverrideCollapseChildrenWhenCollapsingNode = newValue;
+         this.m_OverrideCollapseChildrenWhenCollapsingNode = param1;
       }
       
-      public function set supportBackAsGoToParent(newValue:Boolean) : *
+      public function set supportBackAsGoToParent(param1:Boolean) : *
       {
-         this.m_OverrideSupportBackAsGoToParent = newValue;
+         this.m_OverrideSupportBackAsGoToParent = param1;
       }
       
       public function buildEntries() : *
@@ -53,196 +53,199 @@ package Shared.AS3
          InvalidateData();
       }
       
-      private function buildEntriesRecursive(aNode:BSCollapsingListNode) : *
+      private function buildEntriesRecursive(param1:BSCollapsingListNode) : *
       {
-         var child:BSCollapsingListNode = null;
-         for each(child in aNode.children)
+         var _loc2_:BSCollapsingListNode = null;
+         for each(_loc2_ in param1.children)
          {
-            this.processOverrides(child);
-            child.itemIndex = entryList.length;
-            entryList.push(child);
-            if(child.isCategory())
+            this.processOverrides(_loc2_);
+            _loc2_.itemIndex = entryList.length;
+            entryList.push(_loc2_);
+            if(_loc2_.isCategory())
             {
-               this.buildEntriesRecursive(child);
+               this.buildEntriesRecursive(_loc2_);
             }
          }
       }
       
-      private function processOverrides(aNode:BSCollapsingListNode) : *
+      private function processOverrides(param1:BSCollapsingListNode) : *
       {
          if(this.m_OverrideAllowMultipleExpandedCategories != null)
          {
-            aNode.allowMultipleExpandedCategories = this.m_OverrideAllowMultipleExpandedCategories;
+            param1.allowMultipleExpandedCategories = this.m_OverrideAllowMultipleExpandedCategories;
          }
          if(this.m_OverrideCollapseChildrenWhenCollapsingNode != null)
          {
-            aNode.collapseSubWhenCollapsing = this.m_OverrideCollapseChildrenWhenCollapsingNode;
+            param1.collapseSubWhenCollapsing = this.m_OverrideCollapseChildrenWhenCollapsingNode;
          }
          if(this.m_OverrideSupportBackAsGoToParent != null)
          {
-            aNode.validBackTarget = this.m_OverrideSupportBackAsGoToParent;
+            param1.validBackTarget = this.m_OverrideSupportBackAsGoToParent;
          }
       }
       
-      public function goToNode(aFilterFunction:Function) : *
+      public function goToNode(param1:Function) : *
       {
-         var newIndex:* = this.goToNodeRecursive(this.m_RootNode,aFilterFunction);
-         if(newIndex >= 0)
+         var _loc2_:* = this.goToNodeRecursive(this.m_RootNode,param1);
+         if(_loc2_ >= 0)
          {
-            selectedIndex = newIndex;
+            selectedIndex = _loc2_;
          }
       }
       
-      private function goToNodeRecursive(aNode:BSCollapsingListNode, aFilterFunction:Function) : int
+      private function goToNodeRecursive(param1:BSCollapsingListNode, param2:Function) : int
       {
-         var child:BSCollapsingListNode = null;
-         var index:int = -1;
-         if(aFilterFunction(aNode))
+         var _loc4_:BSCollapsingListNode = null;
+         var _loc3_:int = -1;
+         if(param2(param1))
          {
-            index = int(aNode.itemIndex);
+            _loc3_ = int(param1.itemIndex);
          }
          else
          {
-            for each(child in aNode.children)
+            for each(_loc4_ in param1.children)
             {
-               if(child.isCategory())
+               if(_loc4_.isCategory())
                {
-                  index = this.goToNodeRecursive(child,aFilterFunction);
-                  if(index >= 0)
+                  _loc3_ = this.goToNodeRecursive(_loc4_,param2);
+                  if(_loc3_ >= 0)
                   {
-                     child.expand();
+                     _loc4_.expand();
                      break;
                   }
                }
-               else if(aFilterFunction(child))
+               else if(param2(_loc4_))
                {
-                  index = int(child.itemIndex);
+                  _loc3_ = int(_loc4_.itemIndex);
                   break;
                }
             }
          }
-         return index;
+         return _loc3_;
       }
       
-      public function findNode(aFilterFunction:Function) : BSCollapsingListNode
+      public function findNode(param1:Function) : BSCollapsingListNode
       {
-         return this.findNodeRecursive(this.m_RootNode,aFilterFunction);
+         return this.findNodeRecursive(this.m_RootNode,param1);
       }
       
-      private function findNodeRecursive(aNode:BSCollapsingListNode, aFilterFunction:Function) : BSCollapsingListNode
+      private function findNodeRecursive(param1:BSCollapsingListNode, param2:Function) : BSCollapsingListNode
       {
-         var child:BSCollapsingListNode = null;
-         var node:BSCollapsingListNode = null;
-         if(aFilterFunction(aNode))
+         var _loc4_:BSCollapsingListNode = null;
+         var _loc3_:BSCollapsingListNode = null;
+         if(param2(param1))
          {
-            node = aNode;
+            _loc3_ = param1;
          }
          else
          {
-            for each(child in aNode.children)
+            for each(_loc4_ in param1.children)
             {
-               if(child.isCategory())
+               if(_loc4_.isCategory())
                {
-                  node = this.findNodeRecursive(child,aFilterFunction);
-                  if(node != null)
+                  _loc3_ = this.findNodeRecursive(_loc4_,param2);
+                  if(_loc3_ != null)
                   {
                      break;
                   }
                }
-               else if(aFilterFunction(child))
+               else if(param2(_loc4_))
                {
-                  node = child;
+                  _loc3_ = _loc4_;
                   break;
                }
             }
          }
-         return node;
+         return _loc3_;
       }
       
-      public function saveState(abReset:Boolean = false) : Object
+      public function saveState(param1:Boolean = false) : Object
       {
-         var state:* = this.m_RootNode.saveState(selectedIndex);
-         state["ScrollPosition"] = scrollPosition;
-         if(abReset)
+         var _loc2_:* = this.m_RootNode.saveState(selectedIndex);
+         _loc2_["ScrollPosition"] = scrollPosition;
+         if(param1)
          {
             this.m_RootNode.clear(false);
          }
-         return state;
+         return _loc2_;
       }
       
-      public function loadState(aState:Object, abHasModifiedData:Boolean = true) : *
+      public function loadState(param1:Object, param2:Boolean = true) : *
       {
-         if(abHasModifiedData)
+         if(param2)
          {
             this.buildEntries();
          }
-         this.m_RootNode.loadState(aState);
-         if(abHasModifiedData)
+         this.m_RootNode.loadState(param1);
+         if(param2)
          {
             InvalidateData();
-            scrollPosition = aState["ScrollPosition"] as uint;
-            this.m_RootNode.loadSelected(aState,this);
+            scrollPosition = param1["ScrollPosition"] as uint;
+            this.m_RootNode.loadSelected(param1,this);
          }
       }
       
-      private function onHierarchyUpdate(event:Event) : *
+      private function onHierarchyUpdate(param1:Event) : *
       {
          this.buildEntries();
       }
       
-      private function onUpdate(event:Event) : *
+      private function onUpdate(param1:Event) : *
       {
          InvalidateData();
       }
       
-      private function onItemPressed(event:Event) : *
+      private function onItemPressed(param1:Event) : *
       {
-         var node:* = selectedEntry;
-         if(node != null)
+         var _loc2_:* = selectedEntry;
+         if(_loc2_ != null)
          {
-            if(node.isCategory())
+            if(_loc2_.isCategory())
             {
-               node.toggle();
+               _loc2_.toggle();
+               param1 = new Event(_loc2_.Expanded ? BSCollapsingListNode.EXPAND_EVENT : BSCollapsingListNode.COLLAPSE_EVENT,true,true);
+               _loc2_.dispatchEvent(param1);
+               dispatchEvent(param1);
             }
             else
             {
-               event = new Event(BSCollapsingListNode.INTERACT_EVENT,true,true);
-               node.dispatchEvent(event);
-               dispatchEvent(event);
+               param1 = new Event(BSCollapsingListNode.INTERACT_EVENT,true,true);
+               _loc2_.dispatchEvent(param1);
+               dispatchEvent(param1);
             }
          }
       }
       
-      private function onSelectionChange(event:Event) : *
+      private function onSelectionChange(param1:Event) : *
       {
-         var node:* = selectedEntry;
-         if(node != null)
+         var _loc2_:* = selectedEntry;
+         if(_loc2_ != null)
          {
-            node.dispatchEvent(new Event(BSCollapsingListNode.SELECT_EVENT,true,true));
+            _loc2_.dispatchEvent(new Event(BSCollapsingListNode.SELECT_EVENT,true,true));
          }
       }
       
       public function goToPreviousCategory() : *
       {
-         var index:* = undefined;
-         var comparedNode:* = undefined;
-         var bhandled:* = false;
-         var node:* = selectedEntry as BSCollapsingListNode;
-         if(node != null && node.parentNode != null)
+         var _loc3_:* = undefined;
+         var _loc4_:* = undefined;
+         var _loc1_:* = false;
+         var _loc2_:* = selectedEntry as BSCollapsingListNode;
+         if(_loc2_ != null && _loc2_.parentNode != null)
          {
-            if(node.isCategory())
+            if(_loc2_.isCategory())
             {
-               index = node.itemIndex - 1;
-               while(index >= node.parentNode.itemIndex && index >= 0)
+               _loc3_ = _loc2_.itemIndex - 1;
+               while(_loc3_ >= _loc2_.parentNode.itemIndex && _loc3_ >= 0)
                {
-                  comparedNode = entryList[index] as BSCollapsingListNode;
-                  if(comparedNode != null && comparedNode.isCategory() && comparedNode.level >= node.level)
+                  _loc4_ = entryList[_loc3_] as BSCollapsingListNode;
+                  if(_loc4_ != null && _loc4_.isCategory() && _loc4_.level >= _loc2_.level)
                   {
-                     selectedIndex = index;
-                     bhandled = true;
+                     selectedIndex = _loc3_;
+                     _loc1_ = true;
                      break;
                   }
-                  index--;
+                  _loc3_--;
                }
             }
             else
@@ -250,64 +253,66 @@ package Shared.AS3
                this.goToParent();
             }
          }
-         return bhandled;
+         return _loc1_;
       }
       
       public function goToNextCategory() : Boolean
       {
-         var index:* = undefined;
-         var comparedNode:* = undefined;
-         var bhandled:* = false;
-         var node:* = selectedEntry as BSCollapsingListNode;
-         if(node != null)
+         var _loc3_:* = undefined;
+         var _loc4_:* = undefined;
+         var _loc1_:* = false;
+         var _loc2_:* = selectedEntry as BSCollapsingListNode;
+         if(_loc2_ != null)
          {
-            for(index = node.itemIndex + 1; index < entryList.length; index++)
+            _loc3_ = _loc2_.itemIndex + 1;
+            while(_loc3_ < entryList.length)
             {
-               comparedNode = entryList[index] as BSCollapsingListNode;
-               if(comparedNode != null && comparedNode.isCategory() && comparedNode.level >= node.level)
+               _loc4_ = entryList[_loc3_] as BSCollapsingListNode;
+               if(_loc4_ != null && _loc4_.isCategory() && _loc4_.level >= _loc2_.level)
                {
-                  selectedIndex = index;
-                  bhandled = true;
+                  selectedIndex = _loc3_;
+                  _loc1_ = true;
                   break;
                }
+               _loc3_++;
             }
          }
-         return bhandled;
+         return _loc1_;
       }
       
       public function goToParent() : Boolean
       {
-         var bhandled:* = false;
-         var entry:* = selectedEntry;
-         if(entry.parentNode != null && entry.parentNode.validBackTarget && !entry.parentNode.isRoot())
+         var _loc1_:* = false;
+         var _loc2_:* = selectedEntry;
+         if(_loc2_.parentNode != null && _loc2_.parentNode.validBackTarget && !_loc2_.parentNode.isRoot())
          {
-            selectedIndex = entry.parentNode.itemIndex;
-            bhandled = true;
+            selectedIndex = _loc2_.parentNode.itemIndex;
+            _loc1_ = true;
          }
-         return bhandled;
+         return _loc1_;
       }
       
-      public function processUserEvent(strEventName:String, abPressed:Boolean) : Boolean
+      public function processUserEvent(param1:String, param2:Boolean) : Boolean
       {
-         var bhandled:Boolean = false;
-         if(!abPressed && stage.focus == this && selectedIndex > -1)
+         var _loc3_:Boolean = false;
+         if(!param2 && stage.focus == this && selectedIndex > -1)
          {
-            switch(strEventName)
+            switch(param1)
             {
                case "Left":
                case "Cancel":
-                  bhandled = this.goToParent();
+                  _loc3_ = this.goToParent();
                   break;
                case "LShoulder":
                case "PrevCategory":
-                  bhandled = this.goToPreviousCategory();
+                  _loc3_ = this.goToPreviousCategory();
                   break;
                case "RShoulder":
                case "NextCategory":
-                  bhandled = this.goToNextCategory();
+                  _loc3_ = this.goToNextCategory();
             }
          }
-         return bhandled;
+         return _loc3_;
       }
    }
 }

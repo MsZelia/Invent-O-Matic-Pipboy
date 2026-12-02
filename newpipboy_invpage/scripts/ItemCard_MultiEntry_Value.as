@@ -11,18 +11,18 @@ package
          super();
       }
       
-      override public function PopulateEntry(aInfoObj:Object) : *
+      override public function PopulateEntry(param1:Object) : *
       {
-         super.PopulateEntry(aInfoObj);
-         if(aInfoObj.duration)
+         super.PopulateEntry(param1);
+         if(param1.duration)
          {
-            Value_tf.appendText("  /  " + GlobalFunc.ShortTimeString(aInfoObj.duration));
+            Value_tf.appendText("  /  " + GlobalFunc.ShortTimeString(param1.duration));
             setIconPosition();
          }
-         else if(Boolean(aInfoObj.projectileCount) && aInfoObj.projectileCount > 1)
+         else if(Boolean(param1.projectileCount) && param1.projectileCount > 1)
          {
-            Value_tf.text = getValueTextWithPrecision(aInfoObj.value / aInfoObj.projectileCount,aInfoObj.precision,aInfoObj.scaleWithDuration,aInfoObj.duration);
-            Value_tf.appendText(" x " + aInfoObj.projectileCount);
+            Value_tf.text = getValueTextWithPrecision(param1.value / param1.projectileCount,param1.precision,param1.scaleWithDuration,param1.duration);
+            Value_tf.appendText(" x " + param1.projectileCount);
             setIconPosition();
          }
       }

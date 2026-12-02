@@ -31,11 +31,11 @@ package
          return this.m_CurrentTabIndex;
       }
       
-      public function set CurrentTabIndex(aIndex:uint) : *
+      public function set CurrentTabIndex(param1:uint) : *
       {
-         if(this.m_CurrentTabIndex != aIndex)
+         if(this.m_CurrentTabIndex != param1)
          {
-            this.m_CurrentTabIndex = aIndex;
+            this.m_CurrentTabIndex = param1;
          }
       }
       
@@ -44,11 +44,11 @@ package
          return this.m_CurrentTab;
       }
       
-      protected function set CurrentTab(aTab:IPipBoyTab) : void
+      protected function set CurrentTab(param1:IPipBoyTab) : void
       {
-         if(this.m_CurrentTab != aTab)
+         if(this.m_CurrentTab != param1)
          {
-            this.m_CurrentTab = aTab;
+            this.m_CurrentTab = param1;
          }
       }
       
@@ -57,9 +57,9 @@ package
          return this.m_SharedData;
       }
       
-      public function set SharedData(aData:Object) : void
+      public function set SharedData(param1:Object) : void
       {
-         this.m_SharedData = aData;
+         this.m_SharedData = param1;
       }
       
       public function get PageData() : Object
@@ -67,9 +67,9 @@ package
          return this.m_PageData;
       }
       
-      public function set PageData(aData:Object) : void
+      public function set PageData(param1:Object) : void
       {
-         this.m_PageData = aData;
+         this.m_PageData = param1;
       }
       
       public function get SelectedID() : uint
@@ -77,9 +77,9 @@ package
          return this.m_CurrentTab != null ? this.m_CurrentTab.SelectedID : this.m_SelectedID;
       }
       
-      public function set SelectedID(aID:uint) : *
+      public function set SelectedID(param1:uint) : *
       {
-         this.m_SelectedID = aID;
+         this.m_SelectedID = param1;
       }
       
       public function get EventPrefix() : String
@@ -87,62 +87,64 @@ package
          return this.m_EventPrefix;
       }
       
-      public function AddTab(aTab:IPipBoyTab) : void
+      public function AddTab(param1:IPipBoyTab) : void
       {
          if(this.m_Tabs.length == 0)
          {
             this.m_Tabs.push(null);
          }
-         aTab.SetVisibility(false);
-         this.m_Tabs.push(aTab);
+         param1.SetVisibility(false);
+         this.m_Tabs.push(param1);
       }
       
-      public function SetVisibility(aVisible:Boolean) : void
+      public function SetVisibility(param1:Boolean) : void
       {
-         this.SetTabVisibility(aVisible);
-         var changed:* = this.visible != aVisible;
-         this.visible = aVisible;
-         if(aVisible && changed)
+         this.SetTabVisibility(param1);
+         var _loc2_:* = this.visible != param1;
+         this.visible = param1;
+         if(param1 && _loc2_)
          {
             this.OnEntry();
          }
       }
       
-      protected function SetTabVisibility(aVisible:Boolean = true) : void
+      protected function SetTabVisibility(param1:Boolean = true) : void
       {
-         for(var i:uint = 0; i < this.m_Tabs.length; i++)
+         var _loc2_:uint = 0;
+         while(_loc2_ < this.m_Tabs.length)
          {
-            if(this.m_Tabs[i])
+            if(this.m_Tabs[_loc2_])
             {
-               this.m_Tabs[i].SetVisibility(aVisible && i == this.m_CurrentTabIndex);
+               this.m_Tabs[_loc2_].SetVisibility(param1 && _loc2_ == this.m_CurrentTabIndex);
             }
+            _loc2_++;
          }
       }
       
-      public function CanSwitchTabs(aEventName:String, aDirection:int) : Boolean
+      public function CanSwitchTabs(param1:String, param2:int) : Boolean
       {
-         var canSwitch:Boolean = true;
+         var _loc3_:Boolean = true;
          if(this.m_Tabs.length != 0 && this.CurrentTab != null)
          {
-            canSwitch = this.CurrentTab.CanSwitchTabs(aEventName);
+            _loc3_ = this.CurrentTab.CanSwitchTabs(param1);
          }
-         return canSwitch;
+         return _loc3_;
       }
       
-      public function processProvider(aData:Object, aType:uint = 0) : void
+      public function processProvider(param1:Object, param2:uint = 0) : void
       {
       }
       
-      public function onAddedToStage(aEvent:Event) : void
+      public function onAddedToStage(param1:Event) : void
       {
       }
       
-      public function ProcessUserEvent(strEventName:String) : Boolean
+      public function ProcessUserEvent(param1:String) : Boolean
       {
          return false;
       }
       
-      public function SetPlatform(auiPlatform:uint, abPS3Switch:Boolean, auiController:uint, auiKeyboard:uint) : void
+      public function SetPlatform(param1:uint, param2:Boolean, param3:uint, param4:uint) : void
       {
       }
       
@@ -154,11 +156,11 @@ package
       {
       }
       
-      public function ProcessRightThumbstickInput(auiDirection:uint) : Boolean
+      public function ProcessRightThumbstickInput(param1:uint) : Boolean
       {
          if(this.CurrentTab)
          {
-            return this.CurrentTab.ProcessRightThumbstickInput(auiDirection);
+            return this.CurrentTab.ProcessRightThumbstickInput(param1);
          }
          return false;
       }

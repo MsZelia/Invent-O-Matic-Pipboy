@@ -11,11 +11,11 @@ package Shared.AS3.Data
       
       private var m_IsTest:Boolean = false;
       
-      public function UIDataFromClient(aPayload:Object)
+      public function UIDataFromClient(param1:Object)
       {
          super();
          this.m_Ready = false;
-         this.m_Payload = aPayload;
+         this.m_Payload = param1;
          this.m_IsTest = false;
       }
       
@@ -24,12 +24,12 @@ package Shared.AS3.Data
          dispatchEvent(new FromClientDataEvent(this));
       }
       
-      public function SetReady(aDoDispatch:Boolean) : void
+      public function SetReady(param1:Boolean) : void
       {
          if(!this.m_Ready)
          {
             this.m_Ready = true;
-            if(aDoDispatch)
+            if(param1)
             {
                this.DispatchChange();
             }
@@ -51,9 +51,9 @@ package Shared.AS3.Data
          return this.m_IsTest;
       }
       
-      public function set isTest(value:Boolean) : *
+      public function set isTest(param1:Boolean) : *
       {
-         this.m_IsTest = value;
+         this.m_IsTest = param1;
       }
    }
 }

@@ -24,14 +24,14 @@ package
          super();
       }
       
-      public static function IsEntryValid(aEntryObj:Object) : Boolean
+      public static function IsEntryValid(param1:Object) : Boolean
       {
-         return aEntryObj.value != 0 || ShouldShowDifference(aEntryObj) && aEntryObj.text == DMG_ARMO_ID;
+         return param1.value != 0 || ShouldShowDifference(param1) && param1.text == DMG_ARMO_ID;
       }
       
-      public function set entrySpacing(aSpacing:Number) : *
+      public function set entrySpacing(param1:Number) : *
       {
-         this.m_EntrySpacing = aSpacing;
+         this.m_EntrySpacing = param1;
       }
       
       public function get entryCount() : int
@@ -39,46 +39,48 @@ package
          return this.m_EntryCount;
       }
       
-      public function PopulateMultiEntry(aInfoObj:Array, aPropName:String) : *
+      public function PopulateMultiEntry(param1:Array, param2:String) : *
       {
-         var newEntry:ItemCard_MultiEntry_Value = null;
+         var _loc5_:ItemCard_MultiEntry_Value = null;
          if(Label_tf != null)
          {
-            GlobalFunc.SetText(Label_tf,aPropName,false);
+            GlobalFunc.SetText(Label_tf,param2,false);
          }
          while(this.EntryHolder_mc.numChildren > 0)
          {
             this.EntryHolder_mc.removeChildAt(0);
          }
-         var currY:Number = 0;
+         var _loc3_:Number = 0;
          this.m_EntryCount = 0;
-         for(var dataIdx:uint = 0; dataIdx < aInfoObj.length; dataIdx++)
+         var _loc4_:uint = 0;
+         while(_loc4_ < param1.length)
          {
-            if(aInfoObj[dataIdx].text == aPropName && IsEntryValid(aInfoObj[dataIdx]))
+            if(param1[_loc4_].text == param2 && IsEntryValid(param1[_loc4_]))
             {
-               newEntry = new ItemCard_MultiEntry_Value();
-               newEntry.Icon_mc.gotoAndStop(aPropName == DMG_WEAP_ID ? aInfoObj[dataIdx].damageType + GlobalFunc.NUM_DAMAGE_TYPES : aInfoObj[dataIdx].damageType);
-               newEntry.PopulateEntry(aInfoObj[dataIdx]);
-               this.EntryHolder_mc.addChild(newEntry);
+               _loc5_ = new ItemCard_MultiEntry_Value();
+               _loc5_.Icon_mc.gotoAndStop(param2 == DMG_WEAP_ID ? param1[_loc4_].damageType + GlobalFunc.NUM_DAMAGE_TYPES : param1[_loc4_].damageType);
+               _loc5_.PopulateEntry(param1[_loc4_]);
+               this.EntryHolder_mc.addChild(_loc5_);
                ++this.m_EntryCount;
-               if(currY > 0)
+               if(_loc3_ > 0)
                {
-                  currY += this.m_EntrySpacing;
+                  _loc3_ += this.m_EntrySpacing;
                }
-               newEntry.y = currY;
-               if(newEntry.Sizer_mc != null)
+               _loc5_.y = _loc3_;
+               if(_loc5_.Sizer_mc != null)
                {
-                  currY += newEntry.Sizer_mc.height;
+                  _loc3_ += _loc5_.Sizer_mc.height;
                }
                else
                {
-                  currY += newEntry.height;
+                  _loc3_ += _loc5_.height;
                }
             }
+            _loc4_++;
          }
          if(this.Background_mc != null)
          {
-            this.Background_mc.height = currY;
+            this.Background_mc.height = _loc3_;
          }
       }
    }

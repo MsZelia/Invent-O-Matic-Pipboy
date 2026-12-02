@@ -6,7 +6,7 @@ package
    import scaleform.gfx.Extensions;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol66")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol48")]
    public class Stats_DMGDRWidgetEntry extends MovieClip
    {
       
@@ -21,10 +21,10 @@ package
          TextFieldEx.setTextAutoSize(this.Value_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
       }
       
-      public function redraw(aUseWeaponIcon:Boolean, aType:uint, aVal:Number) : *
+      public function redraw(param1:Boolean, param2:uint, param3:Number) : *
       {
-         this.Icon_mc.gotoAndStop(aUseWeaponIcon ? aType + GlobalFunc.NUM_DAMAGE_TYPES : aType);
-         GlobalFunc.SetText(this.Value_tf,Math.floor(aVal).toString(),false);
+         this.Icon_mc.gotoAndStop(param1 ? param2 + GlobalFunc.NUM_DAMAGE_TYPES : param2);
+         GlobalFunc.SetText(this.Value_tf,Math.floor(param3).toString(),false);
       }
    }
 }
