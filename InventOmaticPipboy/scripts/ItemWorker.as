@@ -18,6 +18,10 @@ package
       
       public static var accountName:String;
       
+      public static const ABBREVIATION_HOUR_LOCALIZED:Array = ["hr","h","H","St.","ч","시간"];
+      
+      public static const ABBREVIATION_MINUTE_LOCALIZED:Array = ["Min.","m","M","м","분","分鐘","分"];
+      
       public static var DelayCloseMenu:uint = 500;
       
       public static var DelayTabSwitching:uint = 250;
@@ -33,6 +37,8 @@ package
       public var iomPip:MovieClip;
       
       public var activeEffects:Array;
+      
+      public var activeEffectsDuration:Dictionary;
       
       public var consumeQueueId:int;
       
@@ -292,7 +298,7 @@ package
          return false;
       }
       
-      public function isActiveEffect(itemNames:Array, matchMode:String) : Boolean
+      public function isActiveEffect(itemNames:Array, matchMode:String, maxDuration:int = 0) : Boolean
       {
          if(matchMode == null)
          {
@@ -310,7 +316,7 @@ package
                {
                   if(effectName == itemNames[i])
                   {
-                     return true;
+                     return this.activeEffectsDuration[effectName] > maxDuration;
                   }
                   i++;
                }
@@ -328,7 +334,7 @@ package
                   var itemName:String = itemNames[i].toLowerCase();
                   if(effectName.indexOf(itemName) != -1)
                   {
-                     return true;
+                     return this.activeEffectsDuration[this.activeEffects[e].Name] > maxDuration;
                   }
                   i++;
                }
@@ -336,6 +342,39 @@ package
             }
          }
          return false;
+      }
+      
+      public function getTimeFromLabel(name:String) : int
+      {
+         if(name.length == 0)
+         {
+            return int.MAX_VALUE;
+         }
+         var s_time:String = name.replace("<","").replace(" ","");
+         for each(var minuteAbbr in ABBREVIATION_MINUTE_LOCALIZED)
+         {
+            s_time = s_time.replace(minuteAbbr,"");
+         }
+         for each(var hourAbbr in ABBREVIATION_HOUR_LOCALIZED)
+         {
+            parts = s_time.split(hourAbbr);
+            if(parts.length > 1)
+            {
+               break;
+            }
+         }
+         var hours:int = 0;
+         var minutes:int = 0;
+         if(parts.length > 1)
+         {
+            hours = int(parseInt(parts[0]));
+            minutes = int(parseInt(parts[1]));
+         }
+         else
+         {
+            minutes = int(parseInt(parts[0]));
+         }
+         return (hours * 60 + minutes) * 60;
       }
       
       public function isValidEquipStatus(item:Object, sectionConfig:Object) : Boolean
@@ -406,9 +445,10 @@ package
          var indexNamesAlts:int = 0;
          var filtered:Array = [];
          var onlyInactiveEffects:Boolean = Boolean(sectionConfig.onlyInactiveEffects);
+         var onlyInactiveEffectsBelowDuration:* = sectionConfig.onlyInactiveEffectsBelowDuration;
          while(indexNames < matches.length)
          {
-            if(onlyInactiveEffects && isActiveEffect(sectionConfig.itemNames[indexNames],sectionConfig.matchModeEffects))
+            if(onlyInactiveEffects && isActiveEffect(sectionConfig.itemNames[indexNames],sectionConfig.matchModeEffects,onlyInactiveEffectsBelowDuration))
             {
                Logger.get().info("Active effect: not using " + sectionConfig.itemNames[indexNames]);
             }
@@ -646,9 +686,11 @@ package
          try
          {
             this.activeEffects = GlobalFunc.CloneObject(event.params.EffectsA);
+            this.activeEffectsDuration = new Dictionary();
             Logger.get().info("Effects updated (" + this.activeEffects.length + "): " + this.activeEffects.map(function(item:*):String
             {
-               return item.Name;
+               activeEffectsDuration[item.Name] = getTimeFromLabel(item.TimeRemainingLabel);
+               return item.Name + (item.TimeRemainingLabel.length ? " (" + item.TimeRemainingLabel + ")" : "");
             }).join(", "));
          }
          catch(e:*)

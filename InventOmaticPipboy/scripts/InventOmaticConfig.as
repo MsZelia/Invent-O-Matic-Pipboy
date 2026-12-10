@@ -56,6 +56,10 @@ package
             {
                c.matchModeEffects = MatchMode.CONTAINS;
             }
+            if(c.onlyInactiveEffects)
+            {
+               c.onlyInactiveEffectsBelowDuration = Parser2.parsePositiveNumber(c.onlyInactiveEffectsBelowDuration,0);
+            }
          }
          config.drop = config.drop || {};
          config.drop.delay = Math.max(Parser2.parsePositiveNumber(config.drop.delay,DELAY_BETWEEN_CONFIGS),DELAY_BETWEEN_CONFIGS);
