@@ -690,7 +690,7 @@ package
             Logger.get().info("Effects updated (" + this.activeEffects.length + "): " + this.activeEffects.map(function(item:*):String
             {
                activeEffectsDuration[item.Name] = getTimeFromLabel(item.TimeRemainingLabel);
-               return item.Name + (item.TimeRemainingLabel.length ? " (" + item.TimeRemainingLabel + ")" : "");
+               return item.Name + (item.TimeRemainingLabel.length > 0 ? " (" + item.TimeRemainingLabel + ")" : "");
             }).join(", "));
          }
          catch(e:*)
