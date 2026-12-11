@@ -211,7 +211,7 @@
 				"hotkey": "F1",
 				"delay": 25,
 				"matchMode": "CONTAINS",
-				"itemNames": ["**xp"],
+				"itemNames": ["**xp ch", "**xp la", "**xp ra", "**xp ll", "**xp rl"],
 				"types": ["ARMOR"],
 				"onlyIfNotEquipped": true,
 				"checkCharacterName": false,
@@ -228,7 +228,7 @@
 				"hotkey": "F2",
 				"delay": 25,
 				"matchMode": "CONTAINS",
-				"itemNames": ["+ls"],
+				"itemNames": ["+ls ch", "+ls la", "+ls ra", "+ls ll", "+ls rl"],
 				"types": ["ARMOR"],
 				"onlyIfNotEquipped": true,
 				"checkCharacterName": false,
@@ -245,7 +245,9 @@
 				"hotkey": "F5",
 				"delay": 25,
 				"onlyInactiveEffects": true,
+				"onlyInactiveEffectsBelowDuration": 60,
 				"matchMode": "CONTAINS",
+				"matchModeEffects": "CONTAINS",
 				"itemNames":
 				[
 					["brain bombs", "brain fungus soup"],
